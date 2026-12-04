@@ -1,4 +1,4 @@
-fetched: '2026-11-27'
+fetched: '2026-12-04'
 searches:
   me_cfs: '"chronic fatigue syndrome" OR "myalgic encephalomyelitis"'
   long_covid: '"long COVID" OR "post COVID-19 condition" OR "post-COVID syndrome" OR "post-COVID-19 syndrome" OR "post-COVID
@@ -3199,20 +3199,20 @@ studies:
 - nct_id: NCT05018052
   title: Early and Late Complications of COVID-19
   study_type: OBSERVATIONAL
-  status: UNKNOWN
+  status: ACTIVE_NOT_RECRUITING
   countries:
   - Poland
   enrollment:
     count: 1900
     type: ACTUAL
   start_date: '2020-05-29'
-  last_update: '2021-08-24'
+  last_update: '2026-12-04'
   searches:
   - me_cfs
   - long_covid
   hypotheses: []
-  mapping: not_mapped
-  mapping_source: null
+  mapping: accepted
+  mapping_source: data/pipeline/2026-12-04/trials/review-1.json
 - nct_id: NCT05019963
   title: Enhancing COVID Rehabilitation With Technology
   study_type: INTERVENTIONAL
@@ -4356,14 +4356,14 @@ studies:
 - nct_id: NCT05228691
   title: Prevalence of Long COVID-19 in the Canary Islands
   study_type: OBSERVATIONAL
-  status: RECRUITING
+  status: SUSPENDED
   countries:
   - Spain
   enrollment:
     count: 600
     type: ESTIMATED
   start_date: '2022-03-22'
-  last_update: '2025-08-28'
+  last_update: '2026-11-30'
   searches:
   - long_covid
   hypotheses: []
@@ -4747,7 +4747,7 @@ studies:
     count: 45
     type: ESTIMATED
   start_date: '2023-07-10'
-  last_update: '2026-11-24'
+  last_update: '2026-11-30'
   searches:
   - long_covid
   hypotheses:
@@ -8765,16 +8765,16 @@ studies:
   mapping: not_mapped
   mapping_source: null
 - nct_id: NCT05943821
-  title: The Effect of Allopurinol on the Risk of Cardiovascular Events in Patients with Cardiovascular Risk
+  title: The Effect of Allopurinol on the Risk of Cardiovascular Events in Patients With Cardiovascular Risk
   study_type: INTERVENTIONAL
-  status: RECRUITING
+  status: ACTIVE_NOT_RECRUITING
   countries:
   - Poland
   enrollment:
     count: 1116
     type: ESTIMATED
   start_date: '2023-09-01'
-  last_update: '2025-01-06'
+  last_update: '2026-12-04'
   searches:
   - long_covid
   hypotheses: []
@@ -9376,14 +9376,14 @@ studies:
 - nct_id: NCT06045338
   title: Mind Body Intervention for Long COVID-19
   study_type: INTERVENTIONAL
-  status: RECRUITING
+  status: TERMINATED
   countries:
   - United States
   enrollment:
-    count: 180
-    type: ESTIMATED
+    count: 126
+    type: ACTUAL
   start_date: '2023-11-09'
-  last_update: '2026-02-18'
+  last_update: '2026-12-04'
   searches:
   - long_covid
   hypotheses: []
@@ -11909,7 +11909,7 @@ studies:
 - nct_id: NCT06633666
   title: Acupuncture for Post COVID-19 Condition (Long COVID) Neuropsychiatric Symptoms
   study_type: INTERVENTIONAL
-  status: RECRUITING
+  status: UNKNOWN
   countries:
   - Hong Kong
   enrollment:
@@ -11989,7 +11989,7 @@ studies:
 - nct_id: NCT06679218
   title: Improving Health Status in COVID-19 Long-Hauler
   study_type: INTERVENTIONAL
-  status: NOT_YET_RECRUITING
+  status: UNKNOWN
   countries:
   - Spain
   enrollment:
@@ -12028,7 +12028,7 @@ studies:
     count: 300
     type: ESTIMATED
   start_date: '2025-11-18'
-  last_update: '2026-09-18'
+  last_update: '2026-11-27'
   searches:
   - long_covid
   hypotheses: []
@@ -12125,7 +12125,7 @@ studies:
     count: 90
     type: ACTUAL
   start_date: '2025-02-07'
-  last_update: '2026-10-08'
+  last_update: '2026-12-03'
   searches:
   - long_covid
   hypotheses: []
@@ -13764,8 +13764,8 @@ studies:
   enrollment:
     count: 15
     type: ESTIMATED
-  start_date: '2026-11-30'
-  last_update: '2026-11-25'
+  start_date: '2026-12-09'
+  last_update: '2026-12-04'
   searches:
   - long_covid
   hypotheses: []
@@ -13988,14 +13988,14 @@ studies:
 - nct_id: NCT07527130
   title: C11 ER176 PET in Evaluating Neuroinflammation in Patients With Post-COVID Syndrome
   study_type: OBSERVATIONAL
-  status: NOT_YET_RECRUITING
+  status: RECRUITING
   countries:
   - United States
   enrollment:
     count: 10
     type: ESTIMATED
-  start_date: 2026-09
-  last_update: '2026-07-20'
+  start_date: '2026-11-30'
+  last_update: '2026-11-27'
   searches:
   - long_covid
   hypotheses:
@@ -14063,7 +14063,7 @@ studies:
     count: 50
     type: ESTIMATED
   start_date: '2025-05-22'
-  last_update: '2026-04-22'
+  last_update: '2026-12-03'
   searches:
   - long_covid
   hypotheses:
@@ -14306,7 +14306,7 @@ studies:
     count: 30
     type: ESTIMATED
   start_date: '2026-12-30'
-  last_update: '2026-10-16'
+  last_update: '2026-11-27'
   searches:
   - long_covid
   hypotheses: []
@@ -14337,7 +14337,7 @@ studies:
     count: 100
     type: ESTIMATED
   start_date: 2026-11
-  last_update: '2026-11-23'
+  last_update: '2026-12-04'
   searches:
   - long_covid
   hypotheses: []
@@ -14433,7 +14433,7 @@ studies:
     count: 90
     type: ACTUAL
   start_date: '2021-02-01'
-  last_update: '2026-07-28'
+  last_update: '2026-12-01'
   searches:
   - long_covid
   hypotheses: []
@@ -14779,7 +14779,7 @@ studies:
     count: 1300
     type: ESTIMATED
   start_date: '2026-11-16'
-  last_update: '2026-11-20'
+  last_update: '2026-12-04'
   searches:
   - long_covid
   hypotheses: []
@@ -14846,7 +14846,7 @@ studies:
     count: 272
     type: ESTIMATED
   start_date: '2026-12-09'
-  last_update: '2026-11-20'
+  last_update: '2026-12-04'
   searches:
   - long_covid
   hypotheses: []
@@ -14878,9 +14878,26 @@ studies:
     count: 774
     type: ESTIMATED
   start_date: '2026-12-28'
-  last_update: '2026-11-25'
+  last_update: '2026-12-04'
   searches:
   - long_covid
   hypotheses: []
   mapping: accepted
   mapping_source: data/pipeline/2026-11-27/trials/review-1.json
+- nct_id: NCT07963735
+  title: Sex Differences in Autonomic Nervous System Function in CFS
+  study_type: OBSERVATIONAL
+  status: NOT_YET_RECRUITING
+  countries:
+  - Poland
+  enrollment:
+    count: 200
+    type: ESTIMATED
+  start_date: '2026-11-12'
+  last_update: '2026-11-30'
+  searches:
+  - me_cfs
+  hypotheses:
+  - autonomic-imbalance
+  mapping: accepted
+  mapping_source: data/pipeline/2026-12-04/trials/review-1.json
