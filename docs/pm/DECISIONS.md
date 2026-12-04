@@ -2,6 +2,16 @@
 
 Append-only, newest first. One entry per ruling: date, decision, why.
 
+## 2026-12-04 — Exploration track: depth before breadth (founder ruling)
+
+- After two rounds (pull requests 132 and 133: 6 leads, none `promising`, 5 `early_idea`, 1 `discarded`, 10 kernels) the plan had grown to ten rounds and a 20 × 4 coverage matrix (pull request 136) before anyone had judged whether the leads are useful. The project manager put three options: (A) follow the plan, rounds 3–5 and then a checkpoint; (B) pause breadth and deep-check the three top kernels for an outside reader; (C) as B, and also simplify the plan. Recommended C. The founder answered: "Ja til alternativ C".
+- So: rounds 3–10 are paused. The next step is a deep check of `K-003a`, `K-005a` and `K-003b`: a new, independent literature search for whether each is already tested or published (preprints and the cohort's own publications included), a mechanical check of every PMID in what is shown, and a one-page brief per surviving kernel. The founder then chooses whether and to whom the briefs are shown (one researcher or Science for ME).
+- The plan is simplified: the coverage matrix is a record of what was covered, not a goal, and no round is run to fill cells; a lead keeps to the template's length; a kernel with Plausibility 1 is parked, not ranked.
+- Lens 3 and Lens 4 may each be tried in one round after the outside response, with no coverage requirement. Whether the track continues at all is decided on that response.
+- To check before the next release: whether a Zenodo release archives `explorations/` with the rest of the repository.
+- Brief: `docs/pm/brief-explorations-deep-check.md`.
+- Why: coverage is not usefulness, and neither the founder nor the agents can judge whether a kernel interests a researcher. The novelty score is the weakest (the reviewer cannot search PubMed), and both top kernels claim a test that has never been done; three checked kernels in front of a researcher say more than fifteen unchecked leads. Fully reversible.
+
 ## 2026-12-04 — Antigravity subagent model tiers and parallel exploration track (founder rulings)
 
 - **Subagent model tiers after migrating from Claude Code to Antigravity.** Because Antigravity selects subagent models via the `Model` argument (`inherit`, `pro`, `flash`, `flash_lite`) rather than agent frontmatter, the founder approved the adjusted three-tier mapping (Option A with `inherit` for the top tier, so the founder controls heavy-model usage manually from the main chat model picker and no subagent spends `pro` quota unprompted):
