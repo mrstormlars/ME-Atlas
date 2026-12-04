@@ -49,3 +49,11 @@ When a lead yields concrete, narrower empirical tests that survive initial falsi
 - **Testability & low barrier (1–3)** — Practical barrier to testing (`3` = existing biobank/GWAS lookup or add-on to an ongoing trial; `1` = costly new provocation study).
 
 **Important distinction:** The 3–9 kernel score is **internal exploration triage only**—it prioritizes which unverified test ideas are cheapest and sharpest to check first, and is **never** scientific evidence grading (which is strictly governed by the evidence ladder in `cards/`). Only the independent Devil's Advocate assigns kernel scores, never the drafter.
+
+## Running the Next Round
+
+See [`docs/plan-explorations.md`](../docs/plan-explorations.md) for the Phase 1/Phase 2 roadmap checklist (Section 5), the 20 × 4 Card × Lens coverage matrix (Section 6), and the tool-agnostic runbook for both **Antigravity** and **Claude Code** (Section 7).
+
+To start the next unchecked round in a fresh session, paste:
+
+> Read `docs/plan-explorations.md` (Sections 5–7), `explorations/INDEX.md`, and `explorations/KERNELS.md`, then execute the next unchecked round end-to-end on branch `docs/explorations-round<N>` following the Step 0–5 runbook and open a PR to `main`.
