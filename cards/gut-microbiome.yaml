@@ -200,6 +200,19 @@ early_signals:
       more of the major groups of stool bacteria rose in patients than in controls by 72 hours, and
       bacterial DNA stayed longer in patients' blood. Not yet repeated.
     sources: [pmid:26683192]
+  - text: >-
+      An exploratory study of n=16 patients with post-infectious ME/CFS meeting Institute of
+      Medicine diagnostic criteria and 19 healthy volunteers (the Results section also states
+      N=32 for participants with all three fractions) examined gut bacteria bound by serum IgG
+      as an indirect marker of potential translocation. It found lower pre-sort bacterial
+      richness, no difference in Shannon diversity or total serum IgG, and limited evidence of
+      microbial translocation overall, with 11 bacterial taxa showing higher IgG scores in
+      patients and nine in healthy volunteers before multiple-testing correction. In silico
+      functional prediction found 169 predicted pathways and 965 predicted KEGG Orthology genes
+      enriched in IgG-targeted bacteria in patients, including stress and defense pathways,
+      compared with none and 10 in healthy volunteers after false discovery rate correction. Not
+      yet repeated.
+    sources: ['pmid:43116692']
 studies:
   # --- supports ---
   - id: pmid:36758522
@@ -600,6 +613,36 @@ studies:
       immunological and inflammatory pathways, autonomic and neurological dysfunction,
       abnormalities in muscle and mitochondrial function, shifts in metabolism, and gut
       physiology or gut microbiota disturbances. Context only, not evidence for the level.
+  - id: pmid:43116692
+    title: Functional enrichment of immune targeted gut microbiota in post-infectious myalgic encephalomyelitis/chronic fatigue syndrome.
+    year: 2026
+    authors: [McCauley KE, Vizioli C, Ahmed A, Mistry S, Burns AS, Quiñones M, Nath A, Walitt B, Barb JJ]
+    journal: Scientific reports
+    doi: 10.1038/s41598-026-64807-y
+    cohort: me_cfs
+    case_definition: IOM2015
+    case_definition_source: fulltext
+    case_definition_quote: PI-ME/CFS case status was determined using a structured, multi-step adjudication process based on published Institute of Medicine (IOM) diagnostic criteria.
+    design: controlled
+    n_patients: 16
+    n_controls: 19
+    measures_pem: false
+    preregistered: null
+    role: early_signal
+    direction: mixed
+    finding: >-
+      A controlled exploratory study of n=16 patients with post-infectious ME/CFS meeting
+      Institute of Medicine diagnostic criteria and 19 healthy volunteers (the Results section
+      also states N=32 for participants with all three fractions) found lower pre-sort gut
+      bacterial richness (Chao1 index), no difference in Shannon diversity, and altered overall
+      composition (beta diversity). Total serum IgG did not differ between groups, and there was
+      limited evidence of microbial translocation overall; 11 bacterial taxa showed higher IgG
+      scores in patients and nine in healthy volunteers without multiple-testing correction,
+      while in silico functional prediction found 169 predicted pathways and 965 predicted KEGG
+      Orthology genes enriched in IgG-targeted bacteria in patients versus none and 10 in
+      healthy volunteers after false discovery rate correction. Unreplicated.
+    group: Barb JJ, Clinical Center, National Institutes of Health, Bethesda, USA
+    corrects: null
 # Causal map (founder ruling 2026-11-06, docs/plan-causal-map.md): layer and links drafted by link-drafter and
 # checked by card-reviewer (map mode); run files in data/pipeline/2026-11-06-map/.
 # Other reading: The card could also sit in the dysfunction layer (what goes wrong in the body); a 2025 review says it cannot be said whether gut changes precede, cause or follow immune or metabolic changes (pmid:41516296), and no source given here states a link that expresses the dysfunction reading.
