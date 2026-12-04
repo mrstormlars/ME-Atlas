@@ -9,8 +9,9 @@ This directory holds structured, speculative cross-hypothesis research leads gen
 ## Folder Layout
 
 - [`INDEX.md`](INDEX.md) — Summary table and status overview of all leads.
-- [`KERNELS.md`](KERNELS.md) — Sorted internal triage index (3–9 scale) of distilled, testable research kernels extracted by the Devil's Advocate.
-- [`TEMPLATE.md`](TEMPLATE.md) — Standard 1–2 page template required for every lead.
+- [`KERNELS.md`](KERNELS.md) — Internal triage index (3–9 scale) of distilled, testable research kernels extracted by the Devil's Advocate: a ranked table (Plausibility ≥ 2) and a parked table (Plausibility 1).
+- `briefs/` — The deep check and short researcher briefs for the top kernels.
+- [`TEMPLATE.md`](TEMPLATE.md) — Standard template required for every lead. A lead file is at most 1,500 words in total, Section 8 included (check with `wc -w`); leads `001`–`006` predate this limit and are not rewritten.
 - `NNN-short-slug.md` — Individual exploration lead files (e.g., `001-example-loop.md`).
 
 ## Status Labels
@@ -38,7 +39,7 @@ Leads describe biological mechanisms, testable predictions, and observational or
 
 1. **Constrained Creative Draft:** Draft the lead using `TEMPLATE.md`, naming exact `cards/` slugs, specific mediators, a falsifiable prediction, and overlaps with `registry/resources.yaml` and `registry/trials.yaml`.
 2. **Lightweight PubMed Reality Check:** Check PubMed for (a) existing ME/CFS studies on the proposed combination and (b) non-ME/CFS human/medical support for the intermediate steps, recording only fetched PMIDs/DOIs.
-3. **Independent Devil's Advocate Review:** A fresh reviewer context (without seeing the drafting rationale) tries to falsify the lead, checks `contradicts` entries on the connected cards, flags handwaving or implausible timescales, assigns the status label, and extracts any salvageable distilled kernels onto the internal triage scale (`KERNELS.md`).
+3. **Independent Devil's Advocate Review:** A fresh reviewer context (without seeing the drafting rationale) tries to falsify the lead, checks `contradicts` entries on the connected cards, flags handwaving or implausible timescales, assigns the status label, and extracts any salvageable distilled kernels onto the internal triage scale (`KERNELS.md`). Additionally, any kernel the Devil's Advocate scores Novelty 3 gets an independent "already tested?" search by a fresh agent that sees only the kernel text: PubMed and Europe PMC, preprints included (Europe PMC `SRC:PPR`), plus the named cohort's or resource's own publications, with each query, date and hit count recorded. On a hit the kernel is marked `already_known` with the fetched record (no brief), or its Novelty is lowered with the reason recorded.
 
 ## Kernel Triage Scale (3–9, Internal Only)
 
@@ -52,8 +53,8 @@ When a lead yields concrete, narrower empirical tests that survive initial falsi
 
 ## Running the Next Round
 
-See [`docs/plan-explorations.md`](../docs/plan-explorations.md) for the Phase 1/Phase 2 roadmap checklist (Section 5), the 20 × 4 Card × Lens coverage matrix (Section 6), and the tool-agnostic runbook for both **Antigravity** and **Claude Code** (Section 7).
+See [`docs/plan-explorations.md`](../docs/plan-explorations.md) for the roadmap (Section 5), the 20 × 4 Card × Lens record of what each lead touched (Section 6), and the tool-agnostic runbook for both **Antigravity** and **Claude Code** (Section 7).
 
-To start the next unchecked round in a fresh session, paste:
+Rounds are paused until the founder's ruling after the outside response (`docs/plan-explorations.md` Section 5; `docs/pm/DECISIONS.md` 2026-12-04). Do not start round 3 or any later round on your own. Once the founder has ruled that a round may run, paste, naming the round and lens:
 
-> Read `docs/plan-explorations.md` (Sections 5–7), `explorations/INDEX.md`, and `explorations/KERNELS.md`, then execute the next unchecked round end-to-end on branch `docs/explorations-round<N>` following the Step 0–5 runbook and open a PR to `main`.
+> Read `docs/plan-explorations.md` (Sections 5–7), `explorations/INDEX.md`, and `explorations/KERNELS.md`. The founder has ruled that round `<N>` (lens `<L>`) may run. Execute only that round on branch `docs/explorations-round<N>` following the Step 0–5 runbook and open a PR to `main`. If no such ruling is named here, stop and ask.

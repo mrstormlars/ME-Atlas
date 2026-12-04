@@ -4,6 +4,8 @@
 
 # [ID]: [Short Descriptive Title]
 
+> **Length limit:** at most 1,500 words in total for the whole file, Section 8 included (check with `wc -w`). Leads `001`–`006` predate this limit and are not rewritten.
+
 | Field | Value |
 |---|---|
 | **ID** | `NNN` |
