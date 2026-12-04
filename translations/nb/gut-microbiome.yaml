@@ -159,6 +159,18 @@ items:
     sources:
     - pmid:26683192
     source_hash: 554f97be5e7949768650b0af46d7a7e9b59e16959e311a5e21e8546b3f2f2c3a
+  early_signals[1]:
+    text: En eksplorativ studie av n=16 pasienter med postinfeksiøs ME/CFS som oppfylte diagnosekriteriene fra Institute of
+      Medicine, og 19 friske frivillige (resultatdelen oppgir også N=32 for deltakere med alle tre fraksjonene) undersøkte
+      tarmbakterier bundet av serum-IgG som en indirekte markør for mulig translokasjon. Den fant lavere bakteriell rikdom
+      før sortering, ingen forskjell i Shannon-diversitet eller totalt serum-IgG, og begrenset evidens for mikrobiell translokasjon
+      samlet sett, der 11 bakterietaksa viste høyere IgG-skårer hos pasienter og ni hos friske frivillige før korrigering
+      for multippel testing. Funksjonell prediksjon in silico fant 169 predikerte veier og 965 predikerte KEGG Orthology-gener
+      som var anriket i IgG-målrettede bakterier hos pasienter, inkludert stress- og forsvarsveier, sammenlignet med ingen
+      og 10 hos friske frivillige etter korrigering for falsk oppdagelsesrate. Ikke gjentatt ennå.
+    sources:
+    - pmid:43116692
+    source_hash: f38ba909a039a84e97fd58f7780a661200bc53d9093ab2f0abf658d6d30498ae
   links[0]:
     text: En studie med n=106 pasienter som oppfylte både Fukuda-kriteriene og Canadian-kriteriene og 91 friske kontroller
       fant selvrapportert irritabel tarm-syndrom hos 35 pasienter og 3 kontroller. Lavere mangfold innenfor prøvene (jevnhet
@@ -295,3 +307,13 @@ items:
       og inflammatoriske veier, autonom og nevrologisk dysfunksjon, avvik i muskel- og mitokondriefunksjon, forskyvninger
       i stoffskiftet, og forstyrrelser i tarmfysiologi eller tarmbakterier. Bare bakgrunn, ikke evidens for nivået.
     source_hash: b1f69c6487526c592b0a92344f9a0cd593273dea5929d89e3f07270e55d49caa
+  studies[pmid:43116692].finding:
+    text: En kontrollert eksplorativ studie av n=16 pasienter med postinfeksiøs ME/CFS som oppfylte diagnosekriteriene fra
+      Institute of Medicine, og 19 friske frivillige (resultatdelen oppgir også N=32 for deltakere med alle tre fraksjonene)
+      fant lavere bakteriell rikdom i tarmen før sortering (Chao1-indeks), ingen forskjell i Shannon-diversitet og endret
+      samlet sammensetning (betadiversitet). Totalt serum-IgG var ikke forskjellig mellom gruppene, og det var begrenset evidens
+      for mikrobiell translokasjon samlet sett; 11 bakterietaksa viste høyere IgG-skårer hos pasienter og ni hos friske frivillige
+      uten korrigering for multippel testing, mens funksjonell prediksjon in silico fant 169 predikerte veier og 965 predikerte
+      KEGG Orthology-gener som var anriket i IgG-målrettede bakterier hos pasienter mot ingen og 10 hos friske frivillige
+      etter korrigering for falsk oppdagelsesrate. Ikke replikert.
+    source_hash: a8ed2a5e7c324a033d2a2f1fd17271f041b9af1c49e85fc4a9f5801f7b2739e0

@@ -757,3 +757,11 @@
   - pmid:31906988
   tier: 2
   decided_by: ai_audit
+- date: 2026-12-04
+  card: gut-microbiome
+  change: Added study pmid:43116692; Added a paragraph to early_signals
+  reason: Mechanical checks passed and the review agent accepted round 1; no audit was needed.
+  sources:
+  - pmid:43116692
+  tier: 1
+  decided_by: ai_pair
