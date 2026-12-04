@@ -2,6 +2,19 @@
 
 Append-only, newest first. One entry per ruling: date, decision, why.
 
+## 2026-12-04 — Antigravity subagent model tiers and parallel exploration track (founder rulings)
+
+- **Subagent model tiers after migrating from Claude Code to Antigravity.** Because Antigravity selects subagent models via the `Model` argument (`inherit`, `pro`, `flash`, `flash_lite`) rather than agent frontmatter, the founder approved the adjusted three-tier mapping (Option A with `inherit` for the top tier, so the founder controls heavy-model usage manually from the main chat model picker and no subagent spends `pro` quota unprompted):
+  - `inherit` (follows the main session model): `auditor`, `card-reviewer`, `evaluator`, `card-drafter`, `link-drafter`, plus the exploration drafter and exploration skeptic (devil's advocate) roles.
+  - `flash`: `worker`, `card-translator`, `fulltext-scanner`, `trial-mapper`, `resource-drafter`, `bridge-surveyor`, `hypothesis-surveyor`. (An orchestrator may still raise `worker` to `inherit` for unusually complex architectural changes.)
+  - `flash_lite`: `paper-classifier`.
+  - Why: keeps routine steps fast and low-cost while reserving the founder's chosen main model for judgement, verification and cross-disciplinary biomedical reasoning; fully reversible once the founder checks the concrete model mapping in the Antigravity Subagents pane.
+- **Parallel creative exploration track (`explorations/`).** The founder approved creating a strictly separated repository folder (`explorations/`) for systematic, creative cross-hypothesis exploration aimed at generating testable research leads (never published on the website, never part of the evidence base, never treatment advice).
+  - Scope of the first round: structure and overview plan (`docs/plan-explorations.md`, `explorations/README.md`, `explorations/TEMPLATE.md`, `explorations/INDEX.md`) plus a manual pilot of 3 leads using **Lens 1 (self-reinforcing feedback loops `A -> B -> C -> A` filtered through PEM/chronicity)**, each passing through a 3-step funnel: constrained creative draft -> lightweight PubMed reality check (only fetched PMIDs cited; model knowledge explicitly labelled unverified) plus check against `registry/resources.yaml` and `registry/trials.yaml` -> independent Devil's Advocate review in a fresh context (`inherit`).
+  - **Distilled testable kernels table (`explorations/KERNELS.md`, founder ruling 2026-12-04).** After reviewing the pilot outcome (all three 3-node loops rated `early_idea`, each yielding narrower testable kernels in Section 8), the founder approved surfacing distilled testable kernels in a dedicated sorted table (`explorations/KERNELS.md`) using Option 1: three 1–3 criteria summed to **3–9** (**Novelty & specificity** 1–3, **Plausibility against cards** 1–3, **Testability & low barrier** 1–3), always scored by the independent Devil's Advocate (never the drafter) and explicitly labelled as internal exploration triage, never scientific evidence grading.
+  - Out of scope for the pilot: any changes to `cards/`, `drafts/`, `src/` or the website; new permanent subagent definitions; automation or Python tooling.
+  - Why: leverages cross-disciplinary LLM breadth to surface concrete, falsifiable research leads while keeping a watertight wall against ME Atlas's published evidence pipeline and avoiding building tooling before verifying that the leads are useful.
+
 ## 2026-11-28 — A fourth attempt for `autonomic-imbalance` (founder ruling)
 
 - The founder, in chat on 2026-11-28 after the third attempt (pull request 129): "Do a 4th attempt". Asked how it should run, the founder chose to fix the context first.
