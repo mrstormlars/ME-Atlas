@@ -60,33 +60,23 @@ Every candidate lead must pass sequentially through three steps before receiving
     - `already_known` — The core connection is already directly tested or established in published ME/CFS literature.
     - `discarded` — Refuted by existing `contradicts` studies, physiologically implausible, or collapses into generic handwaving under scrutiny.
   - **Distilled kernel triage (3–9, Option 1 per `docs/pm/DECISIONS.md` 2026-12-04):** Extracts any salvageable, narrow empirical tests into `explorations/KERNELS.md` and scores each 1–3 on **Novelty & specificity**, **Plausibility against cards**, and **Testability & low barrier** (summed **3–9**, tie-breaking by Plausibility, then Novelty, then Kernel ID) along with its biggest falsifying caveat. This 3–9 score is strictly internal triage (never scientific evidence grading) and is assigned only by the independent Devil's Advocate in a fresh context, never by the drafter.
+  - **Novelty 3 check:** Any kernel the Devil's Advocate scores Novelty 3 gets an independent "already tested?" search by a fresh agent that sees only the kernel text: PubMed and Europe PMC, preprints included (Europe PMC `SRC:PPR`), plus the named cohort's or resource's own publications, with each query, date and hit count recorded. On a hit the kernel is marked `already_known` with the fetched record (no brief), or its Novelty is lowered with the reason recorded.
 
-## 5. Execution Roadmap & Checklists (Phase 1 & Phase 2)
+## 5. Roadmap
 
-Every completed round checks off the item below **and** updates the 20 × 4 coverage matrix in Section 6.
-
-### Phase 1 — Breadth & Validation (all 20 cards + all 4 lenses)
+Rounds 3–10 are **paused** (`docs/pm/DECISIONS.md` 2026-12-04, "Exploration track: depth before breadth"). The track goes deep on the top kernels first and then waits for an outside response.
 
 - [x] **Setup:** Directory structure, template, 3–9 kernel triage scale, `KERNELS.md` (PR #132)
 - [x] **Round 1 — Lens 1 (Feedback loops):** Leads `001`–`003`, 9 cards covered, 5 kernels (PR #132)
-- [x] **Round 2 — Lens 2 (Swanson bridges):** Leads `004`–`006`, 6 new cards covered (15/20 total), 5 new kernels, first `discarded` lead (PR #133)
-- [ ] **Round 3 — Cover the 5 remaining untouched cards** (`autoimmunity-autoantibodies-b-cells`, `infection-trigger`, `mast-cell-activation`, `persistent-enterovirus-infection`, `small-fibre-neuropathy`) via Lens 2 Swanson bridges (3 leads `007`–`009`; pair the 5th untouched card with a complementary card not yet seen under Lens 2) -> **20/20 cards covered**
-- [ ] **Round 4 — Lens 3 (Paradox & timescale filter):** 3 leads (`010`–`012`) targeting 12–48 h delayed PEM kinetics and sharp cross-card paradoxes
-- [ ] **Round 5 — Lens 4 (Multi-marker disease analogies):** 3 leads (`013`–`015`) importing specific assays/mechanisms from neighbouring conditions sharing 3–4 ME Atlas dysfunctions
-- [ ] **Phase 1 Stop/Go Checkpoint (founder review):** Review `KERNELS.md` top scorers (7–9/9) across all 4 lenses and confirm whether to proceed to Phase 2 (systematic 20 × 4 matrix completion) and/or deep-dive top kernels
+- [x] **Round 2 — Lens 2 (Swanson bridges):** Leads `004`–`006`, 6 new cards covered, 5 new kernels, first `discarded` lead (PR #133)
+- [x] **Deep check of `K-003a`, `K-005a`, `K-003b` (done 2026-12-04):** independent "already tested?" search per kernel (PubMed, Europe PMC with preprints, the named cohort's own publications), mechanical PMID check, and a researcher brief of at most 600 words for each kernel that stands. All three are `stands`; briefs written. Files are under `explorations/briefs/` (`deep-check-2026-12-04.md`, `K-003a.md`, `K-005a.md`, `K-003b.md`). This supersedes the former Round 10 deep-dive.
+- [ ] **Outside-response checkpoint (founder decision, pending):** The founder chooses whether, and to whom, the briefs are shown. The response decides whether the track continues. Rounds are not started before this ruling.
+- [ ] **After the checkpoint, optional:** one round under Lens 3 (paradox and timescale) and one under Lens 4 (disease analogies), each only if the founder rules so. There is no coverage requirement.
+- Paused, not scheduled (former Rounds 3–9: remaining untouched cards under Lens 2, Lens 3, Lens 4, and expansions of Lenses 1–4 across the cards).
 
-### Phase 2 — Systematic 20 × 4 Matrix Completion & Top-Kernel Deep-Dive (contingent on Phase 1 checkpoint)
+## 6. Card × Lens Record (20 × 4)
 
-- [ ] **Round 6 — Lens 1 expansion:** Cover remaining biologically suitable cards not yet seen under Lens 1 (mark structurally unsuitable upstream cards `n/a` with reason rather than forcing loops)
-- [ ] **Round 7 — Lens 2 expansion:** High-value unlinked pairs among cards not yet seen under Lens 2
-- [ ] **Round 8 — Lens 3 expansion:** Remaining cards with genuine timescale/paradox tension (mark structurally non-applicable cards `n/a`)
-- [ ] **Round 9 — Lens 4 expansion:** Remaining cards via multi-marker disease analogies
-- [ ] **Round 10 — Top-Kernel Deep-Dive & Preprint Audit:** Deep-check every 7–9/9 kernel in `KERNELS.md` (recent preprints/literature, statistical power, 1-page researcher brief per surviving kernel)
-- [ ] **External Feedback Checkpoint (founder decision):** Select the 2–3 strongest surviving kernels to share with an ME/CFS researcher or Science for ME for critique
-
-## 6. 20 × 4 Card × Lens Coverage Matrix
-
-Every completed round **must** update both the Section 5 checklist above and this coverage matrix.
+This matrix records which cards each lead touched. It is a record, not a target: no round is run to fill cells, and empty cells are not a to-do list. Step 3 of a round may still record the cells it covered.
 
 **Cell legend:**
 - `NNN` — Covered by lead `NNN` (e.g., `001`)
@@ -119,7 +109,7 @@ Every completed round **must** update both the Section 5 checklist above and thi
 
 ## 7. Tool-Agnostic Runbook (Antigravity & Claude Code)
 
-Any fresh session in either Antigravity or Claude Code can execute the next unchecked round using this section alone, without prior chat history.
+Any fresh session in either Antigravity or Claude Code can execute a round using this section alone, without prior chat history. Rounds are paused until the founder's ruling after the outside response (Section 5); do not start one before that.
 
 ### 7.1 Role & Platform Mapping
 
@@ -128,13 +118,14 @@ Any fresh session in either Antigravity or Claude Code can execute the next unch
 | **Orchestrator** | Selects next unchecked round, coordinates steps, enforces boundaries, opens PR | Main session (founder-selected model) | Main session (`opus`) |
 | **Drafter** | Drafts 3 non-overlapping leads (`Steps 1 & 2` of funnel) with live PubMed & registry checks | `inherit` (never `pro` unless founder explicitly requests it) | `opus` |
 | **Devil's Advocate** *(1 fresh read-only agent per lead)* | Independently falsifies 1 lead against `cards/`, writes Section 8 & 3–9 kernel scores | `inherit` (3 parallel read-only subagents) | `opus` (3 parallel read-only subagents) |
+| **Novelty-3 searcher** *(1 fresh agent per Novelty 3 kernel)* | Independent "already tested?" search seeing only the kernel text; records queries, dates, hit counts | `inherit` | `opus` |
 | **Worker / Integrator** | Integrates verbatim Section 8, updates `INDEX.md`, re-sorts `KERNELS.md`, updates roadmap/matrix & `STATUS.md` | `flash` | `sonnet` |
 | **Contract Evaluator** | Fresh-context audit of diff scope, citations, arithmetic, sorting, and rules (`PASS` / `FAIL`) | `inherit` | `opus` |
 
 ### 7.2 Step-by-Step Round Checklist (Steps 0–5)
 
 - **Step 0 — Orient & branch:**
-  1. Read `docs/plan-explorations.md` (find the first unchecked round in Section 5 and open cells in Section 6), `explorations/INDEX.md`, and `explorations/KERNELS.md`.
+  1. Read `docs/plan-explorations.md` (Section 5 for the founder's current ruling on which round, if any, to run; Section 6 for cells already covered), `explorations/INDEX.md`, and `explorations/KERNELS.md`.
   2. Run `uv run python -m me_atlas.map report` to view current unlinked/proposed map gaps.
   3. Create branch `docs/explorations-round<N>` from `main` (never commit or push directly to `main`).
 
@@ -147,6 +138,7 @@ Any fresh session in either Antigravity or Claude Code can execute the next unch
      - Flag animal, *in vitro*, or non-ME/CFS disease studies explicitly in Section 6b.
   4. Run live PubMed E-utilities checks (`esummary.fcgi` / `efetch.fcgi` / `esearch.fcgi`) via `uv run python` (`me_atlas.http.load_dotenv` + `httpx` against `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/` using `CONTACT_EMAIL` and optional `NCBI_API_KEY`, respecting NCBI rate limits and **never writing to `data/cache/pubmed/`**).
   5. Enforce strict section & citation hygiene:
+     - Length: a lead file is at most 1,500 words in total, Section 8 included (check with `wc -w`); leads `001`–`006` predate this limit and are not rewritten.
      - Every non-card PMID cited anywhere in Sections 1–6 **must** appear in Section 6 with its full verbatim italicized PubMed title and 4-digit `(YYYY)` year.
      - **Zero** PMIDs and **zero** bare 7–9 digit numbers in Section 7 (*Unverified general medical knowledge & speculative reasoning*).
      - Check `registry/trials.yaml` and `registry/resources.yaml` and use only verified NCT IDs and resource names.
@@ -161,11 +153,13 @@ Any fresh session in either Antigravity or Claude Code can execute the next unch
      - Citation hygiene (unverified PMIDs, case-definition drift, missing preclinical caveats, or treatment advice).
   3. Return verbatim Section 8 (with subsections *Strongest objections*, *Handwaving / physiological plausibility check*, *Conflicts with card `contradicts` studies*, *Status verdict & rationale* assigning `promising` / `early_idea` / `already_known` / `discarded`, and *Distilled testable kernels & triage scores (3–9)* with 1–2 kernels scored 1–3 × 3 = 3–9 and biggest falsifying caveats) plus a one-line `INDEX.md` summary.
 
+  4. **Novelty 3 check:** For every kernel scored Novelty 3, the orchestrator starts a fresh agent that is given only the kernel text (not the lead file or its rationale). It searches PubMed and Europe PMC, preprints included (`SRC:PPR`), and the named cohort's or resource's own publications, recording each query, date and hit count. On a hit the kernel is marked `already_known` with the fetched record (no brief), or its Novelty is lowered with the reason recorded.
+
 - **Step 3 — Integration (Worker / Integrator, fast/medium tier):**
   1. Update each lead's metadata `Status` and replace Section 8 verbatim (do **not** alter Sections 1–7).
   2. Append the 3 new rows to `explorations/INDEX.md` with relative title links, lens, exact card slugs, status, and summary.
-  3. Merge new kernels into `explorations/KERNELS.md` and re-sort **all** kernels strictly descending by `Total`, tie-break `Plaus.` (desc) -> `Novelty` (desc) -> `Kernel ID` (asc), renumbering Rank `1..N` and ordering the `## Score rationales & falsifying caveats` bullets in the exact same `1..N` order (preserving existing rows/bullets verbatim).
-  4. Check off the round in Section 5 and populate the newly covered cells in Section 6 of `docs/plan-explorations.md`.
+  3. Merge new kernels into `explorations/KERNELS.md` and re-sort **only the ranked table** (Plausibility ≥ 2) strictly descending by `Total`, tie-break `Plaus.` (desc) -> `Novelty` (desc) -> `Kernel ID` (asc), renumbering Rank `1..N` and ordering the ranked rationale bullets in the same order. A kernel with Plausibility 1 goes into the unranked "Parked kernels (Plausibility 1)" table, with its bullet under the parked sub-heading. Preserve existing rows/bullets verbatim.
+  4. Record the round in Section 5 and the cells it covered in Section 6 of `docs/plan-explorations.md`.
   5. Update priority 3 in `docs/pm/STATUS.md` with the round number, branch, verdicts, and updated `KERNELS.md` counts.
 
 - **Step 4 — Independent Contract Evaluation (Contract Evaluator, fresh subagent, heavy tier):**
@@ -173,7 +167,7 @@ Any fresh session in either Antigravity or Claude Code can execute the next unch
   2. Verify all `../cards/<slug>.yaml` paths and relative Markdown links across new leads, `INDEX.md`, and `KERNELS.md`.
   3. Exhaustively audit every PMID across all new leads + `INDEX.md` + `KERNELS.md`: every non-card PMID appears in Section 6 with full verbatim title + 4-digit year; 0 PMIDs and 0 bare 7–9 digit numbers appear in Section 7.
   4. Verify all NCT IDs and resource names against `registry/trials.yaml` and `registry/resources.yaml`.
-  5. Verify `KERNELS.md` arithmetic (`Novelty + Plaus. + Testab. = Total`) and exact tie-break sort order (`Total` desc -> `Plaus.` desc -> `Novelty` desc -> `Kernel ID` asc), matching Section 8 verbatim.
+  5. Verify `KERNELS.md` arithmetic (`Novelty + Plaus. + Testab. = Total`), that the ranked table holds only Plausibility ≥ 2 kernels in exact tie-break sort order (`Total` desc -> `Plaus.` desc -> `Novelty` desc -> `Kernel ID` asc) and every Plausibility 1 kernel is in the parked table, matching Section 8 verbatim. Verify every Novelty 3 kernel has a recorded "already tested?" search. Verify the lead is at most 1,500 words (`wc -w`).
   6. Verify zero treatment advice and that `docs/plan-explorations.md` (Sections 5 & 6) and `docs/pm/STATUS.md` match the actual round output.
   7. If `FAIL`, fix all findings in one batch (if adding a verified citation to Section 6 post-review, append a brief bracketed note `*(post-review hygiene fix: ...)*` in Section 8 without rewriting the critic's text) and re-run the evaluator until `PASS`.
 
@@ -182,6 +176,6 @@ Any fresh session in either Antigravity or Claude Code can execute the next unch
 
 ### 7.3 Standard Handoff Prompt
 
-Copy-paste prompt to start the next round in any fresh Antigravity or Claude Code session:
+Rounds are paused until the founder's ruling after the outside response (Section 5; `docs/pm/DECISIONS.md` 2026-12-04). Do not start round 3 or any later round from this prompt. When the founder has ruled that a round may run, name the round and lens in the prompt:
 
-> Read `docs/plan-explorations.md` (Sections 5–7), `explorations/INDEX.md`, and `explorations/KERNELS.md`, then execute the next unchecked round end-to-end on branch `docs/explorations-round<N>` following the Step 0–5 runbook (including independent Devil's Advocates, `KERNELS.md` re-sort, matrix update, and Contract Evaluator `PASS`) and open a PR to `main`.
+> Read `docs/plan-explorations.md` (Sections 5–7), `explorations/INDEX.md`, and `explorations/KERNELS.md`. The founder has ruled that round `<N>` (lens `<L>`) may run. Execute only that round end-to-end on branch `docs/explorations-round<N>` following the Step 0–5 runbook (including independent Devil's Advocates, the Novelty 3 check, `KERNELS.md` re-sort, matrix record, and Contract Evaluator `PASS`) and open a PR to `main`. If no such ruling is named here, stop and ask.
