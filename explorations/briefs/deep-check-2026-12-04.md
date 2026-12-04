@@ -246,8 +246,8 @@ Caveats carried into the brief:
 | 10.1101/2025.08.06.25333109 | PPR1065126 | Initial findings from the DecodeME genome-wide association study of myalgic encephalomyelitis/chronic fatigue syndrome | 2025 | not PubMed; preprint, not peer reviewed |
 | 10.21203/rs.3.rs-9702020/v1 | PPR1208352 | Biological Insights from Genome-Wide Association Studies and Whole Genome Sequencing of Myalgic Encephalomyelitis/Chronic Fatigue Syndrome | 2026 | not PubMed; preprint, not peer reviewed |
 | 10.64898/2026.09.09.26362115 | PPR1319214 | Seven replicated genomic associations of myalgic encephalomyelitis (ME/CFS): a biobank study | 2026 | not PubMed; preprint, not peer reviewed |
-| 10.64898/2026.06.29.26356818 | not stated in the search file | symptom clusters in DecodeME (title not stated in the search file) | 2026 | not PubMed; preprint, not peer reviewed |
-| 10.64898/2026.06.08.26355171 | not stated in the search file | genetic overlap with IBS and psychiatric traits (title not stated in the search file) | 2026 | not PubMed; preprint, not peer reviewed |
+| 10.64898/2026.06.29.26356818 | PPR1263910 | Cluster analysis of ME/CFS symptoms in DecodeME reveals two subgroups and a link to onset type | 2026 | not PubMed; preprint, not peer reviewed |
+| 10.64898/2026.06.08.26355171 | PPR1250636 | Global and local genetic overlap among ME/CFS, irritable bowel syndrome and psychiatric traits: a hypothesis-generating analysis | 2026 | not PubMed; preprint, not peer reviewed |
 
 ## Mechanical PMID check
 
