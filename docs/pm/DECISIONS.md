@@ -2,6 +2,14 @@
 
 Append-only, newest first. One entry per ruling: date, decision, why.
 
+## 2026-12-06 — The site stops calling every card a proposed cause (founder ruling)
+
+- A second reply on Science for ME said the list confuses cause and effect (circadian rhythm disruption and reduced blood flow are usually seen as effects of ME/CFS), and that the circadian card's analysis was muddled and hard to read. The project manager checked: the front page calls every card "one proposed cause", but 14 of the 20 cards sit in the layer `dysfunction`, differences measured in patients; the circadian card itself says it cannot tell cause from consequence. The framing overstated, not the card. One 1996 study did propose disrupted rhythms as a possible initiating factor, so "never suggested" is slightly too strong, but the point stands.
+- The project manager recommended correcting the framing now through `/orchestrator` and taking readability up later in `/brainstorm`. The founder: "Ja, rett innrammingen".
+- So: site-wide headings and titles name both proposed causes and abnormalities found in patients; `dysfunction` cards carry a plain label that cause or consequence is not known; one sentence near the ladder says rungs 1 to 3 show a difference, not a cause. No card, level or layer changes. Brief: `docs/pm/brief-framing-causes.md`. The founder decides the final wording in the pull request.
+- This is a correction of an overstatement, not new building; the pause on new building stands. Readability of the card texts (plain-language summaries) is a later `/brainstorm`.
+- Why: credibility is the product, and a headline that contradicts the cards' own text is the kind of overstatement the forum reads first.
+
 ## 2026-12-06 — ME Atlas sets itself clearly apart from the other AI-built ME/CFS atlases (founder ruling)
 
 - The founder posted the introduction on Science for ME and got a first reply pointing to two earlier threads about similar projects: Solving ME/CFS (solvingmecfs.org, started November 2026: 283 findings graded by replication, 31 hypotheses, a working mechanistic model, ranked experiments, a dataset catalogue, and a page that grades treatments patients try) and ME/CFS Atlas (mecfsatlas.com, started April 2026: a corpus of thousands of study records with an evidence level per paper and a chat tool). Both are built by non-specialists with AI agents. The forum's main objections in those threads also apply to ME Atlas: AI takes the published literature at face value ("garbage in, garbage out") and misses the accumulated negative data; summaries overstate findings; a level is read as a mark of quality; and another source dilutes rather than helps.
