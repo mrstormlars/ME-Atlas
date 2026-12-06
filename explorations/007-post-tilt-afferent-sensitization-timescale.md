@@ -16,7 +16,7 @@
 
 ## 1. Core idea (1 paragraph)
 
-The contradiction sits inside one study: in 278 patients meeting both the CFS and ME criteria and 30 controls, pain, fatigue and concentration scores rose after a tilt and were **still raised at 7 days**, unrelated to the fall in cerebral blood flow (CBF) (`pmid:33585505`). A 26% CBF fall reversing on lying down (`pmid:32140630`) has a time constant of minutes; the tail has one of days. We propose the days-long arm is **nociceptive-afferent**: dependent venous pooling with α1-adrenergically amplified vasoconstriction drives a metabolite barrage onto group III/IV muscle and fascial afferents, producing dorsal-horn sensitisation and peripheral cyclooxygenase-2/neurotrophin upregulation that decays over days. The tail should therefore track dependent hypoperfusion, not an equally large CBF fall without pooling.
+The contradiction sits inside one study: in 278 patients meeting both the CFS and ME criteria and 30 controls, pain, fatigue and concentration scores rose after a tilt and were **still raised at 7 days**, unrelated to the fall in cerebral blood flow (CBF) (`pmid:33585505`). A 26% CBF fall at the end of tilt (`pmid:32140630`) is assumed (unverified) to recover within minutes of lying down; the tail lasts days. We propose the days-long arm is **nociceptive-afferent**: dependent venous pooling with α1-adrenergically amplified vasoconstriction drives a metabolite barrage onto group III/IV muscle and fascial afferents, producing dorsal-horn sensitisation and peripheral cyclooxygenase-2/neurotrophin upregulation that decays over days. The tail should therefore track dependent hypoperfusion, not an equally large CBF fall without pooling.
 
 ## 2. Proposed mechanistic chain
 
@@ -94,4 +94,4 @@ PubMed searches run 2026-12-06, each `(chronic fatigue syndrome[tiab] OR myalgic
 
 - **Biggest falsifying caveat (`K-007a`):** thresholds at baseline by 24 h, or equal falls after supine rest.
 
-*(post-review hygiene fix: `NCT07312409` removed from Section 5; `registry/trials.yaml` lists it as a taurine-supplementation study with `mapping: rejected`, as the reviewer noted.)*
+*(post-review hygiene fix: `NCT07312409` removed from Section 5; `registry/trials.yaml` lists it as a taurine-supplementation study with `mapping: rejected`, as the reviewer noted. Section 1 reworded: the card supports the 26% fall at the end of tilt for `pmid:32140630`, not its reversal on lying down, which is now marked as an unverified assumption.)*
