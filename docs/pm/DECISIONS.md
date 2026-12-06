@@ -2,6 +2,14 @@
 
 Append-only, newest first. One entry per ruling: date, decision, why.
 
+## 2026-12-06 — ME Atlas sets itself clearly apart from the other AI-built ME/CFS atlases (founder ruling)
+
+- The founder posted the introduction on Science for ME and got a first reply pointing to two earlier threads about similar projects: Solving ME/CFS (solvingmecfs.org, started November 2026: 283 findings graded by replication, 31 hypotheses, a working mechanistic model, ranked experiments, a dataset catalogue, and a page that grades treatments patients try) and ME/CFS Atlas (mecfsatlas.com, started April 2026: a corpus of thousands of study records with an evidence level per paper and a chat tool). Both are built by non-specialists with AI agents. The forum's main objections in those threads also apply to ME Atlas: AI takes the published literature at face value ("garbage in, garbage out") and misses the accumulated negative data; summaries overstate findings; a level is read as a mark of quality; and another source dilutes rather than helps.
+- The project manager put two options: set ME Atlas clearly apart and continue on its own, or contact the author of Solving ME/CFS about working together. Recommended the first. The founder: "Skille oss tydelig ut".
+- So: the founder answers in the thread in their own words (rule 12b), names both projects, says briefly what ME Atlas does differently (one page per hypothesis on a fixed ladder; the case definition recorded for every study and Oxford-only evidence capped; an independent audit of every level change; no treatment advice and no mechanistic model of its own), states plainly that the ladder does not grade the quality of a study (blinding, selective reporting, subjective outcomes), and asks whether the forum sees value in it. No new building in answer to the thread; the two-to-three-week pause stands. No contact with the other projects for now.
+- The near-identical name ("ME Atlas" and "ME/CFS Atlas", both with Norwegian founders) is noted as a risk of confusion; a rename is not decided now.
+- Why: ME Atlas's narrow scope and its refusal of treatment advice are a real difference from Solving ME/CFS, and that difference is the reason for it to exist; it has to be said before readers file the Atlas as a copy. Reversible: collaboration can be raised later if the forum or the other author shows interest.
+
 ## 2026-12-06 — Exploration track unparked for Lens 4 trial (founder ruling)
 
 - The founder overruled the earlier 2026-12-06 parking of the exploration track ("Parkeringen overprøves"): further exploration carries no credibility risk given the watertight wall and Zenodo exclusion, only token cost, and low hit rate is expected in exploratory work.
