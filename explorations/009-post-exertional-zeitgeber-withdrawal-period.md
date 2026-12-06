@@ -43,7 +43,7 @@
 Checked against `registry/resources.yaml` and `registry/trials.yaml`:
 
 - **Resources:** **AusME Registry and Biobank** is registered as holding biospecimens, clinical data and questionnaires, **mapMECFS** clinical data, **UK ME/CFS Biobank** and **searchMECFS** biospecimens; whether any holds actigraphy or light data is **not stated in the registry**.
-- **Trials:** `NCT07545499` (observational, circadian-based physical function in post-COVID syndrome, `RECRUITING`) is the closest host for an actigraphy-plus-dosimetry add-on, though not ME/CFS-specific; `NCT05719493` (`ACTIVE_NOT_RECRUITING`) may hold baseline actigraphy.
+- **Trials:** `NCT07545499` (observational, circadian-based physical function in post-COVID syndrome, `RECRUITING`) is the closest host for an actigraphy-plus-dosimetry add-on, though not ME/CFS-specific.
 
 ## 6. Literature reality check (verified fetched records)
 
@@ -85,10 +85,12 @@ Both **human, non-ME/CFS**: `PMID:10381883` — *Stability, precision, and near-
 ### Distilled testable kernels & triage scores (3–9)
 *Assigned only by the independent Devil's Advocate (internal triage only, not evidence grading; tie-break: Plausibility, Novelty, Kernel ID).*
 
-|Kernel ID|Distilled testable kernel|Novelty|Plaus.|Testab.|Total|Low-barrier data / trial hook|
+|Kernel ID|Distilled testable kernel|Novelty (1–3)|Plaus. (1–3)|Testab. (1–3)|Total (3–9)|Low-barrier data / trial hook|
 |---|---|---:|---:|---:|---:|---|
 |`K-009a`|In existing ME/CFS actigraphy-plus-light series: does a day's light dose predict next-day sleep timing within-person? No challenge, no period estimate.|2|2|2|**6**|**AusME Registry and Biobank**, **UK ME/CFS Biobank**, **mapMECFS** (actigraphy not stated); `NCT07545499`|
 |`K-009b`|Dim-light melatonin onset at days 0, 3, 7 after one submaximal challenge, CCC/ICC versus step-matched controls, replacing the autocorrelation period.|2|2|1|**5**|New study required; `NCT07545499` could host dosimetry|
 
 - **Biggest falsifying caveat (`K-009a`):** no within-person light-dose/next-day-timing link removes the last entrainment arm.
 - **Biggest falsifying caveat (`K-009b`):** melatonin onset unchanged while the autocorrelation period lengthens: a fragmentation artefact.
+
+*(post-review hygiene fix: `NCT05719493` removed from Section 5; `registry/trials.yaml` lists it as an interventional study, and the registry does not state that it holds actigraphy. Kernel table headers aligned with `TEMPLATE.md`; scores unchanged.)*
