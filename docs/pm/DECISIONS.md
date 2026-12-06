@@ -2,6 +2,15 @@
 
 Append-only, newest first. One entry per ruling: date, decision, why.
 
+## 2026-12-06 — The Atlas is introduced on Science for ME first; the kernel briefs wait (founder ruling)
+
+- The Lens 3 round (pull request 140) gave no kernel above 6 of 9: across nine leads and three lenses the larger mechanisms fell and what survived were calls to repeat one finding with better controls, which the "What is missing" page already lists mechanically. The founder then asked how Science for ME works and whether the occasion should rather be used to introduce ME Atlas in general, and reported the state of outreach: a positive first reply from the Norwegian ME Association's researcher and nothing since, no reply from researchers in Bergen, and no measurable activity on the site.
+- The project manager recommended introducing the Atlas itself and holding the briefs back. The founder: "Ja, atlaset først".
+- So: the first post on Science for ME presents ME Atlas and asks readers to find what is wrong with a card . The founder writes the post, any message to the moderators and every reply in the thread in their own words: the forum's rule 12b says members may not post AI-generated material, in threads or private messages, and that links to anything off site that breaks the rules are not allowed. The founder asks the moderators first whether a thread that links to an AI-drafted site is allowed. A list of facts the project manager drafted for the founder is kept out of the repository at the founder's request. No card text and no kernel brief is pasted into the forum. This replaces the part of the ruling below that sent the briefs to Science for ME.
+- The exploration track is parked: no further round, and the briefs are taken up again only if an outside reader shows interest.
+- Alongside the post: one short follow-up to the ME Association's researcher with one concrete ask, and the Bergen researchers reached through an introduction rather than a second email. Then two to three weeks without new building, reading the visit counter and the replies.
+- Why: the Atlas is the product and the milestone has always been to show it to Science for ME, MEpedia and a patient organisation; no site traffic is what one expects from a site that has not been shown where its readers are. A first impression made with AI-generated hypotheses would colour how the graded cards are read. Reversible: the briefs stay in the repository.
+
 ## 2026-12-06 — One Lens 3 round before the briefs are posted (founder ruling)
 
 - The founder asked whether more rounds should run before anything is shown, to find more or better leads. The project manager advised against rounds as a way to find better leads (the internal score cannot tell what interests a researcher, and no outside reader has yet calibrated it), named the counter-argument (6 leads is a small sample, two lenses are untried, a first impression is made once), and said that one round of Lens 3 was the only one defensible now. The founder: "Ja, én runde".
