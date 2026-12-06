@@ -2,6 +2,13 @@
 
 Append-only, newest first. One entry per ruling: date, decision, why.
 
+## 2026-12-06 — One Lens 3 round before the briefs are posted (founder ruling)
+
+- The founder asked whether more rounds should run before anything is shown, to find more or better leads. The project manager advised against rounds as a way to find better leads (the internal score cannot tell what interests a researcher, and no outside reader has yet calibrated it), named the counter-argument (6 leads is a small sample, two lenses are untried, a first impression is made once), and said that one round of Lens 3 was the only one defensible now. The founder: "Ja, én runde".
+- So: one round of Lens 3 (paradox and timescale), three leads `007`–`009`, runs before the post on Science for ME, under the simplified rules of pull request 138 (leads at most 1,500 words, Plausibility 1 parked, an independent "already tested?" search for any Novelty 3 kernel). No coverage requirement decides which cards it uses. This changes the order set on 2026-12-04, where Lens 3 came after the outside response; the rest of that ruling stands.
+- No further round, Lens 4 included, before the outside response.
+- Why: Lens 3 is the lens most likely to give something a specialist has not already thought of, and the round is the first test of the simplified rules. Reversible: the leads stay in `explorations/` whatever is posted.
+
 ## 2026-12-06 — `explorations/` stays out of the Zenodo archive; the briefs go to Science for ME (founder rulings)
 
 - The deep check (pull request 138) found that the two existing Zenodo versions predate `explorations/` and that nothing excluded the folder, so the next release would have archived it under the dataset's DOI. The founder: "utelat explorations fra publiseringen og kjør en ny publisering nå".
