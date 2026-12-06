@@ -2,6 +2,13 @@
 
 Append-only, newest first. One entry per ruling: date, decision, why.
 
+## 2026-12-06 — Exploration track unparked for Lens 4 trial (founder ruling)
+
+- The founder overruled the earlier 2026-12-06 parking of the exploration track ("Parkeringen overprøves"): further exploration carries no credibility risk given the watertight wall and Zenodo exclusion, only token cost, and low hit rate is expected in exploratory work.
+- So: one round of Lens 4 (multi-marker disease analogies), three leads `010`–`012`, runs now under the simplified rules (leads at most 1,500 words, Plausibility 1 parked, independent "already tested?" search for any Novelty 3 kernel) on branch `docs/explorations-round4`. After all four lenses have been tried once, the founder will compare their yields and decide whether to apply the best-performing lens selectively to remaining uncovered cards.
+- The Science for ME plan (introducing ME Atlas itself first, holding the kernel briefs back) stays unchanged.
+- Why: all four lenses should be tested at least once before judging the method, and Lens 4 (importing established assays/biomarkers from better-studied conditions) directly matches the pattern behind the strongest kernels so far (`K-003a`, `K-005a`, `K-003b`). Reversible: `explorations/` remains separate from `cards/`, the site, and Zenodo releases.
+
 ## 2026-12-06 — The Atlas is introduced on Science for ME first; the kernel briefs wait (founder ruling)
 
 - The Lens 3 round (pull request 140) gave no kernel above 6 of 9: across nine leads and three lenses the larger mechanisms fell and what survived were calls to repeat one finding with better controls, which the "What is missing" page already lists mechanically. The founder then asked how Science for ME works and whether the occasion should rather be used to introduce ME Atlas in general, and reported the state of outreach: a positive first reply from the Norwegian ME Association's researcher and nothing since, no reply from researchers in Bergen, and no measurable activity on the site.
