@@ -21,7 +21,7 @@ SITE_URL = "https://mrstormlars.github.io/ME-Atlas/"
 REPO_URL = "https://github.com/mrstormlars/ME-Atlas"
 LICENCE_ID = "CC-BY-4.0"
 LICENCE_URL = "https://creativecommons.org/licenses/by/4.0/"
-TITLE = "ME Atlas: evidence cards on the causes of ME/CFS and long COVID"
+TITLE = "ME Atlas: evidence cards on proposed causes and abnormalities in ME/CFS and long COVID"
 
 RIGHTS_NOTE = "Article titles and sentences quoted from papers stay with their rights holders and are not relicensed."
 LANGUAGE_NOTE = (
