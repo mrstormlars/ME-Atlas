@@ -73,6 +73,7 @@ Rounds 3–10 are **paused** (`docs/pm/DECISIONS.md` 2026-12-04, "Exploration tr
 - [x] **Lens 3 round (done 2026-12-06):** run under the ruling in `docs/pm/DECISIONS.md` 2026-12-06, "One Lens 3 round before the briefs are posted". Leads `007`–`009`; verdicts 2 `early_idea`, 1 `discarded`, none `promising`. Kernels `K-007a`, `K-008a`, `K-009a` and `K-009b` are ranked; `K-008b` is parked (Plausibility 1). No new kernel scored Novelty 3, so no "already tested?" search was required. Branch `docs/explorations-lens3`.
 - [x] **Lens 4 round (done 2026-12-06):** run under the ruling in `docs/pm/DECISIONS.md` 2026-12-06, "Exploration track unparked for Lens 4 trial". Leads `010`–`012`; verdicts `2 early_idea`, `1 discarded`, none `promising`. Kernels `K-010a` and `K-011a` are ranked; `K-011b` and `K-012a` are parked (Plausibility 1). No new kernel scored Novelty 3, so no "already tested?" search was required. Branch `docs/explorations-round4`.
 - [x] **Round 5 — Lens 2 on strong uncovered cards (done 2026-12-06):** run under the ruling in `docs/pm/DECISIONS.md` (2026-12-06, "Selective Lens 2 and Lens 1 rounds on strong uncovered cards"). Leads `013`–`015`; verdicts `2 early_idea`, `1 discarded`, none `promising`; kernels `K-013a` (7/9, Rank 4) and `K-014a` (6/9) ranked; `K-013b` and `K-015a` parked (Plausibility 1); 0 Novelty 3 kernels, so no "already tested?" search was required. Branch `docs/explorations-round5`.
+- [x] **Round 6 — Lens 1 on strong uncovered cards (done 2026-12-06):** run under the ruling in `docs/pm/DECISIONS.md` (2026-12-06, "Selective Lens 2 and Lens 1 rounds on strong uncovered cards"). Leads `016`–`018`; verdicts `3 discarded`, none `promising`; kernel `K-017a` (7/9, Rank 5) ranked; `K-016a`, `K-017b`, and `K-018a` parked (Plausibility 1); 0 Novelty 3 kernels, so no "already tested?" search was required. Branch `docs/explorations-round6`.
 - [ ] **Outside-response checkpoint (founder decision, pending):** The founder chooses whether, and to whom, the briefs are shown. The response decides whether the track continues. Rounds are not started before this ruling.
 - [ ] **After the checkpoint, optional:** All four lenses have now been tried once (Lenses 1–4). Next, the founder compares yields across all four lenses and decides whether to apply the best-performing lens selectively to remaining uncovered cards. There is no coverage requirement.
 - Paused, not scheduled (former Rounds 3–9: remaining untouched cards under Lens 2, Lens 3, Lens 4, and expansions of Lenses 1–4 across the cards).
@@ -89,26 +90,26 @@ This matrix records which cards each lead touched. It is a record, not a target:
 
 | Card slug | Layer | Lens 1 (Loops) | Lens 2 (Swanson) | Lens 3 (Paradox) | Lens 4 (Analogy) |
 |---|---|---|---|---|---|
-| `autoimmunity-autoantibodies-b-cells` | `mechanism` | — | — | — | 011 |
+| `autoimmunity-autoantibodies-b-cells` | `mechanism` | 016 (discarded) | — | — | 011 |
 | `autonomic-imbalance` | `dysfunction` | 002 | — | 007, 008 | 011 |
-| `brain-and-brainstem-mri-changes` | `dysfunction` | — | 005 | — | — |
-| `circadian-rhythm-disruption` | `dysfunction` | — | 006 | 009 (discarded) | — |
+| `brain-and-brainstem-mri-changes` | `dysfunction` | 017 (discarded) | 005 | — | — |
+| `circadian-rhythm-disruption` | `dysfunction` | 018 (discarded) | 006 | 009 (discarded) | — |
 | `endothelial-dysfunction` | `dysfunction` | 001 | 013 | — | 010 |
 | `gut-microbiome` | `mechanism` | 002 | 013 | — | — |
 | `herpesvirus-reactivation` | `mechanism` | 003 | 014 | — | — |
-| `hpa-axis-cortisol` | `dysfunction` | — | 004 (discarded) | — | — |
+| `hpa-axis-cortisol` | `dysfunction` | 016 (discarded) | 004 (discarded) | — | — |
 | `immune-cell-gene-expression` | `dysfunction` | 003 | — | — | 011, 012 (discarded) |
 | `impaired-energy-production-after-exertion` | `dysfunction` | 001 | — | 008, 009 (discarded) | 012 (discarded) |
 | `infection-trigger` | `trigger` | — | 015 (discarded) | — | 012 (discarded) |
 | `inherited-genetic-risk` | `predisposition` | — | 005 | — | 010 |
 | `mast-cell-activation` | `dysfunction` | — | — | — | 010 |
 | `neuroinflammation` | `dysfunction` | 002 | 014 | — | — |
-| `orthostatic-intolerance-cerebral-blood-flow` | `dysfunction` | — | 006 | 007 | 010 |
+| `orthostatic-intolerance-cerebral-blood-flow` | `dysfunction` | 017 (discarded) | 006 | 007 | 010 |
 | `oxidative-nitrosative-stress` | `dysfunction` | 001 | 015 (discarded) | — | — |
 | `persistent-enterovirus-infection` | `mechanism` | — | — | — | 012 (discarded) |
 | `reduced-nk-cell-function` | `dysfunction` | 003 | — | — | — |
 | `small-fibre-neuropathy` | `dysfunction` | — | — | — | 011 |
-| `tryptophan-kynurenine-metabolism` | `dysfunction` | — | 004 (discarded) | — | — |
+| `tryptophan-kynurenine-metabolism` | `dysfunction` | 018 (discarded) | 004 (discarded) | — | — |
 
 ## 7. Tool-Agnostic Runbook (Antigravity & Claude Code)
 
