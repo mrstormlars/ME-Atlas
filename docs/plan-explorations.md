@@ -70,8 +70,9 @@ Rounds 3–10 are **paused** (`docs/pm/DECISIONS.md` 2026-12-04, "Exploration tr
 - [x] **Round 1 — Lens 1 (Feedback loops):** Leads `001`–`003`, 9 cards covered, 5 kernels (PR #132)
 - [x] **Round 2 — Lens 2 (Swanson bridges):** Leads `004`–`006`, 6 new cards covered, 5 new kernels, first `discarded` lead (PR #133)
 - [x] **Deep check of `K-003a`, `K-005a`, `K-003b` (done 2026-12-04):** independent "already tested?" search per kernel (PubMed, Europe PMC with preprints, the named cohort's own publications), mechanical PMID check, and a researcher brief of at most 600 words for each kernel that stands. All three are `stands`; briefs written. Files are under `explorations/briefs/` (`deep-check-2026-12-04.md`, `K-003a.md`, `K-005a.md`, `K-003b.md`). This supersedes the former Round 10 deep-dive.
+- [x] **Lens 3 round (done 2026-12-06):** run under the ruling in `docs/pm/DECISIONS.md` 2026-12-06, "One Lens 3 round before the briefs are posted". Leads `007`–`009`; verdicts 2 `early_idea`, 1 `discarded`, none `promising`. Kernels `K-007a`, `K-008a`, `K-009a` and `K-009b` are ranked; `K-008b` is parked (Plausibility 1). No new kernel scored Novelty 3, so no "already tested?" search was required. Branch `docs/explorations-lens3`.
 - [ ] **Outside-response checkpoint (founder decision, pending):** The founder chooses whether, and to whom, the briefs are shown. The response decides whether the track continues. Rounds are not started before this ruling.
-- [ ] **After the checkpoint, optional:** one round under Lens 3 (paradox and timescale) and one under Lens 4 (disease analogies), each only if the founder rules so. There is no coverage requirement.
+- [ ] **After the checkpoint, optional:** Lens 3 ran before the checkpoint (see the Lens 3 entry above). No further round, Lens 4 included, runs before the outside response. After the checkpoint, at most one Lens 4 round (disease analogies), only if the founder rules so. There is no coverage requirement.
 - Paused, not scheduled (former Rounds 3–9: remaining untouched cards under Lens 2, Lens 3, Lens 4, and expansions of Lenses 1–4 across the cards).
 
 ## 6. Card × Lens Record (20 × 4)
@@ -87,20 +88,20 @@ This matrix records which cards each lead touched. It is a record, not a target:
 | Card slug | Layer | Lens 1 (Loops) | Lens 2 (Swanson) | Lens 3 (Paradox) | Lens 4 (Analogy) |
 |---|---|---|---|---|---|
 | `autoimmunity-autoantibodies-b-cells` | `mechanism` | — | — | — | — |
-| `autonomic-imbalance` | `dysfunction` | 002 | — | — | — |
+| `autonomic-imbalance` | `dysfunction` | 002 | — | 007, 008 | — |
 | `brain-and-brainstem-mri-changes` | `dysfunction` | — | 005 | — | — |
-| `circadian-rhythm-disruption` | `dysfunction` | — | 006 | — | — |
+| `circadian-rhythm-disruption` | `dysfunction` | — | 006 | 009 (discarded) | — |
 | `endothelial-dysfunction` | `dysfunction` | 001 | — | — | — |
 | `gut-microbiome` | `mechanism` | 002 | — | — | — |
 | `herpesvirus-reactivation` | `mechanism` | 003 | — | — | — |
 | `hpa-axis-cortisol` | `dysfunction` | — | 004 (discarded) | — | — |
 | `immune-cell-gene-expression` | `dysfunction` | 003 | — | — | — |
-| `impaired-energy-production-after-exertion` | `dysfunction` | 001 | — | — | — |
+| `impaired-energy-production-after-exertion` | `dysfunction` | 001 | — | 008, 009 (discarded) | — |
 | `infection-trigger` | `trigger` | — | — | — | — |
 | `inherited-genetic-risk` | `predisposition` | — | 005 | — | — |
 | `mast-cell-activation` | `dysfunction` | — | — | — | — |
 | `neuroinflammation` | `dysfunction` | 002 | — | — | — |
-| `orthostatic-intolerance-cerebral-blood-flow` | `dysfunction` | — | 006 | — | — |
+| `orthostatic-intolerance-cerebral-blood-flow` | `dysfunction` | — | 006 | 007 | — |
 | `oxidative-nitrosative-stress` | `dysfunction` | 001 | — | — | — |
 | `persistent-enterovirus-infection` | `mechanism` | — | — | — | — |
 | `reduced-nk-cell-function` | `dysfunction` | 003 | — | — | — |
