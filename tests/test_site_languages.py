@@ -509,7 +509,7 @@ def test_the_norwegian_front_page_has_the_same_hypotheses_in_the_same_order_with
     assert order(nb) == order(en) == ["bbb", "aaa"]  # sorted on the English names in both languages
     names = [norm(h.text()) for h in nb.find_all("h3")]
     assert names == ["Alpha fictional idea", "Æ først i alfabetet"]
-    assert norm(nb.find("h1").text()) == "Årsaker til ME/CFS: status for evidensen"
+    assert norm(nb.find("h1").text()) == "ME/CFS: foreslåtte årsaker og avvik, og hvor evidensen står"
     table = nb.find("table", "summary")
     assert [norm(c.text()) for c in table.find_all("th")[:6]] == [
         "Hypotese",

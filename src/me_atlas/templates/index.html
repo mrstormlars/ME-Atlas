@@ -35,6 +35,9 @@
     </div>
     <div class="row-bar">
       {{ bar(card) }}
+{% if card.layer == "dysfunction" %}
+      <p class="readout dysfunction-label">{{ txt("index.dysfunction") }}</p>
+{% endif %}
       <p class="readout">{% if card.contested %}{{ t("readout.contested", level_line=level_line(card), rungs=contested_rungs(card), solid=solid_to(card)) }}{% else %}{{ t("readout.plain", level_line=level_line(card)) }}{% endif %}</p>
     </div>
   </section>

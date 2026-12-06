@@ -1738,3 +1738,30 @@ def test_the_footer_last_run_link_takes_the_muted_footer_colour_and_stays_underl
     rule = re.search(r"footer \.last-run a \{([^}]*)\}", css)
     assert rule is not None
     assert "color: inherit" in rule.group(1) and "underline" in rule.group(1)
+
+
+# --- the dysfunction label: a card in the dysfunction layer says cause or consequence is not known -----
+
+DYSFUNCTION_LABEL = {
+    "": "Found in patients: cause or consequence not known",
+    "nb/": "Funnet hos pasienter: årsak eller følge er ukjent",
+}
+
+
+def test_a_dysfunction_card_shows_the_label_on_its_card_page_and_next_to_its_bar_in_both_languages(proj):
+    out = built(proj, make_card("fictional-hypothesis", "Fictional hypothesis", 2, layer="dysfunction"))
+    for prefix, label in DYSFUNCTION_LABEL.items():
+        assert label in norm(page(out, f"{prefix}hypotheses/fictional-hypothesis.html").text())
+        row = page(out, f"{prefix}index.html").find("section", "row")
+        assert label in norm(row.text())
+
+
+def test_a_card_in_another_layer_or_with_no_layer_shows_no_dysfunction_label(proj):
+    out = built(
+        proj,
+        make_card("fictional-mechanism", "Fictional mechanism", 2, layer="mechanism"),
+        make_card("fictional-unplaced", "Fictional unplaced", 2),
+    )
+    for prefix, label in DYSFUNCTION_LABEL.items():
+        for name in ("index.html", "hypotheses/fictional-mechanism.html", "hypotheses/fictional-unplaced.html"):
+            assert label not in norm(page(out, prefix + name).text()), prefix + name
