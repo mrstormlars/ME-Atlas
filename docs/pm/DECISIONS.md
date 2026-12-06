@@ -2,6 +2,12 @@
 
 Append-only, newest first. One entry per ruling: date, decision, why.
 
+## 2026-12-06 — Selective Lens 2 and Lens 1 rounds on strong uncovered cards (founder ruling)
+
+- After reviewing the four-lens comparison from pull request 143 (Lens 4), where only Lens 1 (`K-003a`, `K-003b`) and Lens 2 (`K-005a`) had yielded Novelty 3 kernels scoring 7–8 of 9, the founder merged pull request 143 and ruled to run further exploration with Lens 2 (Swanson bridges) and Lens 1 (feedback loops) targeted at strong cards (Level 2–3) not yet exposed to those lenses ("Merge PR 143 og gå videre med Linse 1 og 2 mot sterke kort som ikke har vært gjennom dem ennå").
+- So: Round 5 (Lens 2, leads `013`–`015`, branch `docs/explorations-round5`) and Round 6 (Lens 1, leads `016`–`018`, branch `docs/explorations-round6`) run under the same simplified rules (at most 1,500 words per lead, Plausibility 1 parked, independent "already tested?" search for any Novelty 3 kernel, watertight boundary from `cards/`, the site, and Zenodo).
+- Why: Lens 1 and Lens 2 are the only lenses that have produced Novelty 3 kernels surviving deep-check, and several strong Level 2–3 cards (such as `endothelial-dysfunction`, `gut-microbiome`, `herpesvirus-reactivation`, `neuroinflammation`, `oxidative-nitrosative-stress`, `autoimmunity-autoantibodies-b-cells` for Lens 2; and `tryptophan-kynurenine-metabolism`, `orthostatic-intolerance-cerebral-blood-flow`, `circadian-rhythm-disruption`, `hpa-axis-cortisol`, `autoimmunity-autoantibodies-b-cells`, `brain-and-brainstem-mri-changes` for Lens 1) have not yet been tested under them. Reversible: `explorations/` remains separate from `cards/`, the site, and Zenodo releases.
+
 ## 2026-12-06 — Exploration track unparked for Lens 4 trial (founder ruling)
 
 - The founder overruled the earlier 2026-12-06 parking of the exploration track ("Parkeringen overprøves"): further exploration carries no credibility risk given the watertight wall and Zenodo exclusion, only token cost, and low hit rate is expected in exploratory work.
