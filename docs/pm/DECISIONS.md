@@ -2,6 +2,13 @@
 
 Append-only, newest first. One entry per ruling: date, decision, why.
 
+## 2026-12-06 — `explorations/` stays out of the Zenodo archive; the briefs go to Science for ME (founder rulings)
+
+- The deep check (pull request 138) found that the two existing Zenodo versions predate `explorations/` and that nothing excluded the folder, so the next release would have archived it under the dataset's DOI. The founder: "utelat explorations fra publiseringen og kjør en ny publisering nå".
+- So: `.gitattributes` marks `explorations/` as `export-ignore` (pull request 139), which drops it from the source archive of a GitHub release. The folder stays in the public repository. A new release is made once pull request 139 is merged, and the file list of the new Zenodo version is checked for the folder.
+- The founder chose Science for ME as the first place to show the kernel briefs ("Science for ME høres bra ut"). What is posted, and when, is still the founder's call; nothing has been sent.
+- Why: the archive is the citable dataset of graded evidence, and speculative leads under its DOI would blur the wall the track depends on. An open, critical forum gives the fastest answer on whether the kernels are trivial or wrong.
+
 ## 2026-12-04 — Exploration track: depth before breadth (founder ruling)
 
 - After two rounds (pull requests 132 and 133: 6 leads, none `promising`, 5 `early_idea`, 1 `discarded`, 10 kernels) the plan had grown to ten rounds and a 20 × 4 coverage matrix (pull request 136) before anyone had judged whether the leads are useful. The project manager put three options: (A) follow the plan, rounds 3–5 and then a checkpoint; (B) pause breadth and deep-check the three top kernels for an outside reader; (C) as B, and also simplify the plan. Recommended C. The founder answered: "Ja til alternativ C".
