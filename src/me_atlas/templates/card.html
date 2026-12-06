@@ -35,6 +35,9 @@
 <div class="panel summary-panel">
   {{ bar(card) }}
   <p class="level-line"><strong>{{ level_line(card) }}</strong></p>
+{% if card.layer == "dysfunction" %}
+  <p class="small dysfunction-label">{{ txt("index.dysfunction") }}</p>
+{% endif %}
   <div class="chips">
 {% if card.contested %}
     <span class="chip chip-contested">{{ t("chip.contested", rungs=contested_rungs(card)) }}</span>
