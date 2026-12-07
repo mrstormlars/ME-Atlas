@@ -2,6 +2,15 @@
 
 Append-only, newest first. One entry per ruling: date, decision, why.
 
+## 2026-12-07 — ME Atlas is paused until medical or research expertise joins (founder ruling)
+
+- After the Science for ME thread (2026-12-06) the replies converged: a professor of medicine said almost none of the listed hypotheses has convincing evidence except inherited genetic risk, that the list is largely the misconceptions patients carry, that a half-understanding built on AI suggestions is worse than none, and that grading research needs knowledge of the research; other members said it is too early for this use of AI. The project manager had moved toward recommending a pause. The founder: the project is paused until medical or research expertise may come on board.
+- So: the site stays online but its front page becomes a pause notice: what the project set out to do, that it is paused and why (no expert has reviewed it, and the ladder counts findings that are reported and repeated, not findings that survive critique), and that the founder would like to work with someone with the expertise to do it properly, with a way to make contact. Every other page carries a short notice that the content is paused, unreviewed and not maintained. The cards stay reachable for reference; no card text changes. Brief: `docs/pm/brief-project-pause.md`; the founder decides the wording in the pull request.
+- The GitHub repository stays public as it is: the founder judges that it carries no risk of misinforming the public. The data and the Zenodo archive also stay as they are.
+- Everything else stops: no weekly run (`/ukentlig`), no exploration rounds, no new building. Open work on other branches is left as it is.
+- The three priorities in STATUS are replaced by one: finding expertise. What restarts the project is a person with medical or research expertise who wants to take part; a restart begins with the review of the ladder (DECISIONS 2026-12-06, "The ladder is reconsidered after more feedback").
+- Why: the product is credibility, and the first expert reading said the method gives the old literature more weight than it deserves. Publishing more cards before that is answered would add to the noise the project meant to cut. Reversible: everything stays in the repository.
+
 ## 2026-12-06 — The ladder is reconsidered after more feedback, not now (founder ruling)
 
 - A third reply on Science for ME, from a member who gave his background as a professor of medicine, said that almost none of the hypotheses has convincing evidence, except inherited genetic risk, which is solid but hard to interpret gene by gene; that the list is the list of misconceptions patients carry; that biomedical science is about theories that stand up to detailed critique; and that AI perpetuates the noise of the old literature.
