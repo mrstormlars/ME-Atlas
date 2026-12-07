@@ -112,7 +112,7 @@ def test_both_trees_share_one_stylesheet_and_one_script(proj_tmp):
 def test_every_norwegian_page_says_nb_carries_the_notice_and_links_to_its_english_page(proj_tmp):
     out = built(proj_tmp, make_card("one", "Fictional one", 2))
     pages = nb_files(out)
-    assert len(pages) == 8  # seven pages, the card page and the data page
+    assert len(pages) == 9  # the pause notice, the overview, the other pages, the card page and the data page
     for path in pages:
         doc = parse(path.read_text(encoding="utf-8"))
         assert doc.find("html").get("lang") == "nb", path
@@ -157,7 +157,7 @@ def test_navigation_inside_the_norwegian_tree_stays_in_norwegian(proj_tmp):
         doc = parse(path.read_text(encoding="utf-8"))
         links = doc.find("nav").find_all("a")
         assert [norm(a.text()) for a in links] == [
-            "Forside",
+            "Pauset utkast: oversikt",
             "Hva som er endret",
             "Årsakskart",
             "Hva mangler",
@@ -505,7 +505,7 @@ def test_the_norwegian_front_page_has_the_same_hypotheses_in_the_same_order_with
     write_sidecar(proj_tmp, make_card("aaa", "Zeta fictional idea", 3), name="Æ først i alfabetet")
     assert proj_tmp.build().errors == []
     order = lambda doc: [n.get("id").removeprefix("row-") for n in doc.find_all("section", "row")]  # noqa: E731
-    en, nb = page(proj_tmp.out, "index.html"), page(proj_tmp.out, "nb/index.html")
+    en, nb = page(proj_tmp.out, "overview.html"), page(proj_tmp.out, "nb/overview.html")
     assert order(nb) == order(en) == ["bbb", "aaa"]  # sorted on the English names in both languages
     names = [norm(h.text()) for h in nb.find_all("h3")]
     assert names == ["Alpha fictional idea", "Æ først i alfabetet"]
@@ -525,7 +525,7 @@ def test_the_norwegian_front_page_has_the_same_hypotheses_in_the_same_order_with
 
 def test_the_norwegian_front_page_ladder_uses_the_norwegian_rung_names_and_meanings(proj_tmp):
     out = built(proj_tmp)
-    items = page(out, "nb/index.html").find("ol", "ladder").find_all("li")
+    items = page(out, "nb/overview.html").find("ol", "ladder").find_all("li")
     assert [norm(li.find(cls="rung-name").text()) for li in items] == [
         "Foreslått",
         "Første tegn",
@@ -538,8 +538,8 @@ def test_the_norwegian_front_page_ladder_uses_the_norwegian_rung_names_and_meani
         norm(items[0].find(cls="rung-meaning").text())
         == "En idé med et begrunnet argument, men ennå ingen direkte pasientdata."
     )
-    assert "No hypotheses" not in norm(page(out, "nb/index.html").text())
-    assert norm(page(out, "nb/index.html").find(cls="empty").text()) == "Ingen hypoteser er publisert ennå."
+    assert "No hypotheses" not in norm(page(out, "nb/overview.html").text())
+    assert norm(page(out, "nb/overview.html").find(cls="empty").text()) == "Ingen hypoteser er publisert ennå."
 
 
 # --- fresh, stale, missing, invalid -----
@@ -882,7 +882,7 @@ def test_the_english_glossary_page_is_not_changed_by_a_norwegian_glossary(tmp_pa
     for proj in (with_nb, without):
         write_card(proj.cards, make_card(SLUG, "Fictional hypothesis", 2))
         assert proj.build().errors == []
-    for name in ("glossary.html", f"hypotheses/{SLUG}.html", "index.html"):
+    for name in ("glossary.html", f"hypotheses/{SLUG}.html", "overview.html"):
         assert (with_nb.out / name).read_text(encoding="utf-8") == (without.out / name).read_text(encoding="utf-8")
 
 

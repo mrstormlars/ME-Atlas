@@ -37,6 +37,7 @@ a:focus-visible, .term:focus-visible, summary:focus-visible { outline: 3px solid
   font-weight: 700;
   text-align: center;
 }
+.banner a { color: inherit; }
 .skip { position: absolute; left: -999rem; top: 0; background: var(--card); padding: .75rem 1rem; z-index: 20; }
 .skip:focus { left: 0; }
 
