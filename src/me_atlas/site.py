@@ -919,7 +919,8 @@ def _render_language(code: str, shared: _Shared) -> _Rendered:
 
     txt0 = strings
     listed = trials.listed_by_card(shared.registry) if shared.trials_on and shared.registry else {}
-    render("index.html", "index.html", txt0["page.front"], cards=[lc.card for lc in local_cards])
+    render("index.html", "index.html", txt0["page.pause"])
+    render("overview.html", "overview.html", txt0["page.overview"], cards=[lc.card for lc in local_cards])
     for lc in local_cards:
         card = lc.card
         card_note: str | None = None

@@ -248,7 +248,7 @@ def built(proj: Site, *cards: dict, drafts: bool = False) -> Path:
 
 
 def row_order(out: Path) -> list[str]:
-    return [n.get("id").removeprefix("row-") for n in page(out, "index.html").find_all("section", "row")]
+    return [n.get("id").removeprefix("row-") for n in page(out, "overview.html").find_all("section", "row")]
 
 
 def test_front_page_sorts_by_level_then_name_and_breaks_ties_alphabetically(proj):
@@ -270,7 +270,7 @@ def test_tie_break_ignores_letter_case(proj):
 
 def test_summary_table_follows_the_same_order_and_gives_level_and_rung_name(proj):
     out = built(proj, make_card("low", "Fictional low", 1), make_card("high", "Fictional high", 3))
-    rows = page(out, "index.html").find("table", "summary").find_all("tr")[1:]
+    rows = page(out, "overview.html").find("table", "summary").find_all("tr")[1:]
     cells = [[norm(c.text()) for c in r.find_all() if c.tag in ("th", "td")] for r in rows]
     assert [c[0] for c in cells] == ["Fictional high", "Fictional low"]
     assert cells[0][1] == "3: Repeated by others"
@@ -279,7 +279,7 @@ def test_summary_table_follows_the_same_order_and_gives_level_and_rung_name(proj
 
 def test_each_name_on_the_front_page_links_to_its_card_page(proj):
     out = built(proj, make_card("fictional-one", "Fictional one", 2))
-    hrefs = [a.get("href") for a in page(out, "index.html").find_all("a")]
+    hrefs = [a.get("href") for a in page(out, "overview.html").find_all("a")]
     assert hrefs.count("hypotheses/fictional-one.html") == 2  # chart row and table
     assert (out / "hypotheses" / "fictional-one.html").is_file()
 
@@ -289,7 +289,7 @@ def test_each_name_on_the_front_page_links_to_its_card_page(proj):
 
 def test_contested_card_has_hatched_rungs_on_the_front_page_and_a_reason_on_its_page(proj):
     out = built(proj, make_card("contested-one", "Fictional contested", 3, contested_rungs=[3]))
-    row = page(out, "index.html").find("section", id="row-contested-one")
+    row = page(out, "overview.html").find("section", id="row-contested-one")
     segments = row.find_all("i", "seg")
     assert [("contested" in s.classes, "on" in s.classes) for s in segments] == [
         (False, True),
@@ -308,14 +308,14 @@ def test_contested_card_has_hatched_rungs_on_the_front_page_and_a_reason_on_its_
 
 def test_two_contested_rungs_are_both_hatched(proj):
     out = built(proj, make_card("two-rungs", "Fictional two rungs", 3, contested_rungs=[2, 3]))
-    row = page(out, "index.html").find("section", id="row-two-rungs")
+    row = page(out, "overview.html").find("section", id="row-two-rungs")
     assert len([s for s in row.find_all("i", "seg") if "contested" in s.classes]) == 2
     assert "rungs 2, 3" in norm(row.text())
 
 
 def test_card_without_contested_has_no_hatching_and_no_reason(proj):
     out = built(proj, make_card("plain-one", "Fictional plain", 3))
-    row = page(out, "index.html").find("section", id="row-plain-one")
+    row = page(out, "overview.html").find("section", id="row-plain-one")
     assert not [s for s in row.find_all("i", "seg") if "contested" in s.classes]
     assert "contested" not in norm(row.text()).lower()
     card_page = page(out, "hypotheses/plain-one.html")
@@ -334,7 +334,7 @@ def test_long_covid_label_only_when_a_study_has_a_long_covid_cohort(proj):
         make_card("with-lc", "Fictional with long covid", 2),
         drop_long_covid(make_card("without-lc", "Fictional without long covid", 2)),
     )
-    front = page(out, "index.html")
+    front = page(out, "overview.html")
     assert front.find("section", id="row-with-lc").find_all(cls="lc-label")
     assert not front.find("section", id="row-without-lc").find_all(cls="lc-label")
     assert norm(page(out, "hypotheses/with-lc.html").find(cls="lc-label").text()) == "Also studied in long COVID"
@@ -343,7 +343,9 @@ def test_long_covid_label_only_when_a_study_has_a_long_covid_cohort(proj):
 
 def test_table_says_yes_or_no_for_long_covid_and_badges(proj):
     out = built(proj, make_card("yes-one", "Fictional yes", 2), drop_long_covid(make_card("no-one", "Fictional no", 2)))
-    rows = {norm(r.find("th").text()): r for r in page(out, "index.html").find("table", "summary").find_all("tr")[1:]}
+    rows = {
+        norm(r.find("th").text()): r for r in page(out, "overview.html").find("table", "summary").find_all("tr")[1:]
+    }
     yes_cells = [norm(c.text()) for c in rows["Fictional yes"].find_all("td")]
     no_cells = [norm(c.text()) for c in rows["Fictional no"].find_all("td")]
     assert yes_cells[-1] == "Yes" and no_cells[-1] == "No"
@@ -357,7 +359,7 @@ def test_badge_marks_on_the_front_page_only_when_yes(proj):
         "explains_pem": {"value": False, "reason": None},
     }
     out = built(proj, make_card("badges", "Fictional badges", 2), no_badges)
-    front = page(out, "index.html")
+    front = page(out, "overview.html")
     assert len(front.find("section", id="row-badges").find_all(cls="badge")) == 2
     assert not front.find("section", id="row-no-badges").find_all(cls="badge")
     card_page = page(out, "hypotheses/no-badges.html")
@@ -615,13 +617,13 @@ def test_early_signals_heading_present_when_there_are_early_signals(proj):
 def test_early_signals_section_absent_when_empty(proj):
     out = built(proj, make_card("quiet", "Fictional quiet", 2, early_signals=[]))
     assert EARLY not in norm(page(out, "hypotheses/quiet.html").text())
-    assert EARLY not in norm(page(out, "index.html").text())
+    assert EARLY not in norm(page(out, "overview.html").text())
 
 
 def test_early_signals_never_appear_on_the_front_page(proj):
     out = built(proj, make_card("signals", "Fictional signals", 2))
-    assert EARLY not in norm(page(out, "index.html").text())
-    assert "A fictional small uncontrolled study reported" not in norm(page(out, "index.html").text())
+    assert EARLY not in norm(page(out, "overview.html").text())
+    assert "A fictional small uncontrolled study reported" not in norm(page(out, "overview.html").text())
 
 
 # --- banned words -----
@@ -669,7 +671,7 @@ def test_banned_word_in_a_finding_is_visible_to_the_check(proj):
 
 def test_empty_cards_build_a_front_page_that_says_nothing_is_published(proj, capsys):
     assert proj.run() == 0
-    front = page(proj.out, "index.html")
+    front = page(proj.out, "overview.html")
     assert "no hypotheses published yet" in norm(front.text()).lower()
     assert front.find("section", "row") is None
     assert front.find("table", "summary") is None
@@ -694,12 +696,12 @@ def test_invalid_card_exits_non_zero_and_writes_no_pages(proj, capsys):
 def test_invalid_card_leaves_a_previous_build_untouched(proj):
     write_card(proj.cards, make_card("good", "Fictional good", 2))
     assert proj.run() == 0
-    before = (proj.out / "index.html").read_text(encoding="utf-8")
+    before = (proj.out / "overview.html").read_text(encoding="utf-8")
     bad = make_card("bad", "Fictional bad", 2)
     bad["level"] = 9
     write_card(proj.cards, bad)
     assert proj.run() == 1
-    assert (proj.out / "index.html").read_text(encoding="utf-8") == before
+    assert (proj.out / "overview.html").read_text(encoding="utf-8") == before
 
 
 def test_invalid_changelog_stops_the_build(proj):
@@ -758,7 +760,7 @@ def test_with_drafts_the_draft_appears_and_every_page_has_banner_and_noindex(pro
     write_card(proj.drafts, make_card("only-draft", "Fictional only draft", 3))
     assert proj.build(drafts=True).errors == []
     assert (proj.out / "hypotheses" / "only-draft.html").is_file()
-    assert "Fictional only draft" in (proj.out / "index.html").read_text(encoding="utf-8")
+    assert "Fictional only draft" in (proj.out / "overview.html").read_text(encoding="utf-8")
     pages = html_files(proj.out)
     assert {p.name for p in pages} >= {"index.html", "methods.html", "glossary.html", "changes.html", "only-draft.html"}
     for path in pages:
@@ -774,10 +776,10 @@ def test_a_draft_replaces_the_card_with_the_same_slug(proj):
     write_card(proj.drafts, make_card("same", "Fictional draft name", 3))
     proj.build(drafts=True)
     assert row_order(proj.out) == ["same"]
-    assert "Fictional draft name" in (proj.out / "index.html").read_text(encoding="utf-8")
-    assert "Fictional approved name" not in (proj.out / "index.html").read_text(encoding="utf-8")
+    assert "Fictional draft name" in (proj.out / "overview.html").read_text(encoding="utf-8")
+    assert "Fictional approved name" not in (proj.out / "overview.html").read_text(encoding="utf-8")
     proj.build(drafts=False)
-    assert "Fictional approved name" in (proj.out / "index.html").read_text(encoding="utf-8")
+    assert "Fictional approved name" in (proj.out / "overview.html").read_text(encoding="utf-8")
 
 
 def test_drafts_directory_missing_with_drafts_flag_is_an_error(proj):
@@ -816,7 +818,7 @@ def test_changes_page_uses_the_published_card_name_when_a_draft_replaces_the_slu
     changes = norm(page(proj.out, "changes.html").text())
     assert "Fictional published name" in changes
     assert "Fictional draft name" not in changes
-    assert "Fictional draft name" in (proj.out / "index.html").read_text(encoding="utf-8")  # the card page does
+    assert "Fictional draft name" in (proj.out / "overview.html").read_text(encoding="utf-8")  # the card page does
 
 
 def test_changes_page_never_contains_draft_entries(proj):
@@ -1118,7 +1120,14 @@ def test_every_page_has_navigation_footer_statement_and_build_date(proj):
         doc = page(out, rel)
         nav = doc.find("nav")
         labels = [norm(a.text()) for a in nav.find_all("a")]
-        assert labels == ["Front page", "What changed", "Causal map", "What is missing", "Methods", "Glossary"], rel
+        assert labels == [
+            "Paused draft overview",
+            "What changed",
+            "Causal map",
+            "What is missing",
+            "Methods",
+            "Glossary",
+        ], rel
         footer = norm(doc.find("footer").text())
         assert "No medical or research expert has reviewed it." in footer, rel
         assert "Built 2026-11-01" in footer, rel
@@ -1198,6 +1207,7 @@ def test_no_page_loads_anything_from_another_host(proj):
     allowed = {site.study_url(s.id) for s in card.studies} | {w.url for w in card.working_on_it}
     allowed |= {site.study_url(s) for e in changelog_entries() for s in e["sources"]}
     allowed |= {site.REPO_URL, site.REPO_ISSUES_URL}  # the footer's error-report line
+    allowed |= {site.REPO_URL + "/discussions", "https://www.s4me.info/"}  # the pause notice: how to get in touch
     allowed |= {export.LICENCE_URL, export.DATASET_DOI_URL}  # the data page: the licence and the dataset DOI
     allowed |= {site.REPO_URL + "/tree/main/audits", site.REPO_URL + "/pulls?q=is%3Apr"}  # the methods page
     allowed |= {"https://www.goatcounter.com/help/privacy"}  # the methods page: the visit-counter sentence
@@ -1269,6 +1279,7 @@ def test_build_result_lists_every_written_file(proj):
     assert set(result.written) == on_disk
     assert {p.name for p in on_disk} == {
         "index.html",
+        "overview.html",
         "listed.html",
         "changes.html",
         "map.html",
@@ -1419,7 +1430,7 @@ def test_the_spec_table_has_six_rungs():
 
 def test_front_page_ladder_key_comes_after_the_chart(proj):
     out = built(proj, make_card("one", "Fictional one", 2), make_card("two", "Fictional two", 3))
-    order = list(page(out, "index.html").walk())
+    order = list(page(out, "overview.html").walk())
     last_row = max(i for i, n in enumerate(order) if n.tag == "section" and "row" in n.classes)
     key = next(i for i, n in enumerate(order) if n.tag == "section" and "key" in n.classes)
     legend = next(i for i, n in enumerate(order) if "legend" in n.classes)
@@ -1428,7 +1439,7 @@ def test_front_page_ladder_key_comes_after_the_chart(proj):
 
 def test_ladder_key_has_all_six_rung_names_and_meanings_from_the_spec(proj):
     out = built(proj, make_card("one", "Fictional one", 2))
-    key = page(out, "index.html").find("section", "key")
+    key = page(out, "overview.html").find("section", "key")
     items = [norm(li.text()) for li in key.find("ol").find_all("li")]
     spec = spec_rungs()
     assert len(items) == 6
@@ -1440,7 +1451,7 @@ def test_ladder_key_has_all_six_rung_names_and_meanings_from_the_spec(proj):
 
 def test_ladder_key_carries_the_draft_notice_and_the_two_standing_sentences(proj):
     out = built(proj, make_card("one", "Fictional one", 2))
-    text = norm(page(out, "index.html").find("section", "key").text())
+    text = norm(page(out, "overview.html").find("section", "key").text())
     assert "The ladder is a draft, pending expert review." in text
     assert "Hypotheses are not mutually exclusive." in text
     assert "furthest along, not by an editorial opinion" in text
@@ -1448,13 +1459,13 @@ def test_ladder_key_carries_the_draft_notice_and_the_two_standing_sentences(proj
 
 def test_ladder_key_is_there_even_when_no_hypothesis_is_published(proj):
     out = built(proj)
-    assert page(out, "index.html").find("section", "key") is not None
-    assert page(out, "index.html").find("details") is None  # nothing to show as a table
+    assert page(out, "overview.html").find("section", "key") is not None
+    assert page(out, "overview.html").find("details") is None  # nothing to show as a table
 
 
 def test_the_table_is_closed_by_default_inside_a_details_element_with_a_summary(proj):
     out = built(proj, make_card("one", "Fictional one", 2))
-    doc = page(out, "index.html")
+    doc = page(out, "overview.html")
     details = doc.find_all("details")
     assert len(details) == 1
     assert "open" not in details[0].attrs  # an `open` attribute would show the table at first glance
@@ -1627,7 +1638,7 @@ def test_the_english_tree_is_unchanged_apart_from_the_selector_hreflang_tags_and
             now = (proj.out / rel).read_text(encoding="utf-8")
             assert without_additions(now) == recorded.read_text(encoding="utf-8"), f"{name}/{rel.as_posix()}"
             checked += 1
-    assert checked == 9  # seven pages of the plain build; front page and draft card of the draft build
+    assert checked == 11  # eight pages of the plain build; pause notice, overview and draft card of the draft build
 
 
 # --- who decides: the footer and the pages say AI decides and no expert has reviewed -----
@@ -1697,13 +1708,13 @@ def test_a_valid_last_run_file_gives_every_page_one_footer_line_and_the_front_pa
         doc = page(out, rel)
         in_footer = last_run_paragraphs(doc.find("footer"))
         assert in_footer == [LAST_RUN_TEXT[prefix]], rel
-        home = rel in ("index.html", "nb/index.html")
+        home = rel in ("overview.html", "nb/overview.html")
         assert len(last_run_paragraphs(doc)) == (2 if home else 1), rel
         link = next(a for a in doc.find("footer").find_all("a") if "Last searched" in a.text() or "Sist" in a.text())
         up = "../" * (len(Path(rel).parts) - 1 - (1 if prefix else 0))
         assert link.get("href") == f"{up}changes.html", rel
     for word in ("updated", "oppdatert"):
-        assert word not in (out / "index.html").read_text(encoding="utf-8").split("Last searched")[1][:80]
+        assert word not in (out / "overview.html").read_text(encoding="utf-8").split("Last searched")[1][:80]
 
 
 @pytest.mark.parametrize(
@@ -1730,7 +1741,7 @@ def test_a_missing_or_invalid_last_run_file_builds_with_a_warning_and_no_line(pr
 
 def test_the_build_date_is_never_shown_as_the_last_run_date(proj):
     out = built(proj, make_card("lr", "Fictional last run", 2))
-    assert "Last searched" not in (out / "index.html").read_text(encoding="utf-8")
+    assert "Last searched" not in (out / "overview.html").read_text(encoding="utf-8")
 
 
 def test_the_footer_last_run_link_takes_the_muted_footer_colour_and_stays_underlined():
@@ -1752,7 +1763,7 @@ def test_a_dysfunction_card_shows_the_label_on_its_card_page_and_next_to_its_bar
     out = built(proj, make_card("fictional-hypothesis", "Fictional hypothesis", 2, layer="dysfunction"))
     for prefix, label in DYSFUNCTION_LABEL.items():
         assert label in norm(page(out, f"{prefix}hypotheses/fictional-hypothesis.html").text())
-        row = page(out, f"{prefix}index.html").find("section", "row")
+        row = page(out, f"{prefix}overview.html").find("section", "row")
         assert label in norm(row.text())
 
 
@@ -1763,5 +1774,87 @@ def test_a_card_in_another_layer_or_with_no_layer_shows_no_dysfunction_label(pro
         make_card("fictional-unplaced", "Fictional unplaced", 2),
     )
     for prefix, label in DYSFUNCTION_LABEL.items():
-        for name in ("index.html", "hypotheses/fictional-mechanism.html", "hypotheses/fictional-unplaced.html"):
+        for name in ("overview.html", "hypotheses/fictional-mechanism.html", "hypotheses/fictional-unplaced.html"):
             assert label not in norm(page(out, prefix + name).text()), prefix + name
+
+
+# --- the pause notice (front page) and the per-page notice on every other page -----
+
+PAUSE_NOTICE_BANNED = (
+    "promising",
+    "breakthrough",
+    "cure",
+    "hope",
+    "proven",
+    "lovende",
+    "gjennombrudd",
+    "håp",
+    "bevist",
+)
+DISCUSSIONS_URL = "https://github.com/mrstormlars/ME-Atlas/discussions"
+
+
+def test_the_front_page_is_the_pause_notice_in_both_languages_and_links_once_to_the_overview(proj):
+    out = built(proj, make_card("fictional-hypothesis", "Fictional hypothesis", 2))
+    expected = {
+        "index.html": ("ME Atlas is paused", "7 December 2026", "reported and repeated", "Science for ME"),
+        "nb/index.html": ("ME Atlas er satt på pause", "7. desember 2026", "rapportert og gjentatt", "Science for ME"),
+    }
+    for rel, needles in expected.items():
+        doc = page(out, rel)
+        text = norm(doc.find("main").text())
+        for needle in needles:
+            assert needle in text, (rel, needle)
+        assert "mrstorm" in text, rel
+        hrefs = [a.get("href") for a in doc.find("main").find_all("a")]
+        assert DISCUSSIONS_URL in hrefs, rel
+        assert hrefs.count("overview.html") == 1, rel
+        # the ladder overview is not on the front page
+        assert doc.find("section", "row") is None and doc.find("ol", "ladder") is None, rel
+        assert "Fictional hypothesis" not in text, rel
+        assert "@" not in text, rel
+        assert not any(word in text.lower() for word in PAUSE_NOTICE_BANNED), rel
+        assert doc.find(cls="pause-notice") is None, rel  # the pause notice carries no per-page notice
+    # the overview keeps the ladder, in both languages
+    for rel in ("overview.html", "nb/overview.html"):
+        doc = page(out, rel)
+        assert doc.find("section", "row") is not None and doc.find("ol", "ladder") is not None, rel
+
+
+def test_every_other_page_carries_the_per_page_notice_linking_to_the_pause_notice(proj):
+    write_card(proj.cards, make_card("fictional-hypothesis", "Fictional hypothesis", 2))
+    write_yaml(proj.cards / "changelog.yaml", changelog_entries())
+    assert proj.build().errors == []
+    rels = [p.relative_to(proj.out).as_posix() for p in sorted(proj.out.rglob("*.html"))]
+    for must in (
+        "hypotheses/fictional-hypothesis.html",
+        "overview.html",
+        "methods.html",
+        "nb/hypotheses/fictional-hypothesis.html",
+        "nb/overview.html",
+        "nb/methods.html",
+    ):
+        assert must in rels
+    for rel in rels:
+        doc = page(proj.out, rel)
+        notices = doc.find_all(cls="pause-notice")
+        if rel in ("index.html", "nb/index.html"):
+            assert notices == [], rel
+            continue
+        assert len(notices) == 1, rel
+        up = "../" * (len(Path(rel).parts) - 1 - (1 if rel.startswith("nb/") else 0))
+        assert [a.get("href") for a in notices[0].find_all("a")] == [f"{up}index.html"], rel
+        text = norm(notices[0].text())
+        assert "@" not in text, rel
+        word = "paused" if not rel.startswith("nb/") else "pause"
+        assert word in text, rel
+
+
+def test_the_pause_strings_carry_no_email_address_and_no_banned_word():
+    for code in ("en", "nb"):
+        strings = yaml.safe_load(
+            (Path(site.__file__).parents[2] / "content" / "i18n" / f"{code}.yaml").read_text(encoding="utf-8")
+        )
+        for key in [k for k in strings if k.startswith(("pause.", "banner.pause"))]:
+            assert "@" not in strings[key], (code, key)
+            assert not any(word in strings[key].lower() for word in PAUSE_NOTICE_BANNED), (code, key)

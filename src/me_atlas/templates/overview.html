@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% from "_macros.html" import gloss, bar, level_line, contested_rungs with context %}
+{% block content %}
+<h1>{{ txt("index.h1") }}</h1>
+<p class="lead">{{ t("index.lead") }}</p>
+{% if last_run %}
+<p class="last-run-front">{{ t("lastrun.text", date=last_run.date) }}</p>
+{% endif %}
+
+{% if not cards %}
+<p class="empty">{{ txt("index.empty") }}</p>
+{% else %}
+<div class="panel chart">
+  <div class="chart-head" aria-hidden="true">
+    <span class="chart-head-label">{{ txt("index.rung") }}</span>
+    <div class="axis"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+  </div>
+{% for card in cards %}
+  <section class="row" id="row-{{ card.slug }}" aria-labelledby="h-{{ card.slug }}">
+    <div class="row-name">
+      <h3 id="h-{{ card.slug }}"><a href="{{ lroot }}hypotheses/{{ card.slug }}.html">{{ card.name }}</a></h3>
+{% if card.badges.diagnostic_marker.value or card.badges.explains_pem.value or card.long_covid %}
+      <div class="chips">
+{% if card.badges.diagnostic_marker.value %}
+        <span class="chip badge">{{ txt("chip.marker") }}</span>
+{% endif %}
+{% if card.badges.explains_pem.value %}
+        <span class="chip badge">{{ txt("chip.pem") }}</span>
+{% endif %}
+{% if card.long_covid %}
+        <span class="chip tag lc-label">{{ txt("chip.long_covid") }}</span>
+{% endif %}
+      </div>
+{% endif %}
+    </div>
+    <div class="row-bar">
+      {{ bar(card) }}
+{% if card.layer == "dysfunction" %}
+      <p class="readout dysfunction-label">{{ txt("index.dysfunction") }}</p>
+{% endif %}
+      <p class="readout">{% if card.contested %}{{ t("readout.contested", level_line=level_line(card), rungs=contested_rungs(card), solid=solid_to(card)) }}{% else %}{{ t("readout.plain", level_line=level_line(card)) }}{% endif %}</p>
+    </div>
+  </section>
+{% endfor %}
+</div>
+
+<div class="legend" aria-label="{{ txt("legend.aria") }}">
+  <span><span class="sw on"></span>{{ txt("legend.reached") }}</span>
+  <span><span class="sw h"></span>{{ t("legend.contested") }}</span>
+  <span><span class="chip badge">{{ txt("legend.marker_short") }}</span> <span class="chip badge">{{ t("legend.pem") }}</span></span>
+  <span><span class="chip tag">{{ t("legend.long_covid") }}</span></span>
+</div>
+{% endif %}
+
+<section class="key" aria-labelledby="key-title">
+  <h2 id="key-title">{{ txt("key.title") }}</h2>
+  <ol class="ladder" aria-label="{{ txt("key.aria") }}">
+{% for i in range(6) %}
+    <li><b class="rung-no">{{ i }}</b> <span class="rung-name">{{ rung_names[i] }}</span> <span class="rung-meaning">{{ page.mark(rung_meanings[i]) }}</span></li>
+{% endfor %}
+  </ol>
+  <p class="small">{{ t("key.note1") }}</p>
+  <p class="small">{{ t("key.note2") }}</p>
+</section>
+
+{% if cards %}
+<details class="table-toggle">
+  <summary>{{ txt("table.toggle") }}</summary>
+  <table class="summary">
+    <caption>{{ txt("table.caption") }}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ txt("table.hypothesis") }}</th>
+        <th scope="col">{{ txt("table.level") }}</th>
+        <th scope="col">{{ txt("table.contested") }}</th>
+        <th scope="col">{{ txt("chip.marker") }}</th>
+        <th scope="col">{{ txt("chip.pem") }}</th>
+        <th scope="col">{{ txt("chip.long_covid") }}</th>
+      </tr>
+    </thead>
+    <tbody>
+{% for card in cards %}
+      <tr>
+        <th scope="row"><a href="{{ lroot }}hypotheses/{{ card.slug }}.html">{{ card.name }}</a></th>
+        <td data-label="{{ txt("table.level") }}">{{ card.level }}: {{ rung_names[card.level] }}</td>
+        <td data-label="{{ txt("table.contested") }}">{% if card.contested %}{{ t("table.yes_at", rungs=contested_rungs(card)) }}{% else %}{{ txt("answer.No") }}{% endif %}</td>
+        <td data-label="{{ txt("chip.marker") }}">{{ txt("answer.Yes" if card.badges.diagnostic_marker.value else "answer.No") }}</td>
+        <td data-label="{{ txt("chip.pem") }}">{{ txt("answer.Yes" if card.badges.explains_pem.value else "answer.No") }}</td>
+        <td data-label="{{ txt("chip.long_covid") }}">{{ txt("answer.Yes" if card.long_covid else "answer.No") }}</td>
+      </tr>
+{% endfor %}
+    </tbody>
+  </table>
+</details>
+{% endif %}
+{% endblock %}

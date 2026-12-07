@@ -1,3 +1,5 @@
+> **ME Atlas is paused (since 7 December 2026).** No medical or research expert has reviewed it, and its grading counts findings that are reported and repeated rather than findings that hold up under critique, so it can give weak findings too much weight. The founder would like to work with someone with medical or research expertise in ME/CFS to do it properly. The earlier draft content is kept for reference only. See the entry of 2026-12-07 in [docs/pm/DECISIONS.md](docs/pm/DECISIONS.md). The text below describes the project as it was built.
+
 # ME Atlas
 
 *Mapping the evidence on ME/CFS and long COVID.*
