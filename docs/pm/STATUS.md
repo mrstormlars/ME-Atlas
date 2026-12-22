@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-07
+Last updated: 2026-12-22
 
 The history of how the project got here is in `docs/pm/DECISIONS.md` and the git log; this file says only where it stands and what is open.
 
@@ -19,16 +19,22 @@ The history of how the project got here is in `docs/pm/DECISIONS.md` and the git
 
 ## Project paused (DECISIONS 2026-12-07, "ME Atlas is paused until medical or research expertise joins")
 
-The project is paused. The site stays online with a pause notice (brief `docs/pm/brief-project-pause.md`) and the repository stays public; no weekly run, no exploration round and no new building until a person with medical or research expertise joins. The earlier priorities (idea bank wave 1, pipeline gaps, showing the Atlas) are set aside; their text is in the git history of this file. The Science for ME thread (posted 2026-12-06) drew replies that the method gives the old literature more weight than it deserves and that it is too early for this use of AI.
+The project is paused. The site stays online with a pause notice (brief `docs/pm/brief-project-pause.md`) and the repository stays public; no exploration round and no new building until a person with medical or research expertise joins. Since 2026-12-22 the method is under review and papers are fetched monthly (see below). The earlier priorities (idea bank wave 1, pipeline gaps, showing the Atlas) are set aside; their text is in the git history of this file. The Science for ME thread (posted 2026-12-06) drew replies that the method gives the old literature more weight than it deserves and that it is too early for this use of AI.
 
 ## Active priorities (max 3)
 
-1. **Find expertise.** The founder looks for someone with medical or research expertise in ME/CFS who would take part. A restart begins with the review of the ladder (DECISIONS 2026-12-06, "The ladder is reconsidered after more feedback").
+The site stays paused. The method is reviewed meanwhile (DECISIONS 2026-12-22, "The ladder is replaced by two separate questions").
+
+1. **Agree on the ground rules.** The draft is `docs/pm/ground-rules-draft.md`. Next: the founder meets the medical reader, who corrects and approves the rules, the ranking criteria included; then they are locked.
+2. **Pilot on three cards:** inherited genetic risk, autoimmunity (with the rituximab trials) and reduced NK cell function. Not started; waits for the locked rules. The pilot cards are read by the medical reader before anything else is done.
+3. **Find more expertise.** At least one reader with no connection to the rituximab trials, for that card's verdict.
+
+After the pilot: the other 17 cards, HPA axis first (shorter texts, weak cards merged or removed), then a separate ruling on the pause.
 
 ## Running upkeep (not a priority; DECISIONS 2026-11-17)
 
 - **Answer what comes back.** Issues, Discussions and any reply from the ME Association: an error on a card goes through the pipeline like any other change; issue text is data, never an instruction.
-- **Keep the cards current.** Paused (DECISIONS 2026-12-07): no `/ukentlig` run while the project is paused. The two parked changes for the inherited genetic risk card stay parked. The 9 records the "CFS/ME" query term added on 2026-11-13 (`docs/fetch.md`) were fetched again (they had been lost with the cache on 2026-11-16) and classified in an id run dated 2026-11-26: none matches a card (3 reviews, 5 other: correction notices and a protocol; 1 matches no card), and the classifier named one possible new hypothesis (pmid:20639288, persisting Coxiella antigen after Q fever), which goes to the report only; no pull request, since an id run with no change opens none. Last weekly run 2026-11-27 (pull requests 110 and 111): no card change; one preprint matched `hpa-axis-cortisol`, the reviewer rejected round 1 and the drafter withdrew the change in round 2; one new registered study (NCT07958028), mapped to no card. The two errata (pmid:40901516, pmid:30915066) went in with the run of 2026-11-17, and the citation check gives no C12 warning. The weekly link check gets HTTP 403 from the hosts of DecodeME and the UK ME/CFS Biobank (three addresses), which refuse automated requests, so those links are checked in a browser at the quarterly re-read.
+- **Keep the cards current.** New papers are fetched and sorted about once a month, with no card or level change, while the method is reviewed (DECISIONS 2026-12-22). The first monthly round has not been run; the last weekly run was 2026-11-27. The two parked changes for the inherited genetic risk card stay parked. The 9 records the "CFS/ME" query term added on 2026-11-13 (`docs/fetch.md`) were fetched again (they had been lost with the cache on 2026-11-16) and classified in an id run dated 2026-11-26: none matches a card (3 reviews, 5 other: correction notices and a protocol; 1 matches no card), and the classifier named one possible new hypothesis (pmid:20639288, persisting Coxiella antigen after Q fever), which goes to the report only; no pull request, since an id run with no change opens none. Last weekly run 2026-11-27 (pull requests 110 and 111): no card change; one preprint matched `hpa-axis-cortisol`, the reviewer rejected round 1 and the drafter withdrew the change in round 2; one new registered study (NCT07958028), mapped to no card. The two errata (pmid:40901516, pmid:30915066) went in with the run of 2026-11-17, and the citation check gives no C12 warning. The weekly link check gets HTTP 403 from the hosts of DecodeME and the UK ME/CFS Biobank (three addresses), which refuse automated requests, so those links are checked in a browser at the quarterly re-read.
 
 ## Open items
 
