@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ME Atlas — Draft Example Card: Autoimmunity (autoantibodies and B cells)</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #17212b;
+      --ink-muted: #4b5b6b;
+      --border: #d8e0ea;
+      --border-strong: #b9c6d6;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --warn-bg: #fff7e0;
+      --warn-border: #d97706;
+      --warn-ink: #7c2d12;
+      --green-bg: #ecfdf5;
+      --green-ink: #065f46;
+      --green-border: #a7f3d0;
+      --blue-bg: #eff6ff;
+      --blue-ink: #1e40af;
+      --blue-border: #bfdbfe;
+      --amber-bg: #fffbeb;
+      --amber-ink: #92400e;
+      --amber-border: #fde68a;
+      --red-bg: #fef2f2;
+      --red-ink: #991b1b;
+      --red-border: #fecaca;
+      --purple-bg: #f5f3ff;
+      --purple-ink: #5b21b6;
+      --purple-border: #ddd6fe;
+      --gray-bg: #f1f5f9;
+      --gray-ink: #334155;
+      --gray-border: #cbd5e1;
+      --radius: 8px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .draft-banner {
+      background: var(--warn-bg);
+      border-bottom: 2px solid var(--warn-border);
+      color: var(--warn-ink);
+      padding: 0.9rem 1.25rem;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-align: center;
+      letter-spacing: 0.01em;
+    }
+
+    .page {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3.5rem;
+    }
+
+    header.card-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.4rem;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.77rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    h1 {
+      margin: 0 0 0.55rem;
+      font-size: 1.85rem;
+      line-height: 1.2;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .lead {
+      margin: 0 0 1rem;
+      font-size: 1rem;
+      color: var(--ink-muted);
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .summary-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+    }
+
+    .summary-box.group-4-box {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+    }
+
+    .summary-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .summary-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .summary-sub {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+    }
+
+    nav.toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.25rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1.1rem;
+      align-items: center;
+    }
+
+    nav.toc strong {
+      color: var(--ink);
+      margin-right: 0.2rem;
+    }
+
+    section.panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.4rem;
+    }
+
+    h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.32rem;
+      line-height: 1.28;
+      color: var(--ink);
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      margin: 1.25rem 0 0.65rem;
+      font-size: 1.08rem;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+
+    h4 {
+      margin: 0 0 0.4rem;
+      font-size: 0.98rem;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 0.8rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul, ol {
+      margin: 0.35rem 0 0.85rem;
+      padding-left: 1.35rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 0.86em;
+      background: var(--gray-bg);
+      border: 1px solid var(--gray-border);
+      border-radius: 4px;
+      padding: 0.06em 0.32em;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.16rem 0.52rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .badge-core { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+    .badge-supporting { background: var(--gray-bg); color: var(--gray-ink); border-color: var(--gray-border); }
+    .badge-a { background: var(--green-bg); color: var(--green-ink); border-color: var(--green-border); }
+    .badge-b { background: var(--blue-bg); color: var(--blue-ink); border-color: var(--blue-border); }
+    .badge-c { background: var(--amber-bg); color: var(--amber-ink); border-color: var(--amber-border); }
+    .badge-nc { background: var(--red-bg); color: var(--red-ink); border-color: var(--red-border); }
+    .badge-g4 { background: var(--red-bg); color: var(--red-ink); border-color: var(--red-border); }
+    .badge-ans { background: var(--surface-alt); color: var(--ink); border-color: var(--border-strong); }
+    .badge-fulltext { background: #ecfeff; color: #155e75; border-color: #a5f3fc; }
+    .badge-registry { background: #eff6ff; color: #1e40af; border-color: #93c5fd; }
+    .badge-abstract { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.12rem 0.48rem;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: nowrap;
+    }
+
+    .pill-yes { background: #dcfce7; color: #166534; border-color: #86efac; }
+    .pill-no { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+    .pill-ns { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+    .pill-paywall { background: #fff7ed; color: #9a3412; border-color: #fdba74; }
+    .pill-nmr { background: var(--purple-bg); color: var(--purple-ink); border-color: var(--purple-border); }
+
+    .pill-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.85rem;
+      align-items: center;
+      padding: 0.65rem 0.85rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      margin: 0.65rem 0 1rem;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border: 1px solid var(--blue-border);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.85rem 1.05rem;
+      margin: 0.85rem 0;
+      font-size: 0.92rem;
+    }
+
+    .callout-warn {
+      background: var(--warn-bg);
+      border: 1px solid #f5d08a;
+      border-left: 4px solid var(--warn-border);
+      border-radius: 6px;
+      padding: 0.85rem 1.05rem;
+      margin: 0.85rem 0;
+      font-size: 0.92rem;
+    }
+
+    .callout-review {
+      background: var(--purple-bg);
+      border: 1px solid var(--purple-border);
+      border-left: 4px solid #7c3aed;
+      border-radius: 6px;
+      padding: 0.85rem 1.05rem;
+      margin: 0.9rem 0 0;
+      font-size: 0.91rem;
+    }
+
+    .callout-rule {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid #334155;
+      border-radius: 6px;
+      padding: 0.9rem 1.05rem;
+      margin: 1rem 0 0;
+      font-size: 0.92rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.75rem 0 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.89rem;
+      background: var(--surface);
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.68rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    tr:nth-child(even) td {
+      background: #fafcff;
+    }
+
+    .finding-block {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 1.4rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .finding-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.6rem 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 1rem;
+    }
+
+    .finding-title-group h3 {
+      margin: 0.25rem 0 0;
+      font-size: 1.18rem;
+    }
+
+    .finding-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .side-by-side {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1rem 0;
+      align-items: start;
+    }
+
+    .column-for, .column-against {
+      border-radius: 6px;
+      padding: 0.9rem;
+      border: 1px solid var(--border);
+    }
+
+    .column-for {
+      background: #f8fdf9;
+      border-top: 3px solid #16a34a;
+    }
+
+    .column-against {
+      background: #fff9f9;
+      border-top: 3px solid #dc2626;
+    }
+
+    .col-heading {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0 0 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .column-for .col-heading { color: #166534; }
+    .column-against .col-heading { color: #991b1b; }
+
+    .study-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .study-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .study-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.35rem 0.75rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .study-citation {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    .study-ids {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .study-meta {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.55rem;
+      line-height: 1.48;
+    }
+
+    .study-meta strong {
+      color: var(--ink);
+    }
+
+    .study-results {
+      font-size: 0.88rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0.6rem 0.75rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .criteria-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin: 0.55rem 0;
+    }
+
+    .criteria-table th, .criteria-table td {
+      padding: 0.36rem 0.48rem;
+      border: 1px solid var(--border);
+    }
+
+    .criteria-table th {
+      background: #f1f5f9;
+      width: 24%;
+      font-weight: 600;
+    }
+
+    .criteria-table td.score-cell {
+      width: 17%;
+      white-space: nowrap;
+    }
+
+    blockquote.source-quote {
+      margin: 0.35rem 0 0.2rem;
+      padding: 0.35rem 0.65rem;
+      border-left: 3px solid #94a3b8;
+      background: #f8fafc;
+      font-size: 0.82rem;
+      color: #334155;
+      font-style: italic;
+    }
+
+    .quote-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 0.45rem;
+    }
+
+    .empty-col {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 6px;
+      padding: 1rem;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .rule-trace-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0.65rem 0;
+    }
+
+    .rule-trace-list li {
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      margin-bottom: 0.45rem;
+      background: var(--surface-alt);
+      font-size: 0.91rem;
+    }
+
+    .rule-trace-list li.matched {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      font-weight: 600;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .review-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.1rem;
+      font-size: 0.9rem;
+    }
+
+    footer.doc-footer {
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 860px) {
+      .side-by-side, .summary-strip, .review-grid {
+        grid-template-columns: 1fr;
+      }
+      header.card-header, section.panel, .finding-block {
+        padding: 1.15rem;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        font-size: 10.2pt;
+        line-height: 1.42;
+      }
+      .page {
+        max-width: 100%;
+        padding: 0.4rem 0;
+      }
+      header.card-header, section.panel, .finding-block {
+        box-shadow: none;
+        border-color: #cbd5e1;
+      }
+      .study-card, .callout, .callout-warn, .callout-review, .callout-rule {
+        break-inside: avoid;
+      }
+      .draft-banner {
+        border: 2px solid #b45309;
+        margin-bottom: 0.8rem;
+      }
+      nav.toc {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="draft-banner" role="alert">
+    Draft example card for method review only — AI-proposed key findings, not approved by any medical or research expert, not published on ME Atlas
+  </div>
+
+  <main class="page">
+    <header class="card-header">
+      <div class="kicker">ME Atlas &middot; Method Review Example Card (Ground Rules rev. 3)</div>
+      <h1>Autoimmunity (autoantibodies and B cells)</h1>
+      <p class="lead">
+        <strong>Hypothesis:</strong> In at least a subgroup of people with ME/CFS, B cells or plasma cells produce functional autoantibodies (particularly against autonomic G protein-coupled receptors such as &beta;2-adrenergic and M3/M4 muscarinic receptors) that contribute to symptoms. ME Atlas describes published findings neutrally and <strong>never gives treatment advice</strong>.
+      </p>
+
+      <div class="summary-strip">
+        <div class="summary-box group-4-box">
+          <div class="summary-label">Step 4 Overview Group (Mechanical)</div>
+          <div class="summary-value"><span class="badge badge-g4">Group 4 &middot; Weakened</span></div>
+          <div class="summary-sub">
+            No key finding has reached Level A or B, and KF2 (rituximab) is <em>Not confirmed</em>. No <em>Mixed evidence</em> or <em>single unreplicated study</em> tag applies.
+          </div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-label">Evidence Coverage (Cached Records)</div>
+          <div class="summary-value">13 primary studies &middot; 1 context study</div>
+          <div class="summary-sub">
+            11 full texts cached in <code>europepmc/</code> (9 XML + 2 PMC HTML); 1 trial registration cached in <code>clinicaltrials/</code> (<code>NCT02229942</code>); 4 Unpaywall checks cached; 7 records without cached full text (6 abstract-only + 1 abstract &amp; registry).
+          </div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-label">Method Review Note</div>
+          <div class="summary-value">Rev. 3 applied mechanically</div>
+          <div class="summary-sub">
+            Every quote and number is taken strictly from cached records. Details absent from a read full text are <code>not stated</code>; points unreadable without paywalled/unfetched full text are <code>paywall – full text needed</code>.
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="Page sections">
+      <strong>Jump to:</strong>
+      <a href="#executive-summary">Summary table</a>
+      <a href="#step-1">Step 1: Key findings &amp; control rule</a>
+      <a href="#kf-1">KF1: GPCR autoantibodies</a>
+      <a href="#kf-2">KF2: Rituximab</a>
+      <a href="#kf-3">KF3: IA &amp; daratumumab</a>
+      <a href="#kf-4">KF4: B-cell phenotypes</a>
+      <a href="#step-3-4">Steps 3 &amp; 4: Cause &amp; group trace</a>
+      <a href="#reviews">Large reviews</a>
+      <a href="#context-ongoing">Context, erratum &amp; ongoing trial</a>
+      <a href="#cache-coverage">Cache transparency</a>
+    </nav>
+
+    <!-- EXECUTIVE SUMMARY -->
+    <section class="panel" id="executive-summary">
+      <h2>Overview of the four AI-proposed key findings</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Key finding</th>
+              <th>Role (Step 1)</th>
+              <th>Studies For</th>
+              <th>Studies Against / Null</th>
+              <th>Step 2 Level</th>
+              <th>Step 3 Causal answer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>KF1.</strong> Elevated or functionally abnormal GPCR autoantibodies (&beta;2-adrenergic, M3/M4 muscarinic) in ME/CFS</td>
+              <td><span class="badge badge-core">Core</span></td>
+              <td>5 studies (best: 2/5 points, <code>n=48</code>; 1 functional study <code>n=10</code> flagged <code>needs medical review</code> on P3)</td>
+              <td>1 independent study (<a href="https://pubmed.ncbi.nlm.nih.gov/40141440/" target="_blank" rel="noopener noreferrer">PMID:40141440</a>, 3/5 points, <code>n=95</code> REAP / <code>n=59</code> Luminex) + internal nulls</td>
+              <td><span class="badge badge-c">Level C</span><br><small><em>(Flagged: becomes Not confirmed for &beta;2 binding if Luminex judged comparable to CellTrend ELISA)</em></small></td>
+              <td><span class="badge badge-ans">Difference only</span></td>
+            </tr>
+            <tr>
+              <td><strong>KF2.</strong> B-cell depletion with rituximab improves ME/CFS symptoms</td>
+              <td><span class="badge badge-supporting">Supporting</span></td>
+              <td>1 phase II RCT (<a href="https://pubmed.ncbi.nlm.nih.gov/22039471/" target="_blank" rel="noopener noreferrer">PMID:22039471</a>, 2/5 points, <code>n=30</code>, negative primary endpoint)</td>
+              <td>1 multicentre Phase III RCT (<a href="https://pubmed.ncbi.nlm.nih.gov/30934066/" target="_blank" rel="noopener noreferrer">PMID:30934066</a>, RituxME / <a href="https://clinicaltrials.gov/study/NCT02229942" target="_blank" rel="noopener noreferrer">NCT02229942</a>, <strong>4/5</strong> from abstract + registry [P3 <code>paywall – full text needed</code>], <code>n=151</code>, CCC)</td>
+              <td><span class="badge badge-nc">Not confirmed</span></td>
+              <td><span class="badge badge-ans">Tested by changing it</span><br><small>Patients did <strong>not</strong> improve vs. placebo</small></td>
+            </tr>
+            <tr>
+              <td><strong>KF3.</strong> Direct antibody removal (immunoadsorption) or plasma-cell targeting (daratumumab) improves ME/CFS symptoms</td>
+              <td><span class="badge badge-supporting">Supporting</span></td>
+              <td>3 uncontrolled pre-post pilots (<a href="https://pubmed.ncbi.nlm.nih.gov/29543914/" target="_blank" rel="noopener noreferrer">29543914</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/39759581/" target="_blank" rel="noopener noreferrer">39759581</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/40703261/" target="_blank" rel="noopener noreferrer">40703261</a>; all 1/5 points, <code>n=10–20</code>)</td>
+              <td>None published/cached (ongoing sham-controlled IA RCT <a href="https://clinicaltrials.gov/study/NCT05710770" target="_blank" rel="noopener noreferrer">NCT05710770</a>)</td>
+              <td><span class="badge badge-c">Level C</span></td>
+              <td><span class="badge badge-ans">Difference only</span><br><small><em>(Pre-post change only; no RCT completed yet — rev. 3 edge case flagged below)</em></small></td>
+            </tr>
+            <tr>
+              <td><strong>KF4.</strong> Altered peripheral B-cell subset distributions or phenotypes in ME/CFS</td>
+              <td><span class="badge badge-supporting">Supporting</span></td>
+              <td>2 overlapping-group studies (<a href="https://pubmed.ncbi.nlm.nih.gov/23480187/" target="_blank" rel="noopener noreferrer">23480187</a>, 1/5, <code>n=33</code>; <a href="https://pubmed.ncbi.nlm.nih.gov/26646713/" target="_blank" rel="noopener noreferrer">26646713</a>, 1/5, <code>n=38</code> on extended CD24 / CD21+CD38&minus; markers)</td>
+              <td><a href="https://pubmed.ncbi.nlm.nih.gov/26646713/" target="_blank" rel="noopener noreferrer">PMID:26646713</a> itself found <strong>no difference</strong> on all classical B-cell subsets (contradicting 23480187)</td>
+              <td><span class="badge badge-c">Level C</span><br><small><em>(Classical subsets alone would be Not confirmed; extended markers unreplicated)</em></small></td>
+              <td><span class="badge badge-ans">Difference only</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- STEP 1 -->
+    <section class="panel" id="step-1">
+      <h2>Step 1: AI-proposed key findings and control-group rule</h2>
+      <div class="callout-warn">
+        <strong>Pre-grading notice (Step 1):</strong> The four key findings and their <strong>Core / Supporting</strong> labels below were proposed by AI before grading the studies, as a demonstration of rev. 3. Before any locked pilot begins, a person with medical training reviews, edits, merges, splits, or reclassifies these findings. Note also that the medical reader is a co-author on RituxME (<a href="https://pubmed.ncbi.nlm.nih.gov/30934066/" target="_blank" rel="noopener noreferrer">PMID:30934066</a>); per the pilot plan, an independent reader with no connection to the rituximab trials will also check this card's verdict during the formal pilot.
+      </div>
+
+      <ol>
+        <li>
+          <span class="badge badge-core">Core</span> <strong>Elevated or functionally abnormal GPCR autoantibodies (&beta;2-adrenergic, M3/M4 muscarinic) in ME/CFS.</strong><br>
+          <em>Mechanistic rationale:</em> The autoantibody hypothesis proposes that antibodies binding autonomic G protein-coupled receptors disrupt vascular and immune signalling. Without a reproducible difference in receptor autoantibody levels or receptor-modulating activity between patients and controls, the receptor-autoantibody mechanism lacks its proposed effector.
+        </li>
+        <li>
+          <span class="badge badge-supporting">Supporting</span> <strong>B-cell depletion with rituximab improves ME/CFS symptoms.</strong><br>
+          <em>Mechanistic rationale:</em> Anti-CD20 B-cell depletion tests whether CD20+ B-cell-dependent antibody production sustains symptoms. Tagged <strong>Supporting</strong> (rather than Core) because failure of rituximab weakens the B-cell hypothesis substantially without logically ruling out autoantibodies produced by CD20-negative long-lived plasma cells (as argued in <a href="https://pubmed.ncbi.nlm.nih.gov/40703261/" target="_blank" rel="noopener noreferrer">PMID:40703261</a>). <em>Medical-reader note:</em> Reclassifying KF2 as Core produces the exact same Group 4 outcome here.
+        </li>
+        <li>
+          <span class="badge badge-supporting">Supporting</span> <strong>Direct antibody removal (immunoadsorption) or plasma-cell targeting (daratumumab) improves ME/CFS symptoms.</strong><br>
+          <em>Mechanistic rationale:</em> If pathogenic autoantibodies arise from long-lived CD20-negative plasma cells, physically filtering IgG out of plasma or depleting CD38+ plasma cells should reduce symptoms even if rituximab fails. Tagged <strong>Supporting</strong> because it tests a downstream/alternative-compartment intervention currently supported only by uncontrolled pilots.
+        </li>
+        <li>
+          <span class="badge badge-supporting">Supporting</span> <strong>Altered peripheral B-cell subset distributions or phenotypes in ME/CFS.</strong><br>
+          <em>Mechanistic rationale:</em> Shifts in circulating naive, transitional, memory, or surface-marker-defined B-cell subsets would support humoral immune dysregulation at the cellular level, though autoantibodies can occur without broad peripheral subset shifts.
+        </li>
+      </ol>
+
+      <div class="callout">
+        <strong>Step 1 status of Point 2 (activity-matched / sedentary controls):</strong> Under rev. 3, activity-matched (sedentary) controls are required by default for observational studies, with automatic exceptions only for genetic studies and studies where activity itself is the outcome. <strong>No automatic exception applies</strong> to KF1 or KF4. Any exception for serum autoantibody or B-cell immunophenotyping assays requires written approval by the medical reviewer in Step 1. In Step 2 below, Point 2 is scored strictly under the default rule (<code>no</code> where controls are blood donors, staff, or volunteers without activity matching), and sensitivity notes show that granting a sedentary-control exception would <em>not</em> change any finding level or the Group 4 overview placement on current evidence.
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="panel" id="step-2">
+      <h2>Step 2: Study-by-study evaluation and finding levels</h2>
+      <p>
+        Each primary study from <code>cards/autoimmunity-autoantibodies-b-cells.yaml</code> is scored strictly on rev. 3 points 1–5 using only the five allowed values below. Studies <strong>For</strong> and <strong>Against / Null</strong> are shown side by side with equal visual weight. Every verbatim quote below comes directly from cached records in <code>data/cache/</code>.
+      </p>
+      <div class="pill-legend" aria-label="Scoring answer legend">
+        <strong>Rev. 3 answer key:</strong>
+        <span><span class="pill pill-yes">yes</span> criterion met</span>
+        <span><span class="pill pill-no">no</span> criterion not met</span>
+        <span><span class="pill pill-ns">not stated</span> absent from a <em>read full text</em> (never counts as yes)</span>
+        <span><span class="pill pill-paywall">paywall – full text needed</span> full text not cached / behind paywall &amp; unreadable from abstract/registry (never counts as yes)</span>
+        <span><span class="pill pill-nmr">needs medical review</span> Point 3 only, with written reason</span>
+      </div>
+
+      <!-- ================= KEY FINDING 1 ================= -->
+      <article class="finding-block" id="kf-1">
+        <div class="finding-header">
+          <div class="finding-title-group">
+            <span class="badge badge-core">Core &middot; KF1</span>
+            <h3>Elevated or functionally abnormal GPCR autoantibodies (&beta;2-adrenergic, M3/M4 muscarinic) in ME/CFS</h3>
+          </div>
+          <div class="finding-badges">
+            <span class="badge badge-c">Step 2: Level C (Uncertain / preliminary)</span>
+            <span class="badge badge-ans">Step 3: Difference only</span>
+          </div>
+        </div>
+
+        <div class="side-by-side">
+          <!-- KF1 FOR -->
+          <div class="column-for">
+            <div class="col-heading">
+              <span>Studies For (5 primary studies)</span>
+              <span>Best score: 2 / 5</span>
+            </div>
+
+            <!-- Study 1: Bynke 2020 -->
+            <div class="study-card">
+              <div class="study-top">
+                <span class="study-citation">Bynke et al., 2020</span>
+                <span class="study-ids">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/34589868/" target="_blank" rel="noopener noreferrer">PMID:34589868</a> &middot;
+                  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8474431/" target="_blank" rel="noopener noreferrer">PMC8474431</a> &middot;
+                  <a href="https://doi.org/10.1016/j.bbih.2020.100107" target="_blank" rel="noopener noreferrer">DOI</a>
+                  <span class="badge badge-fulltext">Full text XML</span>
+                </span>
+              </div>
+              <div class="study-meta">
+                <strong>Group:</strong> Bergquist J (Uppsala Univ., Sweden; SK &amp; GC clinics). <strong>Overlap (P6):</strong> Shares authors <strong>Heidecke H</strong> (CellTrend) and <strong>Scheibenbogen C</strong> (Charit&eacute; Berlin) with Loebel 2016 (26399744) &amp; Hartwig 2020 (34589837) — <em>not independent of Berlin</em>.<br>
+                <strong>Case definition:</strong> CCC, ICC, and IOM 2015.<br>
+                <strong>n in measurement:</strong> Plasma <code>n=48</code> ME/CFS (24 SK + 24 GC, each compared separately to <code>n=24</code> blood-bank HC); CSF <code>n=24</code> GC vs <code>n=6</code> biobank HC. Assay: CellTrend ELISA.
+              </div>
+              <div class="study-results">
+                <strong>Results (Bonferroni-corrected Wilcoxon signed-rank):</strong><br>
+                &bull; <strong>SK vs HC (24 vs 24, &alpha;=0.005):</strong> M3 <code>p=0.0030*</code>, M4 <code>p=1.9048e-06****</code> (higher). <strong>Null:</strong> &beta;1 (<code>p=0.5881</code>), <strong>&beta;2 (<code>p=0.1939</code>)</strong>, &alpha;1 (<code>0.0266</code>), &alpha;2 (<code>0.0158</code>), &beta;3 (<code>0.0354</code>), M1 (<code>0.0076</code>), M2 (<code>0.0188</code>), M5 (<code>0.0055</code>).<br>
+                &bull; <strong>GC vs HC (24 vs 24, &alpha;=0.01):</strong> &beta;1 <code>p=1.0521e-08****</code>, &beta;2 <code>p=2.0806e-04***</code>, M3 <code>p=1.5682e-05****</code>, M4 <code>p=1.5682e-05****</code> (higher); &beta;3 <code>p=0.0677</code> (NS). (&alpha;1–2, M1–2, M5 not determined in GC.)<br>
+                &bull; &ge;1 antibody &gt;90th percentile of HC: 79% SK, 91% GC, 25% HC. CSF: undetectable / no significant differences. Severity correlations: none significant at <code>p=0.001</code>.<br>
+                &bull; <strong>Effect sizes / 95% CIs for between-group differences:</strong> <code>not stated</code> (boxplots only).
+              </div>
+              <table class="criteria-table">
+                <tr><th>1. Right patients</th><td class="score-cell"><span class="pill pill-yes">yes</span></td><td>CCC, ICC, and IOM 2015 (all require PEM).</td></tr>
+                <tr><th>2. Fair comparison</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>Age/sex-matched blood-bank controls; no activity-matched (sedentary) controls.</td></tr>
+                <tr><th>3. Sample size</th><td class="score-cell"><span class="pill pill-no">no</span></td><td><code>n=48</code> total (24 per cohort analysed separately), &lt;50 threshold; no power calculation.</td></tr>
+                <tr><th>4. Pre-specified / MT</th><td class="score-cell"><span class="pill pill-yes">yes</span></td><td>No registered protocol, but M3/M4 (both) and &beta;1/&beta;2 (GC) held after Bonferroni correction.</td></tr>
+                <tr><th>5. Blinding &amp; batch</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>Coded, randomised, blinded shipping, <strong>but</strong> GC samples were collected earlier and shipped/analysed separately from SK (batch handling not comparable across cohorts/controls).</td></tr>
+              </table>
+              <div class="quote-label">Verified source quotes (PMC8474431)</div>
+              <blockquote class="source-quote" data-pmid="34589868">All patients at both Stora Skondal and Gottfries clinics fulfilled the Canadian Concensus Criteria, the International Concensus Criteria and the IOM criteria</blockquote>
+              <blockquote class="source-quote" data-pmid="34589868">plasma samples were collected for 24 age and gender-matched controls from the blood bank in Uppsala Academic Hospital together with 6 CSF samples from age and gender-matched controls from the biobank at Uppsala Clinical Research Centre. All samples were shipped to the CellTrend Laboratory in Lückenwalde, Germany as coded, randomised and blinded samples.</blockquote>
+              <blockquote class="source-quote" data-pmid="34589868">GC-samples were collected earlier in time than the SK-samples and where therefore shipped and analysed separately.</blockquote>
+              <blockquote class="source-quote" data-pmid="34589868">Following hypothesis testing, Bonferroni correction was carried out to decrease the risk of type 1 errors. New significance levels were set to 0.005 for the SK-group and 0.01 for the GC-group.</blockquote>
+              <blockquote class="source-quote" data-pmid="34589868">We found significantly increased autoantibody levels for M3 and M4-receptors within the SK-patients compared to controls and significantly increased autoantibody levels for β1, β2, M3 and M4 receptors in GC-patients compared to controls.</blockquote>
+            </div>
+
+            <!-- Study 2: Azcue 2026 -->
+            <div class="study-card">
+              <div class="study-top">
+                <span class="study-citation">Azcue et al., 2026 (mixed: &beta;2 only; null for M1–M4, &alpha;1, &beta;1)</span>
+                <span class="study-ids">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/42082542/" target="_blank" rel="noopener noreferrer">PMID:42082542</a> &middot;
+                  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13334049/" target="_blank" rel="noopener noreferrer">PMC13334049</a> &middot;
+                  <a href="https://doi.org/10.1038/s41598-026-49131-9" target="_blank" rel="noopener noreferrer">DOI</a>
+                  <span class="badge badge-fulltext">Full text XML</span>
+                </span>
+              </div>
+              <div class="study-meta">
+                <strong>Group:</strong> G&oacute;mez-Esteban JC, Biobizkaia Health Research Inst., Barakaldo, Spain. <strong>Overlap (P6):</strong> <em>Independent group</em> (no shared authors with Berlin, Uppsala, Bergen, Osaka, or Cornell).<br>
+                <strong>Case definition:</strong> Fukuda 1994 (does <strong>not</strong> require PEM).<br>
+                <strong>n in measurement:</strong> <code>n=59</code> ME/CFS vs <code>n=36</code> HC (plus <code>n=96</code> PCC patients, not ME/CFS-defined). Assay: CellTrend ELISA.
+              </div>
+              <div class="study-results">
+                <strong>Results (3-group ANCOVA adjusted for age &amp; sex; uncorrected exploratory):</strong><br>
+                &bull; <strong>&beta;2 AdR:</strong> higher in ME/CFS (mean 22.92, SD 43.62) vs HC (9.57, SD 8.52) and PCC (11.35, SD 11.94); overall <code>F₂,₁₈₆ = 3.15, p = 0.046</code> (Table 1 prints post-hoc EMM <code>p=0.031</code> and <code>0.033</code> across shifted columns). Above manufacturer cut-off: 27.5% ME/CFS vs 13.9% HC.<br>
+                &bull; <strong>Null on all other receptor means:</strong> M1 (<code>F=1.20</code>), M2 (<code>F=1.35</code>), M3 (<code>F=0.03</code>), M4 (<code>F=2.52</code>), &alpha;1 (<code>F=1.29</code>), &beta;1 (<code>F=0.18</code>). Above cut-off for M4: <strong>18.6% ME/CFS vs 58.3% HC</strong> (<code>&chi;&sup2;=15.77, p&le;0.001</code> — more controls than patients). Table 1 prints identical ME/CFS and HC mean (SD) values for M3 and M4 (<code>9.28 (8.77)</code> and <code>11.75 (17.69)</code>), an apparent reporting error.<br>
+                &bull; <strong>95% CIs for mean differences:</strong> <code>not stated</code>.
+              </div>
+              <table class="criteria-table">
+                <tr><th>1. Right patients</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>Fukuda 1994 criteria do not require PEM.</td></tr>
+                <tr><th>2. Fair comparison</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>Not matched for age/sex (94.9% female ME/CFS vs 77.8% HC, &chi;&sup2;=7.77); no sedentary controls.</td></tr>
+                <tr><th>3. Sample size</th><td class="score-cell"><span class="pill pill-yes">yes</span></td><td><code>n=59</code> ME/CFS (&ge;50 default case-control threshold; no a priori power calculation).</td></tr>
+                <tr><th>4. Pre-specified / MT</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>Explicitly exploratory; no multiple-testing correction applied (borderline <code>p=0.046</code> across 7 receptors).</td></tr>
+                <tr><th>5. Blinding &amp; batch</th><td class="score-cell"><span class="pill pill-ns">not stated</span></td><td>Assay blinding and plate/batch randomisation or batch control not stated.</td></tr>
+              </table>
+              <div class="quote-label">Verified source quotes (PMC13334049 &amp; PubMed 42082542)</div>
+              <blockquote class="source-quote" data-pmid="42082542">For the ME/CFS group, patients had to meet the diagnostic criteria proposed by Fukuda</blockquote>
+              <blockquote class="source-quote" data-pmid="42082542">First, the sample was not matched for age and sex, although statistical analyses were adjusted to mitigate potential biases arising from these differences.</blockquote>
+              <blockquote class="source-quote" data-pmid="42082542">This study was designed as an exploratory analysis, and no formal a priori sample size calculation was performed. Given the exploratory nature of the study, no correction for multiple comparisons was applied, and results should therefore be interpreted with caution.</blockquote>
+              <blockquote class="source-quote" data-pmid="42082542">No significant differences were found in the titers of AAbs against muscarinic AChR or AdR α1 and β1 between groups.</blockquote>
+              <blockquote class="source-quote" data-pmid="42082542">ME/CFS patients had significantly higher β2 adrenergic AAb titers than PCC and HCs (F₂,₁₈₆ = 3.15, p = 0.046).</blockquote>
+            </div>
+
+            <!-- Study 3: Loebel 2016 -->
+            <div class="study-card">
+              <div class="study-top">
+                <span class="study-citation">Loebel et al., 2016</span>
+                <span class="study-ids">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/26399744/" target="_blank" rel="noopener noreferrer">PMID:26399744</a> &middot;
+                  <a href="https://doi.org/10.1016/j.bbi.2015.09.013" target="_blank" rel="noopener noreferrer">DOI</a>
+                  <span class="badge badge-abstract">Abstract only</span>
+                </span>
+              </div>
+              <div class="study-meta">
+                <strong>Group:</strong> Scheibenbogen C, Charit&eacute; Berlin, Germany. <strong>Overlap (P6):</strong> Shares <strong>Heidecke H &amp; Scheibenbogen C</strong> with 34589868, 34589837, 29543914; shares <strong>Scheibenbogen C, Grabowski P &amp; Wittke K</strong> (not Heidecke H) with 39759581; shares <strong>Fluge &Oslash; &amp; Mella O</strong> with Bergen trials.<br>
+                <strong>Case definition:</strong> <code>not stated</code> in cached abstract (no open full text cached).<br>
+                <strong>n in measurement:</strong> Berlin cohort <code>n=268</code> CFS vs <code>n=108</code> HC (plus <code>n=25</code> Bergen KTS-2 rituximab trial patients pre/post; KTS-2 is an open-label maintenance trial per Fluge 2015, <a href="https://pubmed.ncbi.nlm.nih.gov/26132314/" target="_blank" rel="noopener noreferrer">PMID:26132314</a>, cited in cached 38454468/40141440). Assay: ELISA (CellTrend, per author affiliation &amp; Bynke 2020).
+              </div>
+              <div class="study-results">
+                <strong>Results (cached PubMed abstract):</strong> &beta;2, M3, and M4 antibodies significantly elevated in CFS vs controls; &alpha;-adrenergic, dopamine, serotonin, angiotensin, and endothelin receptors not different. Elevated antibodies against &ge;1 M-AChR or &beta;-AdR in <code>29.5%</code> of patients. In 25 KTS-2 rituximab-treated patients with prolonged B-cell depletion, elevated &beta;2 and M4 declined in clinical responders but not non-responders.<br>
+                &bull; <strong>Effect sizes, 95% CIs, exact p-values:</strong> <code>not stated</code> in cached abstract.
+              </div>
+              <table class="criteria-table">
+                <tr><th>1. Right patients</th><td class="score-cell"><span class="pill pill-paywall">paywall – full text needed</span></td><td>Case definition absent from cached PubMed abstract. Not in Europe PMC/PMC; Unpaywall lists <code>hybrid</code> OA (<code>cc-by-nc-nd</code>) on ScienceDirect, which blocked automated PDF download — manual/institutional copy needed.</td></tr>
+                <tr><th>2. Fair comparison</th><td class="score-cell"><span class="pill pill-paywall">paywall – full text needed</span></td><td>Age/sex and sedentary matching absent from cached abstract (full text blocked on ScienceDirect).</td></tr>
+                <tr><th>3. Sample size</th><td class="score-cell"><span class="pill pill-yes">yes</span></td><td><code>n=268</code> patients (&ge;50; also &ge;200, though P1/P2/P4/P5 require full text).</td></tr>
+                <tr><th>4. Pre-specified / MT</th><td class="score-cell"><span class="pill pill-paywall">paywall – full text needed</span></td><td>Pre-specification and multiple-testing correction absent from cached abstract (full text blocked on ScienceDirect).</td></tr>
+                <tr><th>5. Blinding &amp; batch</th><td class="score-cell"><span class="pill pill-paywall">paywall – full text needed</span></td><td>Blinding and batch control absent from cached abstract (full text blocked on ScienceDirect).</td></tr>
+              </table>
+              <div class="quote-label">Verified source quotes (PubMed 26399744)</div>
+              <blockquote class="source-quote" data-pmid="26399744">Antibodies against β2, M3 and M4 receptors were significantly elevated in CFS patients compared to controls. In contrast, levels of antibodies against α adrenergic, dopamine, serotonin, angiotensin, and endothelin receptors were not different between patients and controls.</blockquote>
+              <blockquote class="source-quote" data-pmid="26399744">In patients receiving rituximab maintenance treatment achieving prolonged B-cell depletion, elevated β2 and M4 receptor autoantibodies significantly declined in clinical responder, but not in non-responder.</blockquote>
+            </div>
+
+            <!-- Study 4: Tanaka 2003 -->
+            <div class="study-card">
+              <div class="study-top">
+                <span class="study-citation">Tanaka et al., 2003 (M1 muscarinic only)</span>
+                <span class="study-ids">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/12851722/" target="_blank" rel="noopener noreferrer">PMID:12851722</a>
+                  <span class="badge badge-abstract">Abstract only</span>
+                </span>
+              </div>
+              <div class="study-meta">
+                <strong>Group:</strong> Amino N, Osaka Univ., Japan. <strong>Overlap (P6):</strong> <em>Independent group</em>.<br>
+                <strong>Case definition:</strong> <code>not stated</code> in cached abstract.<br>
+                <strong>n in measurement:</strong> <code>n=60</code> CFS vs <code>n=30</code> HC (plus <code>n=33</code> autoimmune disease controls). Assay: radioligand assay against recombinant human CHRM1 (M1), OPRM1, HTR1A, DRD2 (did <em>not</em> test &beta;2/M3/M4).
+              </div>
+              <div class="study-results">
+                <strong>Results (cached abstract):</strong> Mean anti-CHRM1 (M1) antibody index higher in CFS (<code>p&lt;0.0001</code>) and autoimmune disease (<code>p&lt;0.05</code>) vs HC; positive in <code>53.3%</code> of CFS. Anti-OPRM1 15.2%, anti-HTR1A 1.7%, anti-DRD2 5.0%.<br>
+                &bull; <strong>Effect sizes / 95% CIs:</strong> <code>not stated</code> in cached abstract.
+              </div>
+              <table class="criteria-table">
+                <tr><th>1. Right patients</th><td class="score-cell"><span class="pill pill-paywall">paywall – full text needed</span></td><td>Case definition absent from cached PubMed abstract; no PMCID and no DOI in <code>pubmed/12851722.xml</code> (paywalled/unavailable).</td></tr>
+                <tr><th>2. Fair comparison</th><td class="score-cell"><span class="pill pill-paywall">paywall – full text needed</span></td><td>Age/sex and sedentary matching absent from cached abstract (paywalled/unavailable).</td></tr>
+                <tr><th>3. Sample size</th><td class="score-cell"><span class="pill pill-yes">yes</span></td><td><code>n=60</code> CFS patients (&ge;50 default threshold).</td></tr>
+                <tr><th>4. Pre-specified / MT</th><td class="score-cell"><span class="pill pill-paywall">paywall – full text needed</span></td><td>Pre-specification and multiple-testing plan absent from cached abstract (paywalled/unavailable).</td></tr>
+                <tr><th>5. Blinding &amp; batch</th><td class="score-cell"><span class="pill pill-paywall">paywall – full text needed</span></td><td>Blinding and batch handling absent from cached abstract (paywalled/unavailable).</td></tr>
+              </table>
+              <div class="quote-label">Verified source quote (PubMed 12851722)</div>
+              <blockquote class="source-quote" data-pmid="12851722">The mean anti-CHRM1 antibody index was significantly higher in patients with CFS (p&lt;0.0001) and autoimmune disease (p&lt;0.05) than that in healthy controls, and positive reaction was found in 53.3% of patients with CFS.</blockquote>
+            </div>
+
+            <!-- Study 5: Hartwig 2020 -->
+            <div class="study-card">
+              <div class="study-top">
+                <span class="study-citation">Hartwig et al., 2020 (functional &beta;2 AdR assay; null for M3/M4)</span>
+                <span class="study-ids">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/34589837/" target="_blank" rel="noopener noreferrer">PMID:34589837</a> &middot;
+                  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8474590/" target="_blank" rel="noopener noreferrer">PMC8474590</a> &middot;
+                  <a href="https://doi.org/10.1016/j.bbih.2020.100047" target="_blank" rel="noopener noreferrer">DOI</a>
+                  <span class="badge badge-fulltext">Full text XML</span>
+                </span>
+              </div>
+              <div class="study-meta">
+                <strong>Group:</strong> Scheibenbogen C, Charit&eacute; Berlin, Germany. <strong>Overlap (P6):</strong> Shares <strong>Scheibenbogen C &amp; Heidecke H</strong> with 26399744, 34589868, 29543914; shares <strong>Scheibenbogen C, Sotzny F &amp; Grabowski P</strong> (not Heidecke H) with 39759581.<br>
+                <strong>Case definition:</strong> Canadian Consensus Criteria.<br>
+                <strong>n in measurement:</strong> <code>n=10</code> female ME/CFS patients (5 pre-selected high-&beta;2-AAB + high COMPASS-31/HR; 5 normal-&beta;2-AAB) vs <code>n=6</code> female staff HC.
+              </div>
+              <div class="study-results">
+                <strong>Results (in vitro IgG functional assays, Mann-Whitney U):</strong><br>
+                &bull; HC IgG stimulated &beta;-arrestin recruitment (<code>p&lt;0.01</code>) and cAMP production (<code>p&lt;0.05</code>) in &beta;2 AdR CHO-K1 cells, inhibited LPS-induced monocyte TNF&alpha; (<code>p&lt;0.05</code>), stimulated IL-10, and enhanced T-cell proliferation; IgG from 5 <code>CFS AABhigh</code> patients had no significant effect (5 <code>CFS AABnorm</code> intermediate). Confirmed &beta;2 AdR dependence in wt vs ko mouse splenocytes.<br>
+                &bull; <strong>Null on M3 &amp; M4:</strong> No significant IgG effect on M3 or M4 reporter cells in any group.<br>
+                &bull; <strong>Exact numerical effect sizes / 95% CIs:</strong> <code>not stated</code> in text (median/IQR plotted graphically).
+              </div>
+              <table class="criteria-table">
+                <tr><th>1. Right patients</th><td class="score-cell"><span class="pill pill-yes">yes</span></td><td>Canadian Criteria (requires PEM).</td></tr>
+                <tr><th>2. Fair comparison</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>All female, similar median ages (36/43 vs 40), but controls recruited from hospital staff (not activity-matched; patients selected into extreme subgroups).</td></tr>
+                <tr><th>3. Sample size</th><td class="score-cell"><span class="pill pill-nmr">needs medical review</span></td><td><strong>Reason:</strong> <code>n=10</code> (5 high-AAB, 5 normal-AAB) vs <code>6</code> HC is well below <code>n&gt;=50</code> with no power calculation, but uses demanding multi-assay functional cell-based and knockout-mouse assays. Flagged for medical reviewer to decide whether to retain as <code>no</code> or accept for functional proof-of-concept.</td></tr>
+                <tr><th>4. Pre-specified / MT</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>No pre-registered plan; multiple in vitro assays tested at uncorrected two-tailed <code>p&lt;0.05</code>.</td></tr>
+                <tr><th>5. Blinding &amp; batch</th><td class="score-cell"><span class="pill pill-ns">not stated</span></td><td>Operator blinding and run/batch randomisation not stated.</td></tr>
+              </table>
+              <div class="quote-label">Verified source quotes (PMC8474590)</div>
+              <blockquote class="source-quote" data-pmid="34589837">Diagnosis of ME/CFS was based on Canadian Criteria and exclusion of other medical or neurological diseases which may cause fatigue. Controls were recruited from staff.</blockquote>
+              <blockquote class="source-quote" data-pmid="34589837">We found that IgGs from HC could stimulate β-arrestin recruitment and cAMP production in β2 AdR reporter cell lines whereas IgGs from CFS AABhigh had no effect.</blockquote>
+              <blockquote class="source-quote" data-pmid="34589837">β-arrestin recruitment to M3 mAChR (Fig. 1C) and to M4 mAChR (Fig. 1D) was not significantly effected in reporter cells treated with IgG fractions of any cohort.</blockquote>
+            </div>
+          </div>
+
+          <!-- KF1 AGAINST / NULL -->
+          <div class="column-against">
+            <div class="col-heading">
+              <span>Studies Against / Null (1 independent study + internal nulls)</span>
+              <span>Best score: 3 / 5</span>
+            </div>
+
+            <!-- Study 6: Germain 2025 -->
+            <div class="study-card">
+              <div class="study-top">
+                <span class="study-citation">Germain et al., 2025 (NULL on all 7,542 antigen interactions)</span>
+                <span class="study-ids">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/40141440/" target="_blank" rel="noopener noreferrer">PMID:40141440</a> &middot;
+                  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11943395/" target="_blank" rel="noopener noreferrer">PMC11943395</a> &middot;
+                  <a href="https://doi.org/10.3390/ijms26062799" target="_blank" rel="noopener noreferrer">DOI</a>
+                  <span class="badge badge-fulltext">Full text HTML</span>
+                </span>
+              </div>
+              <div class="study-meta">
+                <strong>Group:</strong> Hanson MR (Cornell Univ.), Ring AM (Fred Hutch), Jaycox JR (Fred Hutch / Yale), Emig CJ (Augmenta Bioworks), USA. <strong>Overlap (P6):</strong> <em>Independent group</em> (no shared authors or cohorts with Berlin, Uppsala, Spain, Bergen, or Osaka).<br>
+                <strong>Case definition:</strong> Canadian Consensus Criteria (all pre-2020 onset, recruited across 3 US sites).<br>
+                <strong>n in measurement:</strong> 172 unique participants across two ~92%-overlapping cohorts: <strong>Luminex (Oncimmune/Augmenta):</strong> <code>n=59</code> ME/CFS vs <code>n=44</code> HC (includes ADRB2, ADRA1A, ADRBK1; does <em>not</em> include M3/M4); <strong>REAP yeast display:</strong> <code>n=95</code> ME/CFS vs <code>n=69</code> HC (6,183 human extracellular proteins including ADRA1A/1B/2A/2B/2C, ADRB1/2/3, CHRM1–4, OPRM1, HTR1A, DRD2).
+              </div>
+              <div class="study-results">
+                <strong>Results (linear model adjusted for sex, age, BMI, site + Benjamini-Hochberg FDR; REAP Fisher/Wilcoxon + BH/Bonferroni):</strong><br>
+                &bull; <strong>Oncimmune/Augmenta Luminex (1,134 AAbs):</strong> Zero significant differences between ME/CFS and controls across total, female, or male cohorts; lowest BH-adjusted <code>q-value &ge; 0.68</code>. Specifically for <strong>ADRB2 (&beta;2-adrenergic receptor)</strong>, ADRA1A, and ADRBK1: both <code>p-values</code> and <code>q-values</code> showed no significant difference (exact numeric p/q for ADRB2 printed in Figure 5/Supplement S2, not in article text).<br>
+                &bull; <strong>REAP (6,183 human extracellular proteins):</strong> No difference in total reactivities per person, GO clusters, 44 tissue categories, or any individual antigen. For all adrenergic and muscarinic receptors in library (ADRA1A–2C, ADRB1–3, CHRM1–4): <strong>zero detectable reactivity</strong> in ME/CFS except 1 female patient reactive to the 4th ECD of ADRA2B.<br>
+                &bull; <strong>Method-comparability caveat stated by authors:</strong> REAP displays GPCR extracellular domains separately and therefore cannot detect conformational GPCR antibodies requiring simultaneous contact across multiple extracellular loops. Luminex used recombinant protein-coupled beads rather than CHO cell-membrane extracts in CaCl<sub>2</sub> buffer (CellTrend ELISA).<br>
+                &bull; <strong>95% CIs for between-group GPCR differences:</strong> <code>not stated</code> in article text.
+              </div>
+              <table class="criteria-table">
+                <tr><th>1. Right patients</th><td class="score-cell"><span class="pill pill-yes">yes</span></td><td>Canadian Consensus Criteria (requires PEM).</td></tr>
+                <tr><th>2. Fair comparison</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>Age- and BMI-matched (age p=0.15/0.14; BMI p=0.25; REAP 75% vs 72% female, Luminex 80% vs 66% female, sex-adjusted), but no activity-matched (sedentary) controls (Bell scores ~95–97 in controls vs ~33–41 in ME/CFS).</td></tr>
+                <tr><th>3. Sample size</th><td class="score-cell"><span class="pill pill-yes">yes</span></td><td>Both cohorts &ge;50 patients (<code>n=95</code> REAP; <code>n=59</code> Luminex).</td></tr>
+                <tr><th>4. Pre-specified / MT</th><td class="score-cell"><span class="pill pill-yes">yes</span></td><td>Multiple testing rigorously controlled via Benjamini-Hochberg FDR (q &ge; 0.68) and Bonferroni; targeted ADRB2/GPCR comparisons were also non-significant (unadjusted p NS on Luminex; 0/95 reactive on REAP).</td></tr>
+                <tr><th>5. Blinding &amp; batch</th><td class="score-cell"><span class="pill pill-ns">not stated</span></td><td>Analyst blinding and plate/batch randomisation (beyond <code>site</code> covariate in Luminex model) not stated.</td></tr>
+              </table>
+              <div class="quote-label">Verified source quotes (PMC11943395)</div>
+              <blockquote class="source-quote" data-pmid="40141440">The ME/CFS subjects fulfilled the Canadian consensus criteria for ME/CFS diagnosis</blockquote>
+              <blockquote class="source-quote" data-pmid="40141440">We found no significant differences between ME/CFS patients and controls in any of the AAb assessed by our assay, with no q-value lower than 0.68 for any of the subgroups (using the BH adjustment)</blockquote>
+              <blockquote class="source-quote" data-pmid="40141440">The corresponding p-values and q-values indicate no significant difference between patients and controls, contrasting with previous studies that reported elevated levels of ADRB2 in ME/CFS</blockquote>
+              <blockquote class="source-quote" data-pmid="40141440">The REAP library also included a broad range of adrenergic and muscarinic receptor AAb (ADRA1A, ADRA1B, ADRA2A, ADRA2B, ADRA2C, ADRB1, ADRB2, ADRB3, CHRM1, CHRM2, CHRM3, and CHRM4). Despite being part of our analysis, we did not detect AAb reactivity against these proteins, apart from one female ME/CFS subject with REAP reactivity against the fourth ECD of ADRA2B.</blockquote>
+              <blockquote class="source-quote" data-pmid="40141440">Indeed, the REAP library displays GPCR extracellular domains (ECDs) separately, and therefore, we are not able to detect certain GPCR autoantibodies; for example, we were not able to detect those that require contact with multiple epitopes on separate ECDs for binding.</blockquote>
+            </div>
+
+            <!-- Internal null cross-note -->
+            <div class="study-card">
+              <div class="study-top">
+                <span class="study-citation">Internal null &amp; inverted results inside the positive studies</span>
+                <span class="study-ids">Cross-study consistency check</span>
+              </div>
+              <div class="study-results">
+                &bull; <strong>Bynke 2020 (34589868):</strong> Stockholm (SK) cohort showed <strong>no elevation</strong> of &beta;1 (<code>p=0.5881</code>) or &beta;2 (<code>p=0.1939</code>); CSF (24 GC vs 6 HC) showed no autoantibodies.<br>
+                &bull; <strong>Azcue 2026 (42082542):</strong> <strong>No elevation</strong> in mean M1–M4, &alpha;1, or &beta;1 titres; for M4 cut-off positivity, <strong>more healthy controls (58.3%) than ME/CFS patients (18.6%)</strong> were above the CellTrend threshold (<code>p&le;0.001</code>).<br>
+                &bull; <strong>Hartwig 2020 (34589837):</strong> <strong>No functional IgG effect</strong> on M3 or M4 reporter cell lines in any cohort.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout-rule">
+          <strong>Mechanical level derivation (KF1 &rarr; Level C):</strong>
+          <ul>
+            <li><strong>Point 6 (Independent replication):</strong> <strong>Not met</strong> across comparable high-quality studies. Loebel 2016 (26399744), Bynke 2020 (34589868), and Hartwig 2020 (34589837) all share Berlin/CellTrend authors (Scheibenbogen C, Heidecke H). Independent study Azcue 2026 (42082542) used Fukuda (P1=<code>no</code>), failed age/sex matching (P2=<code>no</code>), applied no multiple-testing correction (P4=<code>no</code>), and reproduced &beta;2 only (null on M3/M4). Tanaka 2003 (12851722) tested M1 via radioligand with P1/P2/P4/P5 <code>paywall – full text needed</code>.</li>
+            <li><strong>Level A check:</strong> Fails — zero positive studies meet points 1, 2, 4, and 5 (best positive is Bynke 2020 at 2/5). Even if a Step 1 sedentary-control exception were granted, Bynke still misses P3 and P5, and Azcue still misses P1, P2 (sex-unmatched), P4, and P5.</li>
+            <li><strong>Level B check:</strong> Fails — no single positive study meets all 5 points and the <code>n&gt;=200</code> observational threshold (Loebel 2016 has <code>n=268</code>, but P1, P2, P4, and P5 are <code>paywall – full text needed</code> pending manual/institutional full-text access).</li>
+            <li><strong>Not confirmed boundary check (Germain 2025 vs. positive studies):</strong> Germain 2025 (40141440) scores <strong>3/5</strong> (P1=<code>yes</code> [CCC], P3=<code>yes</code> [<code>n=95</code>/<code>59</code>], P4=<code>yes</code>) — strictly higher than Bynke 2020 (2/5, <code>n=48</code>) and all other positive studies (1/5). However, <em>Not confirmed</em> requires a <strong>comparable measurement</strong>. Because Germain 2025's authors explicitly warn that REAP displays GPCR extracellular domains separately (unable to bind multi-loop conformational epitopes) and Luminex used recombinant beads without M3/M4 rather than native-conformation CHO membrane extracts (CellTrend ELISA) or live-cell signalling assays (Hartwig), measurement comparability is disputed. Holding comparability as <em>not established</em> yields <strong>Level C (Uncertain / preliminary)</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="callout-review">
+          <strong>Specific questions for the medical reader (KF1):</strong>
+          (1) Do you judge Germain 2025's Oncimmune/Augmenta Luminex ADRB2 assay (<code>n=59</code> vs <code>44</code>, 3/5 points) to be <em>comparable</em> to CellTrend ELISA for &beta;2-adrenergic binding antibodies? If <strong>yes</strong>, &beta;2 binding would mechanically become <strong>Not confirmed</strong> (while M3/M4 and Hartwig's functional assay would remain uncontested Level C). (2) Should Hartwig 2020's Point 3 (<code>n=10</code> functional cell-based assay) remain <code>no</code> or be accepted as <code>yes</code>? (Either choice leaves KF1 unchanged.) (3) Would you grant a Step 1 written exception to sedentary controls for serum GPCR autoantibodies? (4) Loebel 2016 (<code>n=268</code>, Berlin cohort) has P1, P2, P4, and P5 marked <code>paywall – full text needed</code> because ScienceDirect blocked automated download of its hybrid-OA PDF; a manual/institutional copy would clarify whether Loebel 2016 could reach Level B (if all 5 points were met and Germain 2025 were judged non-comparable).
+        </div>
+      </article>
+
+      <!-- ================= KEY FINDING 2 ================= -->
+      <article class="finding-block" id="kf-2">
+        <div class="finding-header">
+          <div class="finding-title-group">
+            <span class="badge badge-supporting">Supporting &middot; KF2</span>
+            <h3>B-cell depletion with rituximab improves ME/CFS symptoms</h3>
+          </div>
+          <div class="finding-badges">
+            <span class="badge badge-nc">Step 2: Not confirmed</span>
+            <span class="badge badge-ans">Step 3: Tested by changing it (patients did NOT improve)</span>
+          </div>
+        </div>
+
+        <div class="side-by-side">
+          <!-- KF2 FOR -->
+          <div class="column-for">
+            <div class="col-heading">
+              <span>Studies For (1 phase II RCT — secondary endpoints only)</span>
+              <span>Score: 2 / 5</span>
+            </div>
+
+            <!-- Fluge 2011 -->
+            <div class="study-card">
+              <div class="study-top">
+                <span class="study-citation">Fluge et al., 2011 (KTS-1-2008)</span>
+                <span class="study-ids">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/22039471/" target="_blank" rel="noopener noreferrer">PMID:22039471</a> &middot;
+                  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3198463/" target="_blank" rel="noopener noreferrer">PMC3198463</a> &middot;
+                  <a href="https://doi.org/10.1371/journal.pone.0026358" target="_blank" rel="noopener noreferrer">DOI</a>
+                  <span class="badge badge-fulltext">Full text XML</span>
+                </span>
+              </div>
+              <div class="study-meta">
+                <strong>Group:</strong> Fluge &Oslash; &amp; Mella O, Haukeland Univ. Hospital, Bergen, Norway. <strong>Overlap (P6):</strong> Same lead group as RituxME (30934066) and daratumumab (40703261); co-authors on Loebel 2016 (26399744).<br>
+                <strong>Case definition:</strong> Fukuda 1994 (retrospectively checked vs. Canadian criteria: 2 placebo patients did not meet CCC).<br>
+                <strong>n in measurement:</strong> <code>n=30</code> total (<code>n=15</code> rituximab 500 mg/m&sup2; &times;2 two weeks apart; <code>n=15</code> saline placebo; 12-month follow-up; SF-36 analysed in <code>n=13</code> vs <code>15</code>). Registry: <a href="https://clinicaltrials.gov/study/NCT00848692" target="_blank" rel="noopener noreferrer">NCT00848692</a>.
+              </div>
+              <div class="study-results">
+                <strong>Results:</strong><br>
+                &bull; <strong>Predetermined primary endpoint (self-reported Fatigue score at 3 months): NEGATIVE</strong> (no difference between groups).<br>
+                &bull; <strong>Secondary / overall response rate (ORR, sustained &ge;6 wks over 12 mo):</strong> Rituximab <code>10/15 (67%, 95% CI 41%–85%)</code> vs Placebo <code>2/15 (13%, 95% CI 4%–38%)</code>, <code>p=0.003</code> (major response 9/15 vs 1/15, <code>p=0.002</code>). Mean response duration in 10 responders: 25 weeks (range 8–44).<br>
+                &bull; <strong>GLM repeated-measures Fatigue score:</strong> time &times; group interaction <code>p=0.018</code> (self-reported), <code>p=0.024</code> (physician-assessed); overall group difference <code>p=0.045</code> / <code>p=0.021</code>; differences between 6–10 months.<br>
+                &bull; <strong>SF-36 max change:</strong> Physical health summary +54% (SD 46) vs +26% (17), <code>p=0.039</code>; physical function +39% (33) vs +11% (22), <code>p=0.014</code>; bodily pain +40% (31) vs +8% (24), <code>p=0.005</code>. No SAEs (2 rituximab patients had psoriasis worsening).
+              </div>
+              <table class="criteria-table">
+                <tr><th>1. Right patients</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>Enrolled under Fukuda 1994 (does not require PEM); 2 placebo patients did not meet Canadian criteria retrospectively.</td></tr>
+                <tr><th>2. Fair comparison</th><td class="score-cell"><span class="pill pill-yes">yes</span></td><td>Randomised placebo-controlled trial (pharmacy simple randomisation prior to study start).</td></tr>
+                <tr><th>3. Sample size</th><td class="score-cell"><span class="pill pill-no">no</span></td><td><code>n=15</code> per arm (total 30); informal estimate from 3-patient pilot (no formal power calculation); positive finding was not on a pre-registered primary outcome.</td></tr>
+                <tr><th>4. Pre-specified / MT</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>Predetermined 3-month primary endpoint was negative; authors note lack of predetermined exact response definitions and added 8/10-month endpoints by amendment.</td></tr>
+                <tr><th>5. Blinding &amp; batch</th><td class="score-cell"><span class="pill pill-yes">yes</span></td><td>Double-blind (double-covered infusion bags; B-cell counts withheld from clinical researchers; patients blinded &ge;12 mo). <em>(Note: per protocol, one non-contact author [OD] inspected patient files and allocation code 4 months after last enrolment, after which investigator blinding was prolonged until the last included patient finished 8 months follow-up, while patients stayed blinded &ge;12 months.)</em></td></tr>
+              </table>
+              <div class="quote-label">Verified source quotes (PMC3198463)</div>
+              <blockquote class="source-quote" data-pmid="22039471">The inclusion criteria were: a diagnosis of CFS by a neurologist, according to the Fukuda 1994 criteria [5], age 18–65 years, and written informed consent.</blockquote>
+              <blockquote class="source-quote" data-pmid="22039471">The primary end-point, defined as effect on self-reported Fatigue score 3 months after intervention, was negative.</blockquote>
+              <blockquote class="source-quote" data-pmid="22039471">A limitation of this study is the lack of predetermined exact definitions of clinical response with respect to duration and extent of improvement.</blockquote>
+              <blockquote class="source-quote" data-pmid="22039471">giving an total ORR of 10 patients in the Rituximab group (67%, 95%CI 41%–85%) and two patients in the Placebo group (13%, 95%CI 4%–38%), p = 0.003</blockquote>
+            </div>
+          </div>
+
+          <!-- KF2 AGAINST / NULL -->
+          <div class="column-against">
+            <div class="col-heading">
+              <span>Studies Against / Null (1 multicentre Phase III RCT, RituxME)</span>
+              <span>Score: 4 / 5 (abstract + NCT02229942; P3 paywall)</span>
+            </div>
+
+            <!-- Fluge 2019 RituxME -->
+            <div class="study-card">
+              <div class="study-top">
+                <span class="study-citation">Fluge et al., 2019 (RituxME Phase III RCT, NCT02229942 — NULL on all primary &amp; secondary endpoints)</span>
+                <span class="study-ids">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/30934066/" target="_blank" rel="noopener noreferrer">PMID:30934066</a> &middot;
+                  <a href="https://clinicaltrials.gov/study/NCT02229942" target="_blank" rel="noopener noreferrer">NCT02229942</a> &middot;
+                  <a href="https://doi.org/10.7326/M18-1451" target="_blank" rel="noopener noreferrer">DOI</a>
+                  <span class="badge badge-registry">Abstract + NCT02229942</span>
+                </span>
+              </div>
+              <div class="study-meta">
+                <strong>Group:</strong> Multicentre across 5 Norwegian hospitals (Bergen, Oslo, Notodden, Trondheim, Troms&oslash;); led by same Bergen group (Fluge &Oslash;, Mella O) as 22039471.<br>
+                <strong>Case definition:</strong> Canadian Consensus Criteria (Carruthers 2003; disease duration 2–15 years; 5–15 years for mild ME/CFS).<br>
+                <strong>Trial identifiers (verified in <code>NCT02229942.json</code>):</strong> Acronym <strong>RituxME</strong>, <strong>Phase III</strong> (<code>PHASE3</code>), sponsor study ID <code>KTS-6-2014</code>, EudraCT <code>2014-000795-25</code>. Submitted <code>2014-08-29</code>, first posted <code>2014-09-03</code>, actual start <code>2014-09</code>, completed <code>2017-11</code>; quadruple masking (Participant, Care Provider, Investigator, Outcomes Assessor).<br>
+                <strong>n in measurement:</strong> <code>n=151</code> actual enrollment (<code>n=77</code> rituximab: 2 induction infusions 500 mg/m&sup2; 2 weeks apart + 4 fixed 500 mg infusions at 3, 6, 9, 12 months; <code>n=74</code> saline + albumin placebo; 24-month follow-up).
+              </div>
+              <div class="study-results">
+                <strong>Results (cached PubMed abstract):</strong><br>
+                &bull; <strong>Co-primary outcome 1 (overall response rate, fatigue score &ge;4.5 for &ge;8 consecutive weeks):</strong> Placebo <code>35.1%</code> vs Rituximab <code>26.0%</code> — difference <code>9.2 percentage points [95% CI, -5.5 to 23.3 percentage points]; P = 0.22</code>.<br>
+                &bull; <strong>Co-primary outcome 2 (repeated fatigue score over 24 months, GLM):</strong> difference in average score <code>0.02 [CI, -0.27 to 0.31]; P = 0.80</code>.<br>
+                &bull; <strong>Secondary endpoints:</strong> No difference on self-reported function, SF-36 components, Fatigue Severity Scale, or physical activity level.<br>
+                &bull; <strong>Serious adverse events:</strong> <code>20 patients (26.0%)</code> in rituximab group vs <code>14 (18.9%)</code> in placebo group.
+              </div>
+              <table class="criteria-table">
+                <tr><th>1. Right patients</th><td class="score-cell"><span class="pill pill-yes">yes</span></td><td>Canadian consensus criteria (Carruthers 2003, requires PEM) confirmed in both PubMed abstract and <code>NCT02229942.json</code>.</td></tr>
+                <tr><th>2. Fair comparison</th><td class="score-cell"><span class="pill pill-yes">yes</span></td><td>Randomised, parallel, placebo-controlled multicentre Phase III trial (<code>RANDOMIZED</code>, <code>PARALLEL</code> in <code>NCT02229942.json</code>).</td></tr>
+                <tr><th>3. Sample size</th><td class="score-cell"><span class="pill pill-paywall">paywall – full text needed</span></td><td><code>n=151</code> actual enrollment (77 vs 74) and pre-registered primary outcomes confirmed in <code>NCT02229942.json</code>, but the registry entry does not report a formal power calculation; Unpaywall confirms <em>Annals of Internal Medicine</em> (<code>10.7326/M18-1451</code>) is closed/paywalled (<code>is_oa: false</code>).</td></tr>
+                <tr><th>4. Pre-specified / MT</th><td class="score-cell"><span class="pill pill-yes">yes</span></td><td>Pre-registered on ClinicalTrials.gov (<a href="https://clinicaltrials.gov/study/NCT02229942" target="_blank" rel="noopener noreferrer">NCT02229942</a>): submitted <code>2014-08-29</code>, first posted <code>2014-09-03</code>, actual start <code>2014-09</code>. Pre-registered primary outcomes (24-month course of Fatigue score and overall response &ge;4.5 for &ge;8 consecutive weeks) match the published abstract.</td></tr>
+                <tr><th>5. Blinding &amp; batch</th><td class="score-cell"><span class="pill pill-yes">yes</span></td><td>Double-blind in abstract; quadruple masking (<code>PARTICIPANT</code>, <code>CARE_PROVIDER</code>, <code>INVESTIGATOR</code>, <code>OUTCOMES_ASSESSOR</code>) confirmed in <code>NCT02229942.json</code>.</td></tr>
+              </table>
+              <div class="quote-label">Verified source quotes (PubMed 30934066 &amp; ClinicalTrials.gov NCT02229942)</div>
+              <blockquote class="source-quote" data-pmid="30934066">Randomized, placebo-controlled, double-blind, multicenter trial. (ClinicalTrials.gov: NCT02229942).</blockquote>
+              <blockquote class="source-quote" data-pmid="30934066">151 patients aged 18 to 65 years who had ME/CFS according to Canadian consensus criteria and had had the disease for 2 to 15 years.</blockquote>
+              <blockquote class="source-quote" data-pmid="30934066">Overall response rates were 35.1% in the placebo group and 26.0% in the rituximab group (difference, 9.2 percentage points [95% CI, -5.5 to 23.3 percentage points]; P = 0.22). The treatment groups did not differ in fatigue score over 24 months (difference in average score, 0.02 [CI, -0.27 to 0.31]; P = 0.80) or any of the secondary end points. Twenty patients (26.0%) in the rituximab group and 14 (18.9%) in the placebo group had serious adverse events.</blockquote>
+              <blockquote class="source-quote" data-pmid="30934066" data-source="NCT02229942">The difference in course of Fatigue score during 24 months follow-up, between the rituximab and placebo groups, will constitute the primary endpoint.</blockquote>
+              <blockquote class="source-quote" data-pmid="30934066" data-source="NCT02229942">The overall response is not predefined to a specific time interval, but is defined as mean Fatigue score at least 4.5 for at least 8 consecutive weeks for moderate response, and mean Fatigue score at least 5.0 for at least 8 consecutive weeks for major response.</blockquote>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout-rule">
+          <strong>Mechanical level derivation (KF2 &rarr; Not confirmed):</strong>
+          <ul>
+            <li><strong>Comparison of study quality ("Better" rule):</strong> Verified from the cached PubMed abstract plus cached <code>NCT02229942.json</code> registration, RituxME (30934066) meets <strong>4 of 5 points</strong> (P1, P2, P4, P5; P3 is <code>paywall – full text needed</code> for the power calculation) with <strong>P1 = <code>yes</code> (CCC)</strong> and <code>n=151</code>, strictly outscoring Fluge 2011 (22039471: <strong>2 of 5 points</strong>, P2 &amp; P5, Fukuda, <code>n=30</code>, negative primary endpoint).</li>
+            <li><strong>Comparability:</strong> Both trials tested anti-CD20 B-cell depletion with rituximab vs. saline placebo using sustained self-reported Fatigue score &ge;4.5 overall response and repeated-measures GLM Fatigue score. (Regimens differed — 2 infusions over 2 weeks in 2011 vs. 2 induction + 4 maintenance infusions over 12 months in 2019 — specifically designed to test whether sustained B-cell depletion confirms the phase II signal.)</li>
+            <li><strong>Result:</strong> A strictly better study with P1 = <code>yes</code> tested a comparable intervention/measurement and did not find the effect &rarr; mechanically <strong>Not confirmed</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="callout-review">
+          <strong>Cache transparency &amp; medical-reader note (KF2):</strong> Pre-registration (P4) is now verified from cached <code>NCT02229942.json</code> (submitted 2014-08-29, posted 2014-09-03, start 2014-09). Only Point 3 (formal power calculation) remains <code>paywall – full text needed</code> because Unpaywall confirms the <em>Annals of Internal Medicine</em> article (<a href="https://doi.org/10.7326/M18-1451" target="_blank" rel="noopener noreferrer">10.7326/M18-1451</a>) is closed/paywalled; confirming the power calculation in full text would move RituxME from 4/5 to 5/5 and leave the <strong>Not confirmed</strong> level unchanged.
+        </div>
+      </article>
+
+      <!-- ================= KEY FINDING 3 ================= -->
+      <article class="finding-block" id="kf-3">
+        <div class="finding-header">
+          <div class="finding-title-group">
+            <span class="badge badge-supporting">Supporting &middot; KF3</span>
+            <h3>Direct antibody removal (immunoadsorption) or plasma-cell targeting (daratumumab) improves ME/CFS symptoms</h3>
+          </div>
+          <div class="finding-badges">
+            <span class="badge badge-c">Step 2: Level C (Uncertain / preliminary)</span>
+            <span class="badge badge-ans">Step 3: Difference only (pre-post only; no RCT yet)</span>
+          </div>
+        </div>
+
+        <div class="side-by-side">
+          <!-- KF3 FOR -->
+          <div class="column-for">
+            <div class="col-heading">
+              <span>Studies For (3 uncontrolled pre-post pilots)</span>
+              <span>Best score: 1 / 5</span>
+            </div>
+
+            <!-- Scheibenbogen 2018 -->
+            <div class="study-card">
+              <div class="study-top">
+                <span class="study-citation">Scheibenbogen et al., 2018 (Immunoadsorption pilot)</span>
+                <span class="study-ids">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/29543914/" target="_blank" rel="noopener noreferrer">PMID:29543914</a> &middot;
+                  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5854315/" target="_blank" rel="noopener noreferrer">PMC5854315</a> &middot;
+                  <a href="https://doi.org/10.1371/journal.pone.0193672" target="_blank" rel="noopener noreferrer">DOI</a>
+                  <span class="badge badge-fulltext">Full text XML</span>
+                </span>
+              </div>
+              <div class="study-meta">
+                <strong>Group:</strong> Scheibenbogen C, Charit&eacute; Berlin, Germany. <strong>Overlap (P6):</strong> Same group as Stein 2025 (39759581), Loebel 2016 (26399744), Hartwig 2020 (34589837); co-author Heidecke H (CellTrend).<br>
+                <strong>Case definition:</strong> Canadian Criteria (post-infectious onset, Bell &le;50, elevated &beta;2 antibodies).<br>
+                <strong>n in measurement:</strong> <code>n=10</code> patients (8 female, 2 male), <code>0</code> controls (open-label observational, 5 cycles Globaffin IA + 25 g i.v. IgG; 2 patients stopped after 4 cycles due to PEM/worsening; symptom data during IA available for 9/10).
+              </div>
+              <div class="study-results">
+                <strong>Results:</strong> Total IgG fell to median <code>0.73 g/l</code> (range 0.21–1.74; normal 7–16); &beta;2 IgG fell in <code>9/10</code> patients (significantly lower at 6 mo). Rapid symptom improvement reported by <code>7/10</code> during IA (3 lasting 6–12+ mo, 2 short 1–6 wks, 2 delayed after initial worsening, 3 no improvement). FACT-F improved from mean <code>13</code> (range 4–31) to <code>17.3</code> at month 3 (<code>p=0.038</code>) and <code>20.7</code> at month 6 (<code>p=0.045</code>). <strong>Objective tests (null):</strong> No change in endothelial function (EndoPAT) or pinch/hand grip at months 3 and 6.<br>
+                &bull; <strong>95% CIs:</strong> <code>not stated</code>.
+              </div>
+              <table class="criteria-table">
+                <tr><th>1. Right patients</th><td class="score-cell"><span class="pill pill-yes">yes</span></td><td>Canadian Criteria (requires PEM).</td></tr>
+                <tr><th>2. Fair comparison</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>Uncontrolled observational pre-post study; no randomisation or control/sham group.</td></tr>
+                <tr><th>3. Sample size</th><td class="score-cell"><span class="pill pill-no">no</span></td><td><code>n=10</code> uncontrolled pilot; no power calculation.</td></tr>
+                <tr><th>4. Pre-specified / MT</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>No trial registration or pre-specified primary endpoint; uncorrected multiple testing at <code>p&lt;0.05</code>.</td></tr>
+                <tr><th>5. Blinding &amp; batch</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>Unblinded open-label study with patient-reported symptom outcomes.</td></tr>
+              </table>
+              <div class="quote-label">Verified source quotes (PMC5854315)</div>
+              <blockquote class="source-quote" data-pmid="29543914">Diagnosis of CFS/ME was based on Canadian Criteria [1] and exclusion of other medical or neurological diseases which may cause fatigue.</blockquote>
+              <blockquote class="source-quote" data-pmid="29543914">We performed an observational study to document course of antibodies and symptoms during and after therapy.</blockquote>
+              <blockquote class="source-quote" data-pmid="29543914">FACT-F assessing severity of fatigue significantly improved from mean 13 before IA to mean 17.3 at month 3 and mean 20.7 at month 6 (p = 0.038 month 3 and p = 0.045 month 6 compared to before treatment).</blockquote>
+              <blockquote class="source-quote" data-pmid="29543914">We could not observe a change neither in endothelial cell function nor pinch or hand grip at months 3 and 6 compared to pretreatment</blockquote>
+            </div>
+
+            <!-- Stein 2025 -->
+            <div class="study-card">
+              <div class="study-top">
+                <span class="study-citation">Stein et al., 2025 (Post-COVID ME/CFS immunoadsorption cohort)</span>
+                <span class="study-ids">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/39759581/" target="_blank" rel="noopener noreferrer">PMID:39759581</a> &middot;
+                  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11699797/" target="_blank" rel="noopener noreferrer">PMC11699797</a> &middot;
+                  <a href="https://doi.org/10.1016/j.lanepe.2024.101161" target="_blank" rel="noopener noreferrer">DOI</a>
+                  <span class="badge badge-fulltext">Full text XML</span>
+                </span>
+              </div>
+              <div class="study-meta">
+                <strong>Group:</strong> Kim L &amp; Scheibenbogen C, Charit&eacute; Berlin, Germany. <strong>Overlap (P6):</strong> <em>Same group</em> as Scheibenbogen 2018 (29543914).<br>
+                <strong>Case definition:</strong> Modified Canadian Consensus Criteria + &ge;14 h PEM (post-COVID-19 onset, elevated &beta;2 AR-AB &gt;14 U/l).<br>
+                <strong>n in measurement:</strong> <code>n=20</code> patients (13 female, 7 male; median Bell 30), <code>0</code> controls (5 sessions TheraSorb Ig omni 5 IA over 10 days; 7 relapsed responders got a 2nd cycle).
+              </div>
+              <div class="study-results">
+                <strong>Results (linear mixed-effects model vs. baseline):</strong><br>
+                &bull; Total IgG reduced <code>79% (CI: 73–84%, p&lt;0.001)</code>; &beta;2 AR-AB reduced <code>77% (CI: 58–95%)</code>.<br>
+                &bull; <strong>SF-36 PF (4 weeks post-IA):</strong> mean increase <code>+17.75 points (CI: 13.41–26.16, p&lt;0.001; Cohen's d = 1.19)</code>; month 6: <code>+12.81 points (CI: 4.99–20.61, p=0.002)</code>. Responders (&ge;10 pts): <code>14/20 (70%)</code>.<br>
+                &bull; COMPASS-31 month 1: <code>-12.23 points (CI: 19.06–5.4, p=0.001)</code>; FSS month 1: <code>-4.9 points (CI: 1.34–8.46, p=0.009)</code>; SF-36 energy/fatigue month 2: <code>+19 points (CI: 11.61–26.39, p&lt;0.001)</code>; pain month 2: <code>+22.63 points (CI: 13.28–31.96, p&lt;0.001)</code>.<br>
+                &bull; <strong>Objective measures:</strong> Female repeat handgrip strength (<code>n=13</code>) increased <code>20% (CI: 2–39%, p=0.042)</code> at month 6; <strong>EndoPAT RHI: no significant change</strong>. Adverse event: 1 catheter-related internal jugular vein thrombosis.
+              </div>
+              <table class="criteria-table">
+                <tr><th>1. Right patients</th><td class="score-cell"><span class="pill pill-yes">yes</span></td><td>Modified CCC + minimum 14 h of PEM.</td></tr>
+                <tr><th>2. Fair comparison</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>Uncontrolled pre-post cohort study; no randomisation or sham control.</td></tr>
+                <tr><th>3. Sample size</th><td class="score-cell"><span class="pill pill-no">no</span></td><td><code>n=20</code> uncontrolled cohort; no pre-registered power calculation.</td></tr>
+                <tr><th>4. Pre-specified / MT</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>No public clinical trial registry ID reported (ethics code EA2/134/22 only); multiple outcomes/timepoints tested at uncorrected <code>p&lt;0.05</code>.</td></tr>
+                <tr><th>5. Blinding &amp; batch</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>Open-label unblinded study with patient-reported primary outcome.</td></tr>
+              </table>
+              <div class="quote-label">Verified source quotes (PMC11699797)</div>
+              <blockquote class="source-quote" data-pmid="39759581">The diagnosis of ME/CFS was based on the modified Canadian Consensus Criteria (CCC) and a minimum of 14 h of PEM.</blockquote>
+              <blockquote class="source-quote" data-pmid="39759581">There was a mean increase in the SF-36 PF of 17.75 points (CI: 13.41–26.16, p &lt; 0.001) four weeks post IA. The corresponding Cohen's d was calculated as 1.19, indicating a large effect size.</blockquote>
+              <blockquote class="source-quote" data-pmid="39759581">Limitations of this study include the small sample size and non-controlled study design.</blockquote>
+            </div>
+
+            <!-- Fluge 2025 Daratumumab -->
+            <div class="study-card">
+              <div class="study-top">
+                <span class="study-citation">Fluge et al., 2025 (KTS9 Daratumumab pilot + erratum 40901516)</span>
+                <span class="study-ids">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/40703261/" target="_blank" rel="noopener noreferrer">PMID:40703261</a> &middot;
+                  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12283730/" target="_blank" rel="noopener noreferrer">PMC12283730</a> &middot;
+                  <a href="https://doi.org/10.3389/fmed.2025.1607353" target="_blank" rel="noopener noreferrer">DOI</a>
+                  <span class="badge badge-fulltext">Full text XML</span>
+                </span>
+              </div>
+              <div class="study-meta">
+                <strong>Group:</strong> Fluge &Oslash; &amp; Mella O, Haukeland Univ. Hospital, Bergen, Norway. <strong>Overlap (P6):</strong> Same group as rituximab trials (22039471, 30934066); <em>independent of Berlin IA group</em> (different intervention: anti-CD38 plasma-cell depletion).<br>
+                <strong>Case definition:</strong> Canadian Consensus Criteria (2003), moderate to severe, &ge;2 years duration.<br>
+                <strong>n in measurement:</strong> <code>n=10</code> female ME/CFS patients (12-week run-in; 6 received 4 s.c. daratumumab 1800 mg injections, 4 received 4+3 injections), <code>0</code> controls. Registry: EudraCT <code>2022-000281-18</code>.
+              </div>
+              <div class="study-results">
+                <strong>Results (GLM repeated measures baseline run-in vs. 8–9 months):</strong><br>
+                &bull; <strong>All 10 patients:</strong> SF-36 PF <code>25.9 &rarr; 55.0</code> (diff +29.1, range 0.0–58.6, <code>p=0.002</code>); DSQ-SF <code>72.3 &rarr; 43.1</code> (diff &minus;29.2, <code>p=0.002</code>); Function level <code>15.6% &rarr; 42.8%</code> (<code>p=0.006</code>); Fitbit steps/24h <code>3,359 &rarr; 5,862</code>.<br>
+                &bull; <strong>Post-hoc clinical split:</strong> <code>6/10</code> marked improvement (5 sustained to 52–104 wks with mean SF-36 PF <code>88</code>, range 80–95; 1 transient improvement then partial relapse); <code>4/10</code> no significant change (SF-36 PF <code>16.6 &rarr; 20.0</code>, steps <code>3,353 &rarr; 3,566</code>).<br>
+                &bull; Serum IgG relative fall: <code>54%</code> in 6 improvers vs <code>40%</code> in 4 non-improvers; baseline NK-cell count correlated with max SF-36 PF increase (<code>Spearman's rho = 0.77, p=0.012</code>). No grade 3–4 SAEs. Numeric 95% CIs for mean changes: <code>not stated</code> in Table 2/text (error bars in figures only).<br>
+                &bull; <strong>Erratum (<a href="https://pubmed.ncbi.nlm.nih.gov/40901516/" target="_blank" rel="noopener noreferrer">PMID:40901516</a> / <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12401010/" target="_blank" rel="noopener noreferrer">PMC12401010</a>):</strong> Corrected one Introduction sentence (changed "LC" to "ME/CFS" when citing Germain 2025); no study data affected.
+              </div>
+              <table class="criteria-table">
+                <tr><th>1. Right patients</th><td class="score-cell"><span class="pill pill-yes">yes</span></td><td>Canadian consensus criteria (2003), requiring PEM.</td></tr>
+                <tr><th>2. Fair comparison</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>Open-label single-arm pilot; no randomisation or placebo control.</td></tr>
+                <tr><th>3. Sample size</th><td class="score-cell"><span class="pill pill-no">no</span></td><td><code>n=10</code> female patients; feasibility pilot with no power calculation.</td></tr>
+                <tr><th>4. Pre-specified / MT</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>Registered for safety/feasibility (EudraCT 2022-000281-18), but explicitly descriptive with no predefined efficacy response criteria and mid-study dosing amendment.</td></tr>
+                <tr><th>5. Blinding &amp; batch</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>Open-label, unblinded patients and investigators.</td></tr>
+              </table>
+              <div class="quote-label">Verified source quotes (PMC12283730)</div>
+              <blockquote class="source-quote" data-pmid="40703261">The inclusion criteria were ME/CFS according to Canadian consensus criteria (2003) (41) with moderate (mainly housebound) to severe (partly bedridden) disease, age 18–65 years, signed informed consent, duration of ME/CFS at least 2 years, and a defined onset, e.g., after an infection or other immunological trigger.</blockquote>
+              <blockquote class="source-quote" data-pmid="40703261">As the first known experience with plasma-cell depletion in ME/CFS, this pilot study was deliberately descriptive, and no criteria for response or non-response were predefined in the protocol.</blockquote>
+              <blockquote class="source-quote" data-pmid="40703261">For all 10 patients, mean SF-36 Physical Function (SF-36 PF) increased from 25.9 to 55.0 at 8–9 months (p = 0.002). DePaul Questionnaire-Short Form (DSQ-SF) symptom scores decreased from 72.3 to 43.1 (p = 0.002).</blockquote>
+              <blockquote class="source-quote" data-pmid="40703261">The main limitations of this pilot study are the small number of patients, exclusively female participants, and the open label design.</blockquote>
+            </div>
+          </div>
+
+          <!-- KF3 AGAINST / NULL -->
+          <div class="column-against">
+            <div class="col-heading">
+              <span>Studies Against / Null (0 published trials)</span>
+              <span>Pending RCTs</span>
+            </div>
+            <div class="empty-col">
+              <p><strong>No controlled or null trial of immunoadsorption or daratumumab in ME/CFS is published or cached yet.</strong></p>
+              <p>
+                Because all three studies in the left column are small, unblinded, single-arm pre-post pilots (each meeting only <strong>1 of 5</strong> criteria), placebo effects, regression to the mean, and natural symptom fluctuations cannot be excluded — a caution the authors of both Stein 2025 and Fluge 2025 explicitly emphasize, noting the precedent of open-label/phase II rituximab signals failing to replicate in the placebo-controlled RituxME trial (<a href="https://pubmed.ncbi.nlm.nih.gov/30934066/" target="_blank" rel="noopener noreferrer">PMID:30934066</a>).
+              </p>
+              <p>
+                <strong>Ongoing controlled trials:</strong><br>
+                &bull; <strong>IA-PACS-CFS (<a href="https://clinicaltrials.gov/study/NCT05710770" target="_blank" rel="noopener noreferrer">NCT05710770</a>; protocol <a href="https://pubmed.ncbi.nlm.nih.gov/38454468/" target="_blank" rel="noopener noreferrer">PMID:38454468</a>):</strong> Double-blind, randomised, sham-controlled trial of 5 cycles of immunoadsorption vs. sham apheresis (<code>n=66</code>, 2:1 ratio) at Charit&eacute; Berlin. Results not yet published.<br>
+                &bull; <strong>Bergen daratumumab RCT:</strong> Noted in the Discussion of <a href="https://pubmed.ncbi.nlm.nih.gov/40703261/" target="_blank" rel="noopener noreferrer">PMID:40703261</a> as launched in June 2025 (randomised, double-blind, placebo-controlled, CCC). No published protocol or results cached.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout-rule">
+          <strong>Mechanical level derivation (KF3 &rarr; Level C):</strong>
+          All three studies are uncontrolled open-label pilots scoring <strong>1 of 5</strong> (P1 only). Neither Level A nor Level B can be reached without randomised, blinded, adequately powered controlled trials, and no better null study exists yet &rarr; mechanically <strong>Level C (Uncertain / preliminary)</strong>.
+        </div>
+
+        <div class="callout-review">
+          <strong>Method-review edge case flagged for the medical reader (KF3, Step 3):</strong> Rev. 3 Step 3 offers three answers: <em>Difference only</em>, <em>Comes before the illness</em>, and <em>Tested by changing it</em> (defined strictly as <em>"A randomised, controlled trial altered the target to test a causal hypothesis"</em>). Because KF3 has only uncontrolled pre-post pilots and <strong>no completed RCT</strong>, it cannot yet be labelled <em>Tested by changing it</em>, so it defaults here to <em>Difference only</em> (pre-post change only, not RCT-tested). Should rev. 3 keep that default or add a brief parenthetical clarifying how uncontrolled intervention pilots are labelled in Step 3? Also, should immunoadsorption and daratumumab stay combined in one finding or be split?
+        </div>
+      </article>
+
+      <!-- ================= KEY FINDING 4 ================= -->
+      <article class="finding-block" id="kf-4">
+        <div class="finding-header">
+          <div class="finding-title-group">
+            <span class="badge badge-supporting">Supporting &middot; KF4</span>
+            <h3>Altered peripheral B-cell subset distributions or phenotypes in ME/CFS</h3>
+          </div>
+          <div class="finding-badges">
+            <span class="badge badge-c">Step 2: Level C (Uncertain / preliminary)</span>
+            <span class="badge badge-ans">Step 3: Difference only</span>
+          </div>
+        </div>
+
+        <div class="side-by-side">
+          <!-- KF4 FOR -->
+          <div class="column-for">
+            <div class="col-heading">
+              <span>Studies For (2 overlapping-group UK studies)</span>
+              <span>Best score: 1 / 5</span>
+            </div>
+
+            <!-- Bradley 2013 -->
+            <div class="study-card">
+              <div class="study-top">
+                <span class="study-citation">Bradley et al., 2013 (classical B-cell subsets)</span>
+                <span class="study-ids">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/23480187/" target="_blank" rel="noopener noreferrer">PMID:23480187</a> &middot;
+                  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3719933/" target="_blank" rel="noopener noreferrer">PMC3719933</a> &middot;
+                  <a href="https://doi.org/10.1111/cei.12043" target="_blank" rel="noopener noreferrer">DOI</a>
+                  <span class="badge badge-abstract">Abstract only</span>
+                </span>
+              </div>
+              <div class="study-meta">
+                <strong>Group:</strong> Bansal AS, St Helier Univ. Hospital, Carshalton, UK. <strong>Overlap (P6):</strong> Shares author <strong>Bansal A</strong> with Mensah 2016 (26646713) — <em>not independent</em>.<br>
+                <strong>Case definition:</strong> Canadian and Fukuda criteria.<br>
+                <strong>n in measurement:</strong> <code>n=33</code> CFS vs <code>n=24</code> age- and gender-matched HC.
+              </div>
+              <div class="study-results">
+                <strong>Results (cached PubMed abstract):</strong><br>
+                &bull; Naive B cells (% of lymphocytes): <code>6.3% vs 3.9% (P = 0.034)</code>.<br>
+                &bull; Naive B cells (% of B cells): <code>65% vs 47% (P = 0.003)</code>.<br>
+                &bull; Transitional B cells: <code>1.8% vs 0.8% (P = 0.025)</code>.<br>
+                &bull; Plasmablasts: <code>0.5% vs 0.9% (P = 0.013)</code>.<br>
+                &bull; <strong>95% CIs / SDs:</strong> <code>not stated</code> in cached abstract.
+              </div>
+              <table class="criteria-table">
+                <tr><th>1. Right patients</th><td class="score-cell"><span class="pill pill-yes">yes</span></td><td>Fulfilled Canadian (requires PEM) and Fukuda criteria.</td></tr>
+                <tr><th>2. Fair comparison</th><td class="score-cell"><span class="pill pill-paywall">paywall – full text needed</span></td><td>Age- and gender-matched HC stated in abstract, but activity/sedentary matching absent. Unpaywall lists <code>green</code> OA on PMC (<code>PMC3719933</code>) only; Europe PMC <code>fullTextXML</code> failed with HTTP 500 across 5 attempts and PMC blocks automated fetches — hand-saved PMC copy needed.</td></tr>
+                <tr><th>3. Sample size</th><td class="score-cell"><span class="pill pill-no">no</span></td><td><code>n=33</code> patients (&lt;50 default threshold); no power calculation stated.</td></tr>
+                <tr><th>4. Pre-specified / MT</th><td class="score-cell"><span class="pill pill-paywall">paywall – full text needed</span></td><td>Pre-specification and multiple-testing correction absent from cached abstract (hand-saved PMC copy of <code>PMC3719933</code> needed).</td></tr>
+                <tr><th>5. Blinding &amp; batch</th><td class="score-cell"><span class="pill pill-paywall">paywall – full text needed</span></td><td>Blinding of flow-cytometry gating and batch control absent from cached abstract (hand-saved PMC copy of <code>PMC3719933</code> needed).</td></tr>
+              </table>
+              <div class="quote-label">Verified source quotes (PubMed 23480187)</div>
+              <blockquote class="source-quote" data-pmid="23480187">We undertook a detailed characterization of the proportions of the different B cell subsets in 33 patients with CFS fulfilling the Canadian and Fukada criteria for CFS and compared these with 24 age- and gender-matched healthy controls (HC).</blockquote>
+              <blockquote class="source-quote" data-pmid="23480187">CFS patients had greater numbers of naive B cells as a percentage of lymphocytes: 6·3 versus 3·9% in HC (P = 0·034), greater numbers of naive B cells as a percentage of B cells: 65 versus 47% in controls (P = 0·003), greater numbers of transitional B cells: 1·8 versus 0·8% in controls (P = 0·025) and reduced numbers of plasmablasts: 0·5 versus 0·9% in controls (P = 0·013).</blockquote>
+            </div>
+
+            <!-- Mensah 2016 FOR side (extended markers) -->
+            <div class="study-card">
+              <div class="study-top">
+                <span class="study-citation">Mensah et al., 2016 — extended markers (CD24 &amp; CD21+CD38&minus;)</span>
+                <span class="study-ids">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/26646713/" target="_blank" rel="noopener noreferrer">PMID:26646713</a> &middot;
+                  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4837232/" target="_blank" rel="noopener noreferrer">PMC4837232</a> &middot;
+                  <a href="https://doi.org/10.1111/cei.12749" target="_blank" rel="noopener noreferrer">DOI</a>
+                  <span class="badge badge-fulltext">Full text HTML</span>
+                </span>
+              </div>
+              <div class="study-meta">
+                <strong>Group:</strong> Cambridge G (UCL) &amp; Bansal A (St Helier), UK. <strong>Overlap (P6):</strong> Shares author <strong>Bansal A</strong> with Bradley 2013 (23480187) — <em>not independent</em>.<br>
+                <strong>Case definition:</strong> Canadian, CDC, and Fukuda criteria.<br>
+                <strong>n in measurement:</strong> <code>n=38</code> ME/CFS vs <code>n=32</code> HC (<code>n=36</code> vs <code>32</code> in CD24 flow-cytometry Figs. 3–4; <code>n=38</code> vs <code>26</code> in IgG serology Fig. 1).
+              </div>
+              <div class="study-results">
+                <strong>Positive extended-marker findings (uncorrected Mann-Whitney U / post-hoc tertiles):</strong><br>
+                &bull; Higher CD24 frequency (<code>P &lt; 0.01</code>) and MFI (<code>P = 0.03</code>) on total CD19+ B cells (confined to IgD+ subsets; <code>n=36</code> vs <code>32</code>; exact medians/CIs not printed in text).<br>
+                &bull; CD21+CD38&minus; memory B cells: continuous test was <em>not significant</em>, but top tertile (&gt;20.3%) vs bottom two tertiles gave <code>OR = 3.47 (95% CI 1.15–10.46; P = 0.03)</code> (Table 4 &amp; abstract; body text prints <code>3.27</code> with identical CI) and weak negative correlation with disease duration.<br>
+                &bull; Total serum IgG: median <code>12.8 (7.5–22.4)</code> vs <code>10.8 (6.8–18.7) g/l (P = 0.02)</code>.
+              </div>
+              <table class="criteria-table">
+                <tr><th>1. Right patients</th><td class="score-cell"><span class="pill pill-yes">yes</span></td><td>Fulfilled Canadian (requires PEM), CDC, and Fukuda criteria.</td></tr>
+                <tr><th>2. Fair comparison</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>Age- and sex-matched (mean 40 vs 39 yrs, P=0.79; 64.9% vs 59.4% female), but controls were hospital staff, family, and friends — not activity-matched.</td></tr>
+                <tr><th>3. Sample size</th><td class="score-cell"><span class="pill pill-no">no</span></td><td><code>n=38</code> patients (<code>n=36</code> for CD24), &lt;50 threshold; no power calculation.</td></tr>
+                <tr><th>4. Pre-specified / MT</th><td class="score-cell"><span class="pill pill-no">no</span></td><td>No pre-registered plan; numerous subsets, 6+ additional markers, serum analytes, and post-hoc tertiles tested at uncorrected <code>5%</code> significance level.</td></tr>
+                <tr><th>5. Blinding &amp; batch</th><td class="score-cell"><span class="pill pill-ns">not stated</span></td><td>Blinding of flow-cytometry gating and batch/run interleaving not stated.</td></tr>
+              </table>
+              <div class="quote-label">Verified source quotes (PubMed 26646713 &amp; PMC4837232)</div>
+              <blockquote class="source-quote" data-pmid="26646713">A total of 38 patients fulfilling Canadian, Centre for Disease Control and Fukuda ME/CFS criteria and 32 age- and sex-matched HC were included.</blockquote>
+              <blockquote class="source-quote" data-pmid="26646713">recruited from hospital staff, and volunteers among family and friends of patients without evidence of ME/CFS on the basis of completed diagnostic criteria questionnaires.</blockquote>
+              <blockquote class="source-quote" data-pmid="26646713">However, we observed an increase in frequency (P &lt; 0·01) and expression (MFI; P = 0·03) of CD24 on total B cells, confined to IgD<sup>+</sup> subsets. Within memory subsets, a higher frequency of CD21<sup>+</sup>CD38<sup>–</sup> B cells (&gt;20%) was associated with the presence of ME/CFS [odds ratio: 3·47 (1·15–10·46); P = 0·03] compared with HC, and there was a negative correlation with disease duration.</blockquote>
+            </div>
+          </div>
+
+          <!-- KF4 AGAINST / NULL -->
+          <div class="column-against">
+            <div class="col-heading">
+              <span>Studies Against / Null (non-replication of classical subsets)</span>
+              <span>Score: 1 / 5 (larger n=38 vs 33)</span>
+            </div>
+
+            <!-- Mensah 2016 NULL side (classical subsets) -->
+            <div class="study-card">
+              <div class="study-top">
+                <span class="study-citation">Mensah et al., 2016 — NULL on all classical B-cell subsets (contradicts Bradley 2013)</span>
+                <span class="study-ids">
+                  <a href="https://pubmed.ncbi.nlm.nih.gov/26646713/" target="_blank" rel="noopener noreferrer">PMID:26646713</a> &middot;
+                  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4837232/" target="_blank" rel="noopener noreferrer">PMC4837232</a>
+                  <span class="badge badge-fulltext">Full text HTML</span>
+                </span>
+              </div>
+              <div class="study-meta">
+                <strong>Same study (<a href="https://pubmed.ncbi.nlm.nih.gov/26646713/" target="_blank" rel="noopener noreferrer">PMID:26646713</a>), scored 1/5 (P1=<code>yes</code>), <code>n=38</code> ME/CFS vs <code>n=32</code> HC</strong> — directly tested the classical B-cell subsets reported as altered in Bradley 2013 (<code>n=33</code> vs <code>24</code>, sharing author Bansal A) and found no difference on any of them.
+              </div>
+              <div class="study-results">
+                <strong>Null results in Table 3 (median [range], Mann-Whitney U; Total CD19+ B cells as % of total lymphocytes, all subsets below as % CD19+ B cells):</strong><br>
+                &bull; <strong>Total CD19+ B cells (% of total lymphocytes):</strong> <code>4.7% (1.0–13.6)</code> vs <code>4.6% (1.6–13.6)</code>, <code>P = 0.80</code>.<br>
+                &bull; <strong>Naive B cells (IgD+CD27&minus;):</strong> <code>57.1% (21.0–86.3)</code> vs <code>58.6% (32.2–89.9)</code>, <code>P = 0.90</code>.<br>
+                &bull; <strong>Naive B cells (IgD+CD38+):</strong> <code>54.5% (21.8–77.7)</code> vs <code>56.2% (34.3–80.20)</code>, <code>P = 0.69</code>.<br>
+                &bull; <strong>Transitional B cells (IgD+CD38++):</strong> <code>6.0% (0.7–6.7)</code> vs <code>6.7% (1.8–15.0)</code>, <code>P = 0.71</code>.<br>
+                &bull; <strong>Plasmablasts (IgD&minus;CD38+++):</strong> <code>1.2% (0.3–6.8)</code> vs <code>1.8% (0.3–4.8)</code>, <code>P = 0.60</code>.<br>
+                &bull; <strong>Switched memory (IgD&minus;CD27+):</strong> <code>17.4% (1.2–47.0)</code> vs <code>18.0% (1.6–39.0)</code>, <code>P = 0.40</code>.<br>
+                &bull; <strong>Also null:</strong> BAFF (<code>P=0.39</code>), sCD23 (<code>P=0.48</code>), &kappa;/&lambda; SFLC ratio (<code>P=0.73</code>), IgA (<code>P=0.54</code>), IgM (<code>P=0.07</code>), CD5, CD23, IgM surface expression, and continuous CD21+CD38&minus; frequency.
+              </div>
+              <div class="quote-label">Verified source quote (PubMed 26646713 &amp; PMC4837232)</div>
+              <blockquote class="source-quote" data-pmid="26646713">We found no difference in percentages of classical subsets between ME/CFS patients and HC.</blockquote>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout-rule">
+          <strong>Mechanical level derivation (KF4 &rarr; Level C):</strong>
+          <ul>
+            <li><strong>Point 6 (Independent replication):</strong> <strong>Not met</strong> — Bradley 2013 (23480187) and Mensah 2016 (26646713) share author Bansal A, and Mensah 2016 did not replicate Bradley 2013's classical B-cell subset shifts.</li>
+            <li><strong>Boundary check:</strong> Both studies score <strong>1 of 5</strong> (P1=<code>yes</code>; or 2/5 each if a Step 1 sedentary-control exception were granted). For <em>classical B-cell subsets</em> specifically, Mensah 2016 (<code>n=38</code>) ties on points and is larger than Bradley 2013 (<code>n=33</code>) with a null result. However, because KF4 also covers <em>extended B-cell phenotypes</em> (CD24, CD21+CD38&minus;) where Mensah 2016 reported unreplicated positive findings not yet tested by a better null study, KF4 as a whole lands at <strong>Level C (Uncertain / preliminary)</strong>. <em>(If KF4 were scoped strictly to classical B-cell subsets, rev. 3's tie-breaker would make it <strong>Not confirmed</strong>.)</em></li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- STEPS 3 & 4 -->
+    <section class="panel" id="step-3-4">
+      <h2>Steps 3 &amp; 4: Causal answers and mechanical overview group trace</h2>
+
+      <h3>Step 3 — Causal answer per key finding</h3>
+      <ul>
+        <li><strong>KF1 (GPCR autoantibodies, Core, Level C):</strong> <span class="badge badge-ans">Difference only</span> — Cross-sectional biomarker and <em>in vitro</em> IgG assays; cannot separate cause from consequence of illness.</li>
+        <li><strong>KF2 (Rituximab, Supporting, Not confirmed):</strong> <span class="badge badge-ans">Tested by changing it</span> — Tested in a pre-registered, randomised, quadruple-masked, placebo-controlled multicentre Phase III trial (RituxME, <a href="https://pubmed.ncbi.nlm.nih.gov/30934066/" target="_blank" rel="noopener noreferrer">PMID:30934066</a> / <a href="https://clinicaltrials.gov/study/NCT02229942" target="_blank" rel="noopener noreferrer">NCT02229942</a>, 4/5 points): <strong>patients did not improve</strong> compared with placebo (26.0% vs 35.1% ORR, P = 0.22; fatigue score difference 0.02, P = 0.80).</li>
+        <li><strong>KF3 (Immunoadsorption / daratumumab, Supporting, Level C):</strong> <span class="badge badge-ans">Difference only</span> — Only uncontrolled open-label pre-post studies exist; no randomised controlled trial has yet reported, so <em>Tested by changing it</em> is not met.</li>
+        <li><strong>KF4 (B-cell subsets/phenotypes, Supporting, Level C):</strong> <span class="badge badge-ans">Difference only</span> — Cross-sectional flow-cytometry comparisons only.</li>
+      </ul>
+
+      <h3>Step 4 — Step-by-step mechanical rule trace</h3>
+      <ul class="rule-trace-list">
+        <li>
+          <strong>Group 1 (Evidence points towards cause):</strong> Requires &ge;1 key finding at <strong>Level A or B</strong> with <em>Comes before the illness</em> or <em>Tested by changing it (improved)</em>, and no Core finding <em>Not confirmed</em>. &rarr; <strong>Not met</strong> (0 findings at Level A or B).
+        </li>
+        <li>
+          <strong>Group 2 (Solid difference, cause not shown):</strong> Requires &ge;1 key finding at <strong>Level A or B</strong> showing a difference, and no Core finding <em>Not confirmed</em>. &rarr; <strong>Not met</strong> (0 findings at Level A or B).
+        </li>
+        <li>
+          <strong>Group 3 (Uncertain):</strong> Requires <em>"No key finding has reached Level A or B yet, and no key finding is Not confirmed."</em> &rarr; <strong>Not met</strong> (KF2 is <em>Not confirmed</em>).
+        </li>
+        <li class="matched">
+          <strong>Group 4 (Weakened) — MATCHED:</strong> Rule: <em>"A Core key finding is Not confirmed, or <strong>no key finding has reached Level A or B and at least one key finding is Not confirmed</strong>."</em> Here, no key finding has reached Level A or B (KF1, KF3, KF4 are Level C) and KF2 (rituximab, Supporting) is <em>Not confirmed</em> &rarr; <strong>Group 4: Weakened</strong>.
+        </li>
+      </ul>
+
+      <p>
+        <strong>Tags check:</strong>
+        &bull; <strong>Mixed evidence flag:</strong> Does <em>not</em> apply (rev. 3 applies <em>Mixed evidence</em> only when a Supporting finding is <em>Not confirmed</em> while another key finding reaches Level A or B).
+        &bull; <strong>"Single unreplicated study" tag:</strong> Does <em>not</em> apply (applies only to Group 1 or Group 2 placements resting on Level B).
+        &bull; <strong>Preprint provisional tag:</strong> Does <em>not</em> apply (no preprints included).
+      </p>
+
+      <div class="callout">
+        <strong>Sensitivity check (how robust is Group 4 under alternative Step 1 / Step 2 judgements?):</strong><br>
+        &bull; If KF2 (rituximab) is reclassified as <strong>Core</strong> &rarr; still <strong>Group 4 (Weakened)</strong>.<br>
+        &bull; If KF1 (&beta;2-adrenergic autoantibodies) is judged <strong>Not confirmed</strong> via Germain 2025 Luminex &rarr; still <strong>Group 4 (Weakened)</strong>.<br>
+        &bull; If a medical reviewer grants a <strong>Step 1 sedentary-control exception</strong> on Point 2 &rarr; Bynke 2020 rises to 3/5 (still failing P3 &amp; P5), Germain 2025 rises to 4/5, Bradley 2013 &amp; Mensah 2016 rise to 2/5 &rarr; still zero Level A/B findings &rarr; still <strong>Group 4 (Weakened)</strong>.<br>
+        &bull; <em>What could change this group in the future?</em> A well-powered, pre-registered, blinded sham-controlled trial of immunoadsorption (such as <a href="https://clinicaltrials.gov/study/NCT05710770" target="_blank" rel="noopener noreferrer">NCT05710770</a>) or daratumumab showing benefit (Level B or A), or two independent batch-controlled PEM-defined GPCR studies reaching Level A (assuming KF1 is not <em>Not confirmed</em>), would move the hypothesis into Group 1 or Group 2 with a prominent <strong>Mixed evidence</strong> flag noting the negative RituxME result.
+      </div>
+    </section>
+
+    <!-- LARGE REVIEWS -->
+    <section class="panel" id="reviews">
+      <h2>Large reviews noted separately (never decide a finding level)</h2>
+      <p>
+        Per rev. 3 ("What each card shows"), narrative and literature reviews are summarised here with their conclusions and methodological limitations. <strong>A review never counts toward Points 1–6 and never decides a finding level.</strong>
+      </p>
+
+      <div class="review-grid">
+        <div class="review-card">
+          <h4>Wirth K &amp; Scheibenbogen C, 2020</h4>
+          <p class="study-ids">
+            <em>Autoimmunity Reviews</em> &middot;
+            <a href="https://pubmed.ncbi.nlm.nih.gov/32247028/" target="_blank" rel="noopener noreferrer">PMID:32247028</a> &middot;
+            <a href="https://doi.org/10.1016/j.autrev.2020.102527" target="_blank" rel="noopener noreferrer">DOI</a>
+            <span class="badge badge-abstract">Abstract only</span>
+          </p>
+          <p><strong>What it concludes (cached abstract):</strong> Proposes a unifying pathophysiological model built on dysfunctional autoantibodies against &beta;2-adrenergic and M3 muscarinic vasodilator receptors, arguing that impaired vasodilation leads to vasoconstriction, muscular and cerebral hypoperfusion, and tissue hypoxia — and extrapolating the model even to ME/CFS cases without an autoimmune pathogenesis.</p>
+          <blockquote class="source-quote" data-pmid="32247028">Here we try to develop a unifying working concept for the complex pathomechanism of ME/CFS based on the presence of dysfunctional autoantibodies against ß2AdR and M3 acetylcholine receptor and extrapolate it to the pathophysiology of ME/CFS without an autoimmune pathogenesis.</blockquote>
+          <p><strong>Limitations / weaknesses:</strong> Narrative hypothesis paper rather than a systematic review or meta-analysis; co-written by Carmen Scheibenbogen (lead/senior author on multiple primary studies on this card: 26399744, 34589837, 29543914, 39759581, and co-author on 34589868) and Klaus Wirth (Sanofi-Aventis Deutschland); presents an untested mechanistic synthesis; predates Germain 2025 (40141440) and does not resolve the negative RituxME trial (30934066).</p>
+        </div>
+
+        <div class="review-card">
+          <h4>Morris G, Berk M, Galecki P &amp; Maes M, 2014</h4>
+          <p class="study-ids">
+            <em>Molecular Neurobiology</em> &middot;
+            <a href="https://pubmed.ncbi.nlm.nih.gov/24068616/" target="_blank" rel="noopener noreferrer">PMID:24068616</a> &middot;
+            <a href="https://doi.org/10.1007/s12035-013-8553-0" target="_blank" rel="noopener noreferrer">DOI</a>
+            <span class="badge badge-abstract">Abstract only</span>
+          </p>
+          <p><strong>What it concludes (cached abstract):</strong> Argues that up to around 60% of ME/CFS patients may exhibit autoimmune responses, linking oxidative/nitrosative stress, pro-inflammatory cytokines (IL-1, TNF-&alpha;, NF-&kappa;B), reduced NK-cell function, viral molecular mimicry/bystander activation, bacterial translocation, and mitochondrial dysfunction to autoimmunity, and outlining rituximab and endotherapia as treatment concepts.</p>
+          <blockquote class="source-quote" data-pmid="24068616">There is also abundant evidence that many patients with ME/cfs (up to around 60 %) may suffer from autoimmune responses.</blockquote>
+          <p><strong>Limitations / weaknesses:</strong> Narrative review published in 2014 — predates RituxME (30934066), Loebel 2016 (26399744), Bynke 2020 (34589868), Azcue 2026 (42082542), and Germain 2025 (40141440); relies on early small studies and the 2011 phase II rituximab trial without systematic search criteria, PEM-based case-definition filtering, or formal risk-of-bias assessment.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTEXT, ERRATUM & ONGOING TRIAL -->
+    <section class="panel" id="context-ongoing">
+      <h2>Out-of-scope context study, published erratum, and ongoing trials</h2>
+
+      <h3>1. Out-of-receptor-scope context study (accounted for from existing card)</h3>
+      <div class="study-card">
+        <div class="study-top">
+          <span class="study-citation">De Bellis et al., 2021 — Antipituitary &amp; antihypothalamic tissue antibodies (not GPCR / B-cell scope)</span>
+          <span class="study-ids">
+            <a href="https://pubmed.ncbi.nlm.nih.gov/34254637/" target="_blank" rel="noopener noreferrer">PMID:34254637</a> &middot;
+            <a href="https://doi.org/10.1210/clinem/dgab429" target="_blank" rel="noopener noreferrer">DOI</a>
+            <span class="badge badge-abstract">Abstract only</span>
+          </span>
+        </div>
+        <div class="study-meta">
+          <strong>Group:</strong> De Bellis A (Univ. of Campania "Luigi Vanvitelli", Naples, Italy) &amp; Montoya JG (Stanford Univ., USA).<br>
+          <strong>Why kept separate from KF1–KF4:</strong> As on the existing published card, this study measured tissue-level antipituitary (APA) and antihypothalamic (AHA) antibodies by immunofluorescence (supporting a causal-map link to <code>hpa-axis-cortisol</code>), not adrenergic/muscarinic receptor autoantibodies or B-cell subsets. Shown here so no study on the existing card is silently omitted.<br>
+          <strong>Design &amp; results (cached abstract; Unpaywall lists <code>bronze</code> OA at Oxford University Press, automated PDF blocked):</strong> <code>n=30</code> women meeting Fukuda, Canadian, and IOM criteria vs <code>n=25</code> age-matched HC (activity matching, multiple-testing correction, and blinding unreadable without full text; <code>n=30 &lt; 50</code>). AHA present in <code>33%</code> and APA in <code>56%</code> of patients vs <code>0%</code> of controls; lower ACTH/cortisol and GH peak/IGF-1 in the 13 patients with high titres (&ge;1:32) vs 7 with middle/low titres (1:16–1:8) and 10 antibody-negative patients. Exact hormone effect sizes, CIs, and p-values absent from cached abstract. Unreplicated.
+        </div>
+        <blockquote class="source-quote" data-pmid="34254637">Thirty women with ME/CSF (group 1) diagnosed according to Fukuda, Canadian, and Institute of Medicine criteria, at Stanford University, were enrolled and compared with 25 age-matched healthy controls.</blockquote>
+        <blockquote class="source-quote" data-pmid="34254637">Patients in group 1 showed a high prevalence of AHA (33%) and APA (56%) and significantly lower levels of adrenocorticotropin (ACTH)/cortisol, and growth hormone (GH) peak/insulin-like growth factor-1 (IGF-1) vs controls (all AHA/APA negative).</blockquote>
+      </div>
+
+      <h3>2. Published erratum to Fluge et al., 2025 (daratumumab pilot)</h3>
+      <div class="study-card">
+        <div class="study-top">
+          <span class="study-citation">Frontiers Production Office, 2025 — Correction to PMID:40703261</span>
+          <span class="study-ids">
+            <a href="https://pubmed.ncbi.nlm.nih.gov/40901516/" target="_blank" rel="noopener noreferrer">PMID:40901516</a> &middot;
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12401010/" target="_blank" rel="noopener noreferrer">PMC12401010</a> &middot;
+            <a href="https://doi.org/10.3389/fmed.2025.1677216" target="_blank" rel="noopener noreferrer">DOI</a>
+            <span class="badge badge-fulltext">Full text XML</span>
+          </span>
+        </div>
+        <p>
+          Corrects a single wording error in Introduction paragraph 7 of <a href="https://pubmed.ncbi.nlm.nih.gov/40703261/" target="_blank" rel="noopener noreferrer">PMID:40703261</a>, replacing "individuals with or without LC (17)" with "individuals with or without ME/CFS (17)" when citing Germain et al., 2025 (<a href="https://pubmed.ncbi.nlm.nih.gov/40141440/" target="_blank" rel="noopener noreferrer">PMID:40141440</a>). No methods, participant counts, results, or conclusions were altered.
+        </p>
+        <blockquote class="source-quote" data-pmid="40901516">the number and magnitude of autoreactivities to the exoproteome were similar in individuals with or without ME/CFS (17), suggesting that the pattern of functional autoantibody responses, rather than single pathogenic autoantibodies, may be relevant.</blockquote>
+      </div>
+
+      <h3>3. Ongoing sham-controlled immunoadsorption trial</h3>
+      <div class="study-card">
+        <div class="study-top">
+          <span class="study-citation">Pre&szlig;ler et al., 2024 — IA-PACS-CFS trial protocol (NCT05710770)</span>
+          <span class="study-ids">
+            <a href="https://pubmed.ncbi.nlm.nih.gov/38454468/" target="_blank" rel="noopener noreferrer">PMID:38454468</a> &middot;
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10919018/" target="_blank" rel="noopener noreferrer">PMC10919018</a> &middot;
+            <a href="https://clinicaltrials.gov/study/NCT05710770" target="_blank" rel="noopener noreferrer">NCT05710770</a> &middot;
+            <a href="https://doi.org/10.1186/s13063-024-07982-5" target="_blank" rel="noopener noreferrer">DOI</a>
+            <span class="badge badge-fulltext">Full text XML (protocol)</span>
+          </span>
+        </div>
+        <p>
+          Double-blind, randomised, sham-controlled exploratory trial at Charit&eacute;–Universit&auml;tsmedizin Berlin (last author Pr&uuml;ss H) testing 5 cycles of immunoadsorption every other day vs. sham apheresis (IgG-saturated adsorbers) in ME/CFS (including post-COVID ME/CFS, CCC 2003, Bell Score 5–20, fatigue duration &le;5 years). Per full protocol (<code>PMC10919018.xml</code>), the primary outcome is change from baseline in the Chalder Fatigue Scale (Likert score) at 60 days (2 months) post-treatment, with secondary follow-up through 6 months (day 180) and no formal power calculation (precision-based exploratory sample size). Results are not yet published/cached.
+        </p>
+        <blockquote class="source-quote" data-pmid="38454468">A total of 66 patients will be randomized at a 2:1 ratio: 44 patients will receive IA (active treatment group) and 22 patients will receive a sham apheresis (control group).</blockquote>
+        <blockquote class="source-quote" data-pmid="38454468">Registration Number: NCT05710770 . Registered on 02 February 2023.</blockquote>
+      </div>
+    </section>
+
+    <!-- CACHE TRANSPARENCY -->
+    <section class="panel" id="cache-coverage">
+      <h2>Source cache coverage &amp; verification transparency</h2>
+      <p>
+        Under ME Atlas Credibility Rule 1 and the rev. 3 <strong>Full-text requirement</strong>, ME Atlas fetches all legally available open full texts (Europe PMC, PubMed Central, Unpaywall) and public trial registrations (ClinicalTrials.gov for RCTs) into <code>data/cache/</code> before scoring. Every PMID, PMCID, DOI, NCT ID, sample size, case definition, statistical result, and verbatim quote in this card comes solely from cached records. Unreadable points on studies without cached full text are marked <code>paywall – full text needed</code> (12 cells across 4 primary studies), kept strictly distinct from <code>not stated</code> in a read full text (4 cells across 4 full-text studies: Azcue 2026 P5, Hartwig 2020 P5, Germain 2025 P5, Mensah 2016 P5).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cache tier</th>
+              <th>Records</th>
+              <th>Fetch status &amp; impact on scoring</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-fulltext">Full text XML (9 files)</span><br><code>data/cache/europepmc/</code></td>
+              <td>
+                <code>PMC8474431.xml</code> (34589868 Bynke 2020),
+                <code>PMC13334049.xml</code> (42082542 Azcue 2026),
+                <code>PMC3198463.xml</code> (22039471 Fluge 2011),
+                <code>PMC8474590.xml</code> (34589837 Hartwig 2020),
+                <code>PMC12283730.xml</code> (40703261 Fluge 2025),
+                <code>PMC12401010.xml</code> (40901516 Erratum),
+                <code>PMC5854315.xml</code> (29543914 Scheibenbogen 2018),
+                <code>PMC11699797.xml</code> (39759581 Stein 2025),
+                <code>PMC10919018.xml</code> (38454468 Pre&szlig;ler 2024 protocol)
+              </td>
+              <td>Methods, controls, statistical plans, and batch/blinding details checked directly against full articles (and full protocol for IA-PACS-CFS). Unreported details are scored <code>not stated</code>.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-fulltext">Full text HTML (2 files)</span><br><code>data/cache/europepmc/</code></td>
+              <td>
+                <code>PMC11943395.html</code> (40141440 Germain 2025),
+                <code>PMC4837232.html</code> (26646713 Mensah 2016)
+              </td>
+              <td>Hand-saved PMC full texts verified directly for case definitions, exact cohort counts, statistical adjustments, and assay caveats. Unreported details are scored <code>not stated</code>.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-registry">Abstract + Registry (1 study)</span><br><code>data/cache/pubmed/</code> + <code>data/cache/clinicaltrials/</code></td>
+              <td>
+                <code>30934066.xml</code> + <code>NCT02229942.json</code> (Fluge 2019 RituxME Phase III RCT)
+              </td>
+              <td><code>NCT02229942.json</code> verified P1 (CCC 2003), P2 (randomised parallel), P4 (submitted 2014-08-29, posted 2014-09-03, start 2014-09, matching primary outcomes), and P5 (quadruple masking) &rarr; <strong>4/5</strong>. Unpaywall confirms <em>Ann Intern Med</em> (<code>10.7326/M18-1451</code>) is closed/paywalled (<code>is_oa: false</code>); only P3 (power calculation) remains <code>paywall – full text needed</code>.</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-abstract">PubMed abstract only (6 files)</span><br><code>data/cache/pubmed/</code></td>
+              <td>
+                <code>26399744.xml</code> (Loebel 2016),
+                <code>12851722.xml</code> (Tanaka 2003),
+                <code>23480187.xml</code> (Bradley 2013),
+                <code>34254637.xml</code> (De Bellis 2021 context),
+                <code>32247028.xml</code> (Wirth &amp; Scheibenbogen 2020 review),
+                <code>24068616.xml</code> (Morris et al. 2014 review)
+              </td>
+              <td>Unreadable points on primary studies scored <code>paywall – full text needed</code> (Loebel 2016: P1, P2, P4, P5; Tanaka 2003: P1, P2, P4, P5; Bradley 2013: P2, P4, P5).</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-ans">Unpaywall OA checks (4 files)</span><br><code>data/cache/unpaywall/</code></td>
+              <td>
+                <code>10.7326%2Fm18-1451.json</code> (30934066: <code>closed</code>, <code>is_oa: false</code>);
+                <code>10.1111%2Fcei.12043.json</code> (23480187: <code>green</code> OA on PMC <code>PMC3719933</code> only — Europe PMC <code>fullTextXML</code> HTTP 500 &times;5, automated PMC blocked);
+                <code>10.1016%2Fj.bbi.2015.09.013.json</code> (26399744: <code>hybrid</code> OA <code>cc-by-nc-nd</code> on ScienceDirect — automated PDF blocked);
+                <code>10.1210%2Fclinem%2Fdgab429.json</code> (34254637: <code>bronze</code> OA on OUP — automated PDF blocked)
+              </td>
+              <td>Documents why full texts were not fetched automatically (and Tanaka 2003 <code>12851722</code> has no PMCID and no DOI in PubMed XML). Hand-saved or institutional copies are needed to resolve remaining <code>paywall – full text needed</code> cells.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      ME Atlas &middot; Draft example card (<code>autoimmunity-autoantibodies-b-cells</code>) under ground rules rev. 3 &middot; For method review only — not published, not medical advice
+    </footer>
+  </main>
+</body>
+</html>
