@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-22
+Last updated: 2026-12-28
 
 The history of how the project got here is in `docs/pm/DECISIONS.md` and the git log; this file says only where it stands and what is open.
 
@@ -14,7 +14,7 @@ The history of how the project got here is in `docs/pm/DECISIONS.md` and the git
 - **Public.** The repository was made public on 2026-11-16. The site is at <https://mrstormlars.github.io/ME-Atlas/> (Norwegian: `nb/`), rebuilt and deployed by `.github/workflows/pages.yml` on every push to `main`. The Azure draft preview is deleted.
 - **Repository settings** (2026-11-16, as in `docs/plan-open-repository.md`): branch protection on `main` (pull request required, no force push, no deletion, also for admins), secret scanning with push protection, private vulnerability reporting, Discussions, description, topics and homepage. Error reports come in through the issue forms; the site footer links to them.
 - **Norwegian.** Every card item, the glossary, the methods text and the site strings are translated and in step with the English (`uv run python -m me_atlas.translations check` reports no stale item).
-- **Outreach.** The founder sent the email to the Norwegian ME Association on 2026-11-16 and got a positive first reply from its researcher, with nothing since; an email to researchers in Bergen is unanswered; the visit counter shows no measurable activity (founder, 2026-12-06). No medical or research expert has reviewed the content, and the site says so.
+- **Outreach.** The Norwegian ME Association's medical advisor (Hanne Thürmer, MD) has engaged and sent first-round feedback on the new ground-rules draft on 2026-12-28; an email to researchers in Bergen is unanswered; the visit counter shows no measurable activity (founder, 2026-12-06). No medical or research expert has reviewed the published cards yet, and the site says so.
 - **Built and documented:** PubMed and Europe PMC fetch (`docs/fetch.md`), card format and validator (`docs/card-format.md`), mechanical citation checks C1-C11 (`docs/citation-check.md`), the weekly pipeline with review, audit, correction path and safety valve (`docs/pipeline.md`, command `/ukentlig`), the site generator (`docs/site.md`), translations (`docs/translation.md`), the causal map (`docs/map.md`), the survey tooling, the gaps page and the bridge search (`docs/survey.md`), preprints as early signals.
 
 ## Project paused (DECISIONS 2026-12-07, "ME Atlas is paused until medical or research expertise joins")
@@ -25,8 +25,8 @@ The project is paused. The site stays online with a pause notice (brief `docs/pm
 
 The site stays paused. The method is reviewed meanwhile (DECISIONS 2026-12-22, "The ladder is replaced by two separate questions").
 
-1. **Agree on the ground rules.** The draft is `docs/pm/ground-rules-draft.md`. Next: the founder meets the medical reader, who corrects and approves the rules, the ranking criteria included; then they are locked.
-2. **Pilot on three cards:** inherited genetic risk, autoimmunity (with the rituximab trials) and reduced NK cell function. Not started; waits for the locked rules. The pilot cards are read by the medical reader before anything else is done.
+1. **Agree on the ground rules.** Revision 3 of `docs/pm/ground-rules-draft.md` (2026-12-28, DECISIONS 2026-12-28) incorporates Hanne Thürmer's first-round feedback, an independent Claude Opus 5.5 method review, and the full-text/paywall rule. Readable HTML previews of rev. 3 (`docs/pm/preview-ground-rules-rev3.html`) and one draft example card (`docs/pm/preview-example-autoimmunity.html`, verified by `card-reviewer` and `evaluator`) were sent to Hanne on 2026-12-28; waiting for her reply before locking the rules.
+2. **Pilot on three cards:** inherited genetic risk, autoimmunity (with the rituximab trials) and reduced NK cell function. Waits for the rules to be locked after Hanne reviews rev. 3 and the autoimmunity example card.
 3. **Find more expertise.** At least one reader with no connection to the rituximab trials, for that card's verdict.
 
 After the pilot: the other 17 cards, HPA axis first (shorter texts, weak cards merged or removed), then a separate ruling on the pause.
