@@ -4,10 +4,10 @@ Date: 2026-12-28 · For: `/orchestrator`
 
 ## Goal
 
-Produce two standalone, easy-to-read HTML files (no external CSS/JS dependencies, opens cleanly by double-clicking in any browser) to send to Hanne Thürmer (MD, Norwegian ME Association) as email attachments:
+Produce two standalone, easy-to-read HTML files (no external CSS/JS dependencies, opens cleanly by double-clicking in any browser) to send to the medical reader (medical advisor, Norwegian ME Association) as email attachments:
 
 1. **Ground rules (rev. 3) as HTML** — a faithful, clean HTML rendering of `docs/pm/ground-rules-draft.md` (rev. 3).
-2. **One draft example card as HTML** — `autoimmunity-autoantibodies-b-cells` (including the rituximab trials, e.g. RituxME), evaluated strictly under `docs/pm/ground-rules-draft.md` (rev. 3) so Hanne can see how the AI-assisted classification works in practice on a card she knows first-hand.
+2. **One draft example card as HTML** — `autoimmunity-autoantibodies-b-cells` (including the rituximab trials, e.g. RituxME), evaluated strictly under `docs/pm/ground-rules-draft.md` (rev. 3) so the medical reader can see how the AI-assisted classification works in practice on a card they know first-hand.
 
 ## Why
 
@@ -32,6 +32,6 @@ An abstract rules document is hard to judge on its own. Showing one concrete, fa
 ## Out of scope
 
 - Any change to `cards/`, `drafts/`, `src/`, `translations/`, or the live GitHub Pages site.
-- Running the other two pilot cards (`inherited-genetic-risk`, `reduced-nk-cell-function`) — those wait until Hanne reviews rev. 3 and this example card and the rules are locked.
+- Running the other two pilot cards (`inherited-genetic-risk`, `reduced-nk-cell-function`) — those wait until the medical reader reviews rev. 3 and this example card and the rules are locked.
 - Fetching new papers outside what is already in `cards/autoimmunity-autoantibodies-b-cells.yaml` and `data/cache/` (unless a cached record is missing and needs a standard cached lookup).
 - Building permanent Python pipeline or site-generator support for the new rules (only after the pilot succeeds).
