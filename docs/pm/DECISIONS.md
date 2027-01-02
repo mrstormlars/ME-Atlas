@@ -2,6 +2,15 @@
 
 Append-only, newest first. One entry per ruling: date, decision, why.
 
+## 2027-01-02 — Ground rules rev. 4 (ACC/AHA/ESC wording + PICO/PECO), three-layer card redesign, and `/preview/` URL on GitHub Pages (founder rulings)
+
+- The medical reader replied on 2027-01-02 approving the ACC/AHA/ESC source wording (replacing "loosely modelled"), the four overview groups, the `paywall – full text needed` flag, and the v1 scope boundary (causes, not treatment recommendations), and suggested adding **PICO** (*Population – Intervention – Control – Outcome*) to the introductory methodology and AI study summaries. They also offered to help verify paywalled *Annals of Internal Medicine* full texts for non-commercial use, and noted that the first HTML example card (`preview-example-autoimmunity.html`, 132 KB) is still too dense and hard to read.
+- The founder approved the project manager's plan ("Ja, dette er en god plan, sett i gang"):
+  1. **Ground rules rev. 4 (`docs/pm/ground-rules-draft.md`):** adopt the approved ACC/AHA/ESC wording and add **PICO / PECO** (*Exposure* for observational/biomarker studies) as the study-summary structure in Step 2.
+  2. **Three-layer card redesign:** redesign `preview-example-autoimmunity.html` (using Claude Opus 5.5 in a separate session, strictly reusing only the verified facts, numbers and quotes already checked in rev. 3 — no new unverified claims) into three progressive layers: Layer 1 ("In 30 seconds", plain-language verdict and 4 short key-finding rows, no internal jargon); Layer 2 (compact 5-column study table per key finding, largest/strongest studies first); Layer 3 (collapsed `<details>` with full PICO/PECO, points 1–5, effect sizes, and verbatim quotes).
+  3. **Live preview URL (Option A):** publish the preview HTML files under a dedicated `/preview/` path on GitHub Pages (e.g. `mrstormlars.github.io/ME-Atlas/preview/autoimmunity.html` and `.../preview/ground-rules.html`), unlinked from the main navigation, rather than replacing a published card in `cards/`. Brief: `docs/pm/brief-preview-pages.md`.
+- Why: directly solves the readability problem raised by both Science for ME and the medical reader without losing scientific traceability, gives the medical reader a clean mobile-friendly URL, and avoids touching `cards/` or the site's card schema before the rules are locked. Fully reversible (remove the `/preview/` copy step once the pilot is done).
+
 ## 2026-12-28 — Full-text and paywall rule added to ground rules (rev. 3); fetch available open full texts for the autoimmunity example card (founder ruling)
 
 - After reviewing the draft example card for `autoimmunity-autoantibodies-b-cells`, where 5 primary studies (including RituxME, `pmid:30934066`) had only PubMed abstracts in the local cache, the founder asked whether full texts should be fetched if they are needed to set points 1–5 accurately.

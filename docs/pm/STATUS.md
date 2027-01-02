@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-28
+Last updated: 2027-01-02
 
 The history of how the project got here is in `docs/pm/DECISIONS.md` and the git log; this file says only where it stands and what is open.
 
@@ -25,7 +25,7 @@ The project is paused. The site stays online with a pause notice (brief `docs/pm
 
 The site stays paused. The method is reviewed meanwhile (DECISIONS 2026-12-22, "The ladder is replaced by two separate questions").
 
-1. **Agree on the ground rules.** Revision 3 of `docs/pm/ground-rules-draft.md` (2026-12-28, DECISIONS 2026-12-28) incorporates the medical reader's first-round feedback, an independent Claude Opus 5.5 method review, and the full-text/paywall rule. Readable HTML previews of rev. 3 (`docs/pm/preview-ground-rules-rev3.html`) and one draft example card (`docs/pm/preview-example-autoimmunity.html`, verified by `card-reviewer` and `evaluator`) were sent to the medical reader on 2026-12-28; waiting for their reply before locking the rules.
+1. **Agree on the ground rules.** Revision 4 of `docs/pm/ground-rules-draft.md` (2027-01-02, DECISIONS 2027-01-02) incorporates the medical reader's sign-off on the ACC/AHA/ESC wording, the four overview groups, the paywall rule, and PICO/PECO. Next: redesign the autoimmunity example card into a readable three-layer layout (using Opus 5.5 on the already-verified facts/quotes) and publish it alongside rev. 4 under `/preview/` on GitHub Pages (`docs/pm/brief-preview-pages.md`) for the medical reader's final check before locking the rules.
 2. **Pilot on three cards:** inherited genetic risk, autoimmunity (with the rituximab trials) and reduced NK cell function. Waits for the rules to be locked after the medical reader reviews rev. 3 and the autoimmunity example card.
 3. **Find more expertise.** At least one reader with no connection to the rituximab trials, for that card's verdict.
 

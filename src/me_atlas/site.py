@@ -51,6 +51,10 @@ DEFAULT_LANGUAGE = i18n.DEFAULT_LANGUAGE
 LANGUAGE_STORAGE_KEY = "me-atlas-lang"
 REPO_URL = "https://github.com/mrstormlars/ME-Atlas"
 REPO_ISSUES_URL = REPO_URL + "/issues/new/choose"
+PREVIEW_FILES: tuple[tuple[str, str], ...] = (
+    ("preview-example-autoimmunity.html", "autoimmunity.html"),
+    ("preview-ground-rules-rev4.html", "ground-rules.html"),
+)
 
 # Case definitions: glossary term for the label (or None) and flag key (see _macros.html). The labels are in the
 # string files (case.<id>); the flags' words are flag.no_pem and flag.broad.
@@ -1059,6 +1063,7 @@ def build(
     card_format: Path | None = None,
     registry_dir: Path | None = None,
     goatcounter: str | None = None,
+    preview_dir: Path | None = None,
 ) -> BuildResult:
     """Build the site in every language that has a file in ``i18n_dir``. If any input fails validation nothing is
     written and ``errors`` says why.
@@ -1078,6 +1083,7 @@ def build(
     translations_dir = Path(translations_dir) if translations_dir is not None else cards_dir.parent / "translations"
     card_format = Path(card_format) if card_format is not None else DEFAULT_CARD_FORMAT
     registry_dir = Path(registry_dir) if registry_dir is not None else cards_dir.parent / "registry"
+    preview_dir = Path(preview_dir) if preview_dir is not None else cards_dir.parent / "docs" / "pm"
     result = BuildResult()
 
     if goatcounter is not None and not GOATCOUNTER_CODE.fullmatch(goatcounter):
@@ -1219,7 +1225,22 @@ def build(
         target.write_bytes(source.read_bytes())
         result.written.append(target)
     result.written += _write_data(out_dir / "data", shared, card_format)
+    result.written += _copy_preview_pages(preview_dir, out_dir)
     return result
+
+
+def _copy_preview_pages(preview_dir: Path, out_dir: Path) -> list[Path]:
+    """Copy unlisted preview HTML files verbatim into ``preview/`` when present."""
+    written: list[Path] = []
+    for source_name, target_name in PREVIEW_FILES:
+        source = preview_dir / source_name
+        if not source.is_file():
+            continue
+        target = out_dir / "preview" / target_name
+        target.parent.mkdir(exist_ok=True)
+        target.write_bytes(source.read_bytes())
+        written.append(target)
+    return written
 
 
 def _write_data(data_dir: Path, shared: _Shared, card_format: Path) -> list[Path]:
@@ -1281,6 +1302,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     b.add_argument("--translations-dir", type=Path, default=None, help=argparse.SUPPRESS)
     b.add_argument("--card-format", type=Path, default=None, help=argparse.SUPPRESS)
     b.add_argument("--registry-dir", type=Path, default=None, help=argparse.SUPPRESS)
+    b.add_argument("--preview-dir", type=Path, default=None, help=argparse.SUPPRESS)
     b.add_argument(
         "--goatcounter",
         metavar="CODE",
@@ -1300,6 +1322,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         card_format=args.card_format,
         registry_dir=args.registry_dir,
         goatcounter=args.goatcounter,
+        preview_dir=args.preview_dir,
     )
     for error in result.errors:
         print(error, file=sys.stderr)
