@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ground rules for judging the evidence (draft, rev. 4) &ndash; ME Atlas</title>
+<style>
+:root{--bg:#f8f5ef;--paper:#fffdf9;--ink:#2d2a26;--muted:#5f5950;--line:#e4ddd1;--soft:#f1ece3;
+--accent:#3f6763;--link:#2f5d7c;--rose-bg:#f6e7e3;--rose:#8a4037;--amber-bg:#f5edd9;--amber:#72561d;
+--green-bg:#e6efe4;--green:#3f6340;--gray-bg:#ece9e3;--gray:#55504a;--plum-bg:#eee6f0;--plum:#63456b;
+--blue-bg:#e3ebf1;--blue:#34566e;}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1c1a;--paper:#252321;--ink:#e6e1d8;--muted:#b3ab9f;--line:#3a3733;
+--soft:#2d2b28;--accent:#9cc2bd;--link:#9dc0d8;--rose-bg:#3b2826;--rose:#e6b2a9;--amber-bg:#37301f;--amber:#e0c68b;
+--green-bg:#263226;--green:#b2d0ae;--gray-bg:#33312d;--gray:#cfc8bd;--plum-bg:#332a36;--plum:#d7bfdd;--blue-bg:#25303a;--blue:#b3cde0;}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--link);text-underline-offset:2px}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.86em;background:var(--soft);padding:.05em .3em;border-radius:3px;overflow-wrap:anywhere}
+.banner{background:var(--amber-bg);color:var(--amber);border-bottom:1px solid var(--line);padding:.6rem 1rem;font-size:.85rem;text-align:center;line-height:1.45}
+main{max-width:760px;margin:0 auto;padding:2rem 1.15rem 4rem}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:2rem;line-height:1.2;margin:.2rem 0 .8rem}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:1.5rem;line-height:1.3;margin:3.2rem 0 .4rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+h3{font-size:1.08rem;line-height:1.4;margin:0}
+h4{font-size:.92rem;margin:1.4rem 0 .4rem;color:var(--muted);text-transform:none}
+.kicker{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.layer-label{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:.2rem}
+.lead{color:var(--muted);margin:0 0 1.4rem}
+.intro{color:var(--muted);margin:.2rem 0 1.4rem}
+.small{font-size:.85rem;color:var(--muted)}
+.status{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--rose);border-radius:8px;padding:1.1rem 1.25rem;margin:1.2rem 0 1.8rem}
+.status .g{font-size:1.2rem;font-weight:600;color:var(--rose);margin:0 0 .35rem}
+.status p{margin:.35rem 0}
+ul.kfs{list-style:none;margin:0;padding:0}
+li.kf{padding:1rem 0 1.05rem;border-top:1px solid var(--line)}
+li.kf:last-child{border-bottom:1px solid var(--line)}
+.kf-head{display:flex;gap:.75rem;justify-content:space-between;align-items:baseline}
+.kf-badges{margin:.4rem 0 .3rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.kf-text{margin:.2rem 0 0;color:var(--ink)}
+.lvl,.role,.cause,.dir,.pill{display:inline-block;border-radius:999px;font-size:.78rem;line-height:1.35;padding:.12rem .6rem;white-space:nowrap;font-weight:600}
+.lvl-c{background:var(--amber-bg);color:var(--amber)}
+.lvl-nc{background:var(--rose-bg);color:var(--rose)}
+.role{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:500}
+.role-core{border-color:var(--accent);color:var(--accent)}
+.cause{background:var(--gray-bg);color:var(--gray);font-weight:500;font-style:italic}
+.dir{font-weight:500}.dir-for{background:var(--green-bg);color:var(--green)}.dir-against{background:var(--rose-bg);color:var(--rose)}
+.pill{font-weight:500;white-space:normal}
+.pill-yes{background:var(--green-bg);color:var(--green)}.pill-no{background:var(--rose-bg);color:var(--rose)}
+.pill-ns{background:var(--gray-bg);color:var(--gray)}.pill-paywall{background:var(--plum-bg);color:var(--plum)}
+.pill-nmr{background:var(--blue-bg);color:var(--blue)}
+.legend{font-size:.85rem;color:var(--muted);margin:1rem 0 0}
+.finding-table{margin:2rem 0 0}
+.finding-table h3,.l3-finding h3{font-size:1.1rem}
+.num{display:inline-block;min-width:1.6rem;height:1.6rem;line-height:1.6rem;text-align:center;border-radius:50%;background:var(--soft);color:var(--accent);font-size:.85rem;margin-right:.35rem}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+table.studies{font-size:.9rem;margin-top:.5rem}
+table.studies th{text-align:left;font-weight:600;color:var(--muted);font-size:.78rem;padding:.45rem .5rem;border-bottom:1px solid var(--line);vertical-align:bottom}
+table.studies td{padding:.6rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+table.studies td:first-child{font-weight:600}
+.row-empty td{color:var(--muted);font-style:italic}
+.score{font-weight:700;font-size:1rem}
+.table-note{font-size:.85rem;color:var(--muted);margin:.5rem 0 0}
+@media (max-width:640px){
+ table.studies thead{display:none}
+ table.studies,table.studies tbody,table.studies tr,table.studies td{display:block;width:100%}
+ table.studies tr{border-top:1px solid var(--line);padding:.5rem 0}
+ table.studies td{border:0;padding:.2rem 0}
+ table.studies td::before{content:attr(data-label);display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:500}
+}
+.l3-finding{margin:2.2rem 0 0}
+.tech{font-size:.85rem;color:var(--muted);margin:.25rem 0 .6rem}
+details{border:1px solid var(--line);border-radius:8px;background:var(--paper);margin:.55rem 0}
+summary{cursor:pointer;padding:.75rem 1rem;list-style-position:outside;display:list-item}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+details[open]>summary{border-bottom:1px solid var(--line)}
+.s-name{font-weight:600}
+.s-meta{display:block;font-size:.82rem;color:var(--muted);font-weight:normal;margin-top:.1rem}
+.study-body,.block-body{padding:.4rem 1rem 1rem;font-size:.93rem}
+.ids{font-size:.82rem;color:var(--muted);margin:.5rem 0}
+.ids .badge{display:inline-block;font-size:.72rem;background:var(--soft);border-radius:4px;padding:0 .4rem;margin-left:.25rem}
+dl.pico{display:grid;grid-template-columns:9.5rem 1fr;gap:.35rem .8rem;margin:.3rem 0 .8rem}
+dl.pico dt{font-weight:600;color:var(--accent);font-size:.85rem}
+dl.pico dd{margin:0}
+@media (max-width:520px){dl.pico{grid-template-columns:1fr}dl.pico dd{margin-bottom:.4rem}}
+.effect{background:var(--soft);border-radius:6px;padding:.55rem .75rem}
+table.checklist{font-size:.87rem}
+table.checklist th,table.checklist td{text-align:left;vertical-align:top;padding:.45rem .4rem;border-bottom:1px solid var(--line)}
+table.checklist th{font-weight:600;width:30%}
+table.checklist td:nth-child(2){width:24%}
+@media (max-width:560px){table.checklist tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line);padding:.35rem 0}
+ table.checklist th,table.checklist td{border:0;width:auto;padding:.15rem 0}table.checklist td:last-child{grid-column:1/-1}}
+.report{font-size:.88rem;color:var(--muted)}
+.report p{margin:.4rem 0}
+blockquote.source-quote{margin:.6rem 0;padding:.5rem .9rem;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 6px 6px 0;font-size:.9rem;font-style:italic}
+blockquote.source-quote::after{content:" — PMID " attr(data-pmid);font-style:normal;font-size:.75rem;color:var(--muted)}
+blockquote.source-quote[data-source]::after{content:" — " attr(data-source);font-style:normal;font-size:.75rem;color:var(--muted)}
+.ctx{border-top:1px solid var(--line);padding:.6rem 0}
+.ctx:first-child{border-top:0}
+.ctx h4{color:var(--ink);font-size:.95rem;margin:.6rem 0 .2rem}
+.q{border-top:1px solid var(--line);padding:.4rem 0}
+.q h4{color:var(--ink)}
+.callout-note{background:var(--soft);border-radius:6px;padding:.7rem .9rem;margin:.7rem 0}
+.block-body ul,.block-body ol,.study-body ul{padding-left:1.2rem}
+.block-body li,.study-body li{margin:.3rem 0}
+.rule-trace-list li.matched{font-weight:500}
+.block-body table{font-size:.82rem}
+.block-body table th,.block-body table td{text-align:left;vertical-align:top;padding:.4rem;border-bottom:1px solid var(--line)}
+.badge{display:inline-block;font-size:.74rem;background:var(--soft);color:var(--muted);border-radius:4px;padding:0 .4rem;font-weight:500}
+.badge-core{color:var(--accent);border:1px solid var(--accent);background:transparent}
+.badge-supporting{border:1px solid var(--line);background:transparent}
+footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+[id]{scroll-margin-top:1rem}
+summary{min-height:48px;-webkit-tap-highlight-color:transparent}
+.jump{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.4rem 0 0}
+.jump a{display:inline-block;padding:.55rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--paper);text-decoration:none;font-size:.9rem;min-height:44px;line-height:1.6}
+@media (max-width:640px){
+ body{font-size:17px;line-height:1.6}
+ main{padding:1.3rem 1rem 3rem}
+ h1{font-size:1.6rem}
+ h2{font-size:1.3rem;margin-top:2.4rem}
+ .banner{font-size:.82rem;padding:.55rem .8rem}
+ .kf-head{flex-direction:column;gap:.3rem;align-items:flex-start}
+ .small,.s-meta,.legend,.table-note,.ids,.tech{font-size:.9rem}
+ .lvl,.role,.cause,.dir,.pill{font-size:.85rem;padding:.18rem .65rem}
+ table.studies{font-size:.98rem}
+ table.studies td::before{font-size:.8rem}
+ .study-body,.block-body{padding:.4rem .85rem 1rem;font-size:.97rem}
+ table.checklist{font-size:.95rem}
+ .report{font-size:.93rem}
+ blockquote.source-quote{font-size:.95rem;padding:.55rem .75rem}
+ summary{padding:.85rem .9rem}
+ .block-body table{font-size:.9rem}
+ .block-body .table-wrap{margin:0 -.85rem;padding:0 .85rem}
+}
+@media print{details{border:0}details>*{display:block}body{background:#fff}}
+
+.meta{color:var(--muted);font-size:.92rem;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem}
+nav.toc{font-size:.9rem;margin:1.4rem 0 0;padding:.8rem 1rem;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+nav.toc ol{margin:.3rem 0 0;padding-left:1.3rem}nav.toc li{margin:.15rem 0}
+.rules-body h3{font-size:1.1rem;margin:2rem 0 .5rem}
+.rules-body ol>li,.rules-body ul>li{margin:.55rem 0}
+table.rules{font-size:.9rem;margin:.8rem 0 1rem}
+table.rules th{text-align:left;font-size:.78rem;color:var(--muted);font-weight:600;padding:.45rem .5rem;border-bottom:1px solid var(--line)}
+table.rules td{padding:.65rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+table.rules td:first-child{white-space:nowrap;width:1%}
+@media (max-width:640px){
+ table.rules thead{display:none}
+ table.rules,table.rules tbody,table.rules tr,table.rules td{display:block;width:100%}
+ table.rules td:first-child{white-space:normal;width:100%}
+ table.rules tr{border-top:1px solid var(--line);padding:.5rem 0}
+ table.rules td{border:0;padding:.2rem 0}
+ table.rules td::before{content:attr(data-label);display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+}
+</style>
+</head>
+<body>
+<div class="banner" role="note">Draft for method review &mdash; written with AI, not approved by any medical or research expert, not locked or in use.</div>
+<main>
+<span class="kicker">ME Atlas &middot; Method</span>
+<h1>Ground rules for judging the evidence (draft, rev. 4)</h1>
+<div class="rules-body">
+<p class="meta">Written 2026-12-22 · Revised 2027-01-02 after medical-reader review and an independent method review · Status: draft, not locked or in use. Written with AI. <strong>No medical or research expert has approved these rules.</strong> Once approved by a person with medical training, they will replace the 0–5 ladder ME Atlas uses today, which mostly rewards findings for being reported and repeated.</p>
+<nav class="toc" aria-label="Contents"><strong>Contents</strong><ol><li><a href="#what-me-atlas-is-and-is-not">What ME Atlas is (and is not)</a></li><li><a href="#the-four-steps-in-order">The four steps, in order</a></li><li><a href="#step-1-which-findings-does-the-hypothesis-stand-or-fall-on">Step 1: Which findings does the hypothesis stand or fall on?</a></li><li><a href="#step-2-how-solid-is-the-finding">Step 2: How solid is the finding?</a></li><li><a href="#step-3-does-it-say-anything-about-cause">Step 3: Does it say anything about cause?</a></li><li><a href="#step-4-overview-grouping-of-hypotheses">Step 4: Overview grouping of hypotheses</a></li><li><a href="#what-each-card-shows">What each card shows</a></li><li><a href="#who-does-what">Who does what</a></li><li><a href="#questions-for-the-medical-reader">Questions for the medical reader</a></li><li><a href="#pilot">Pilot</a></li></ol></nav>
+
+<h2 id="what-me-atlas-is-and-is-not">What ME Atlas is (and is not)</h2>
+<p>ME Atlas collects published research on what may cause ME/CFS and the biological mechanisms or abnormalities found in patients. Each hypothesis has its own page, called a <strong>card</strong>, which lists the studies behind it and shows how far the evidence goes. There are 20 cards today. The site is paused while these rules are worked out.</p>
+<p>ME Atlas <strong>never gives treatment advice</strong>. Studies of symptom relief alone (without testing a causal hypothesis) are outside v1 scope. Intervention trials are included only when they test a proposed causal mechanism (such as B-cell depletion for autoimmunity). Objective abnormalities in patients — for example in PEM or POTS — are included and valued in their own right even when they do not establish the root cause.</p>
+<h2 id="the-four-steps-in-order">The four steps, in order</h2>
+<ol><li><strong>Choose 2–4 key findings.</strong> For each hypothesis, list the few findings it stands or falls on, marked <strong>Core</strong> (necessary) or <strong>Supporting</strong>.</li><li><strong>Grade each key finding.</strong> Check each study against five observable criteria and assign a finding level (<strong>A</strong>, <strong>B</strong>, <strong>C</strong>, or <strong>Not confirmed</strong>).</li><li><strong>Ask what the finding says about cause.</strong> A solid finding may still be an effect of being ill.</li><li><strong>Group the hypothesis.</strong> Place the hypothesis in one of four overview groups that follow mechanically from steps 2 and 3.</li></ol>
+<h2 id="step-1-which-findings-does-the-hypothesis-stand-or-fall-on">Step 1: Which findings does the hypothesis stand or fall on?</h2>
+<p>A hypothesis is an explanation, such as "ME/CFS is an autoimmune disease". A finding is something a study can observe, such as "patients have more of antibody X" or "patients improve when B cells are depleted".</p>
+<p>Each hypothesis has <strong>2 to 4 key findings</strong>, chosen before any study is judged so the choice is not coloured by the results. Each key finding is labelled:</p>
+<ul><li><strong>Core:</strong> a finding the hypothesis would be in serious trouble without.</li><li><strong>Supporting:</strong> an important piece of evidence whose failure weakens, but does not refute, the hypothesis on its own.</li></ul>
+<p>AI proposes the key findings and their labels; a person with medical training approves them before step 2 starts.</p>
+<h2 id="step-2-how-solid-is-the-finding">Step 2: How solid is the finding?</h2>
+<p>Each study is first structured using <strong>PICO / PECO</strong> — the standard evidence-synthesis framework (<strong>P</strong>opulation, <strong>I</strong>ntervention or <strong>E</strong>xposure, <strong>C</strong>ontrol/Comparator, <strong>O</strong>utcome; <em>PICO</em> for intervention trials, <em>PECO</em> for observational and biomarker studies). This gives AI agents and readers a consistent summary format that maps directly onto the five quality checks below.</p>
+<p>Each study is checked on points 1 to 5. Possible answers are <code>yes</code>, <code>no</code>, <code>not stated</code> (never counts as <code>yes</code>), <code>paywall – full text needed</code> (when full text is behind a paywall and the point cannot be read from the abstract or public trial registry — also never counts as <code>yes</code>), and — for point 3 only — <code>needs medical review</code> (with a logged reason). Point 6 looks across independent studies.</p>
+<p><strong>Full-text requirement:</strong> Because points 2 to 5 rarely appear in an abstract, ME Atlas fetches all legally available open full texts (Europe PMC, PubMed Central, Unpaywall) and public trial registrations (ClinicalTrials.gov for RCTs) before judging a study. When a study that could change a finding's level is behind a paywall, unreadable points are marked <code>paywall – full text needed</code> (distinct from <code>not stated</code> in a full text) so a medical reviewer with institutional access — or the study's authors — can verify only the specific points that matter.</p>
+<ol><li><strong>Right patients.</strong> The case definition requires post-exertional malaise (PEM).</li><li><strong>Fair comparison.</strong> Controls are similar in age and sex. <strong>Activity-matched (sedentary) controls are required by default</strong>, with an explicit exception list: genetic studies, studies where activity itself is the outcome, and any other exception approved in writing by the medical reviewer in step 1. In an intervention trial, participants were randomised; observational studies (case-control or cross-sectional) are not expected to be randomised.</li><li><strong>Adequate sample size.</strong> The patient count (<code>n</code> in the measurement itself) is always shown prominently. The answer is <code>yes</code> if the study has a <strong>pre-registered power calculation</strong>, or meets the <strong>default threshold for its design</strong> (case-control / biomarker: <code>n &gt;= 50</code> patients; randomised trial: pre-registered primary outcome and power calculation). Below the threshold, the default is <code>no</code>, unless flagged <code>needs medical review</code> (with a written reason, e.g. a demanding physiological assay with a large, precise effect) for the medical reviewer to decide.</li><li><strong>Analysis decided beforehand.</strong> Before seeing the results, the researchers decided what to measure as the main outcome and how to test it (registered protocol or pre-specified analysis). If many outcomes were tested without such a plan, the result still holds after correction for multiple testing.</li><li><strong>Blinding and batch control.</strong> Those who measured or assessed the outcome did not know who was a patient or who received the intervention. For automated or objective laboratory assays (including genotyping), this point is met only if patient and control samples were handled comparably with respect to <strong>batch effects</strong> (e.g. interleaved/randomised across plates or runs, or explicitly controlled for batch).</li><li><strong>Independent replication.</strong> At least two independent research groups (no shared authors or cohorts) found the same result, in the same direction, with a comparable measurement.</li></ol>
+<h3>Evidence levels for each key finding</h3>
+<p>ME Atlas adapts the A/B/C evidence-level structure developed by the <strong>ACC/AHA and ESC</strong> (which distinguishes multiple independent studies, a single large study, and smaller or preliminary studies) to causal and mechanistic research. Unlike ACC/AHA/ESC and GRADE, ME Atlas does not issue clinical recommendations.</p>
+<div class="table-wrap"><table class="rules"><thead><tr><th>Level</th><th>Meaning</th><th>When</th></tr></thead><tbody><tr><td data-label="Level"><strong>Level A</strong></td><td data-label="Meaning"><strong>Solid, replicated</strong></td><td data-label="When">At least <strong>two independent studies</strong> both meet points 1, 2, 4 and 5 (and at least one meets point 3) with a comparable measurement in the same direction, and no equally good or better study fails to find it.</td></tr><tr><td data-label="Level"><strong>Level B</strong></td><td data-label="Meaning"><strong>Solid, single large study</strong></td><td data-label="When"><strong>One large, well-designed study</strong> meeting points 1 to 5 found it, and no equally good or better study fails to find it. "Large" is defined per design: a genome-wide study (GWAS) with an internal replication/validation cohort, a pre-registered RCT with a power calculation, or an observational study with <code>n &gt;= 200</code> patients (preferably multicentre). Always labelled <em>"not yet independently replicated"</em>, so costly studies are not penalised for slow replication.</td></tr><tr><td data-label="Level"><strong>Level C</strong></td><td data-label="Meaning"><strong>Uncertain / preliminary</strong></td><td data-label="When">Everything else — smaller studies, studies missing one or more of points 1 to 5, equally good studies that disagree, or cases where a large null study with a comparable measurement lacks a stated PEM case definition (see note below). Most findings are expected to land here.</td></tr><tr><td data-label="Level"><strong>Not confirmed</strong></td><td data-label="Meaning"><strong>Did not hold up when tested better</strong></td><td data-label="When">A study <strong>better</strong> than those that found the effect tested a <strong>comparable measurement</strong> and did not find it.</td></tr></tbody></table></div>
+<ul><li><strong>"Better"</strong> means more of points 1 to 5 met; if equal, the larger study. The number of papers never counts.</li><li><strong>Large null studies without a stated PEM case definition:</strong> A study with point 1 = <code>not stated</code> cannot alone produce <em>Not confirmed</em> (a broad or unspecified patient group can dilute a real ME/CFS signal). However, if it is large and uses a comparable measurement, it is shown prominently side by side and holds the finding at <strong>Level C (Uncertain)</strong> until a study with a PEM-requiring definition settles it.</li></ul>
+<h2 id="step-3-does-it-say-anything-about-cause">Step 3: Does it say anything about cause?</h2>
+<div class="table-wrap"><table class="rules"><thead><tr><th>Answer</th><th>Meaning</th></tr></thead><tbody><tr><td data-label="Answer"><strong>Difference only</strong></td><td data-label="Meaning">Patients differ from others (for example on a biomarker, PEM response, or orthostatic measure). It may be a cause, an effect of being ill, or neither. A solid difference still has real value for understanding symptoms and mechanisms even when the root cause is unknown.</td></tr><tr><td data-label="Answer"><strong>Comes before the illness</strong></td><td data-label="Meaning">Present before illness onset, such as an inherited genetic variant or a prospectively followed infection. May add to risk; does not by itself show the mechanism.</td></tr><tr><td data-label="Answer"><strong>Tested by changing it</strong></td><td data-label="Meaning">A randomised, controlled trial altered the target to test a causal hypothesis. The card states whether patients improved, including when they did not.</td></tr></tbody></table></div>
+<h2 id="step-4-overview-grouping-of-hypotheses">Step 4: Overview grouping of hypotheses</h2>
+<p>Hypotheses themselves are hard to rank on a single scale, while the evidence for individual key findings can move up or down over time. To give patients, carers and researchers a clear overview without overstating what is known, each hypothesis is placed in one of four ordered groups derived from steps 2 and 3:</p>
+<div class="table-wrap"><table class="rules"><thead><tr><th>Group</th><th>When</th></tr></thead><tbody><tr><td data-label="Group"><strong>1. Evidence points towards cause</strong></td><td data-label="When">At least one key finding is <strong>Level A or B</strong>, it <em>comes before the illness</em> or <em>changing it in a controlled trial made patients better</em>, and no <strong>Core</strong> key finding is <em>Not confirmed</em>.</td></tr><tr><td data-label="Group"><strong>2. Solid difference, cause not shown</strong></td><td data-label="When">At least one key finding is <strong>Level A or B</strong> showing a difference in patients, and no <strong>Core</strong> key finding is <em>Not confirmed</em>.</td></tr><tr><td data-label="Group"><strong>3. Uncertain</strong></td><td data-label="When">No key finding has reached Level A or B yet, and no key finding is <em>Not confirmed</em>.</td></tr><tr><td data-label="Group"><strong>4. Weakened</strong></td><td data-label="When">A <strong>Core</strong> key finding is <em>Not confirmed</em>, or no key finding has reached Level A or B and at least one key finding is <em>Not confirmed</em>.</td></tr></tbody></table></div>
+<ul><li><strong>Core vs. Supporting failures:</strong> If a <strong>Core</strong> key finding is <em>Not confirmed</em>, the hypothesis moves to Group 4 (even if another key finding holds up, which is noted explicitly). If a <strong>Supporting</strong> key finding is <em>Not confirmed</em> while another key finding reaches Level A or B, the hypothesis keeps its group and carries a prominent <strong>Mixed evidence</strong> flag explaining which finding held up and which was not confirmed.</li><li><strong>Single-study marker:</strong> Any Group 1 or Group 2 placement based on Level B carries the visible tag <em>"single unreplicated study"</em>.</li><li>Within a group the order is alphabetical. The group shows how far the evidence carries today, not how likely the hypothesis is to be right.</li></ul>
+<h2 id="what-each-card-shows">What each card shows</h2>
+<ul><li>Studies for and against side by side, with null studies given the same space, showing patient count (<code>n</code>) and effect size / confidence interval wherever the source reports them.</li><li>What large reviews concluded, with their own weaknesses. A review never decides a level.</li><li><strong>Preprints, treated symmetrically:</strong> Preprints may count both for and against a finding (including towards Level A, Level B, or <em>Not confirmed</em>). Any level that rests on a preprint is clearly labelled <strong><code>provisional (preprint, version and date)</code></strong>, locked to that version, and automatically re-evaluated when the peer-reviewed article is published or the preprint is withdrawn.</li></ul>
+<h2 id="who-does-what">Who does what</h2>
+<p>AI proposes the 2–4 key findings (with Core/Supporting labels) and fills in points 1 to 5 for each study with quotes and numbers from the source. Code checks that every quote exists and computes the finding level and group from the checked fields. A person with medical training approves the key findings and exceptions before step 2, resolves any <code>needs medical review</code> flags on sample size, and reviews the finished card before publication.</p>
+<h2 id="questions-for-the-medical-reader">Questions for the medical reader</h2>
+<ol><li><strong>Readability &amp; example card:</strong> Does the redesigned, three-layer example card for autoimmunity / B cells (with RituxME) read clearly for both clinicians and patients, and do the key findings and Group 4 outcome look reasonable?</li><li><strong>Sample size &amp; capacity:</strong> Does the default threshold (<code>n &gt;= 50</code>, <code>n &gt;= 200</code> for Level B) combined with <code>needs medical review</code> (and <code>paywall – full text needed</code> on decisive studies) feel workable without putting too much manual judgement on you?</li></ol>
+<h2 id="pilot">Pilot</h2>
+<p>Before locking the rules, one draft example card (<code>autoimmunity-autoantibodies-b-cells</code>, including the rituximab trials) is prepared with AI-proposed key findings so the medical reader can see the rules in action. Once the rules are approved and locked, the formal pilot runs on three cards: inherited genetic risk, autoimmunity (with the rituximab trials, also checked by a reader without connection to those trials) and reduced NK cell function. If a rule turns out to be wrong during the pilot, the change is written down with the reason and all three cards are judged again.</p>
+</div>
+<footer>ME Atlas &middot; Rendered from <code>docs/pm/ground-rules-draft.md</code> (rev. 4) &middot; Draft, not locked &middot; Not medical advice</footer>
+</main>
+</body>
+</html>

@@ -1,6 +1,6 @@
-# Ground rules for judging the evidence (draft, rev. 3)
+# Ground rules for judging the evidence (draft, rev. 4)
 
-Written 2026-12-22 · Revised 2026-12-28 after first-round feedback from a medical reader and an independent method review · Status: draft, not locked or in use. Written with AI. **No medical or research expert has approved these rules.** Once approved by a person with medical training, they will replace the 0–5 ladder ME Atlas uses today, which mostly rewards findings for being reported and repeated.
+Written 2026-12-22 · Revised 2027-01-02 after medical-reader review and an independent method review · Status: draft, not locked or in use. Written with AI. **No medical or research expert has approved these rules.** Once approved by a person with medical training, they will replace the 0–5 ladder ME Atlas uses today, which mostly rewards findings for being reported and repeated.
 
 ## What ME Atlas is (and is not)
 
@@ -27,6 +27,8 @@ AI proposes the key findings and their labels; a person with medical training ap
 
 ## Step 2: How solid is the finding?
 
+Each study is first structured using **PICO / PECO** — the standard evidence-synthesis framework (**P**opulation, **I**ntervention or **E**xposure, **C**ontrol/Comparator, **O**utcome; *PICO* for intervention trials, *PECO* for observational and biomarker studies). This gives AI agents and readers a consistent summary format that maps directly onto the five quality checks below.
+
 Each study is checked on points 1 to 5. Possible answers are `yes`, `no`, `not stated` (never counts as `yes`), `paywall – full text needed` (when full text is behind a paywall and the point cannot be read from the abstract or public trial registry — also never counts as `yes`), and — for point 3 only — `needs medical review` (with a logged reason). Point 6 looks across independent studies.
 
 **Full-text requirement:** Because points 2 to 5 rarely appear in an abstract, ME Atlas fetches all legally available open full texts (Europe PMC, PubMed Central, Unpaywall) and public trial registrations (ClinicalTrials.gov for RCTs) before judging a study. When a study that could change a finding's level is behind a paywall, unreadable points are marked `paywall – full text needed` (distinct from `not stated` in a full text) so a medical reviewer with institutional access — or the study's authors — can verify only the specific points that matter.
@@ -40,7 +42,7 @@ Each study is checked on points 1 to 5. Possible answers are `yes`, `no`, `not s
 
 ### Evidence levels for each key finding
 
-The structure is **loosely modelled on the European Society of Cardiology (ESC) Levels of Evidence**, a format familiar to medical researchers. *(Deviation from ESC: ESC levels cover therapy and prevention and rely on RCTs and meta-analyses; ME Atlas adapts the A/B/C structure to causal and mechanistic research and does not use ESC's Classes of recommendations, since ME Atlas never gives treatment advice.)*
+ME Atlas adapts the A/B/C evidence-level structure developed by the **ACC/AHA and ESC** (which distinguishes multiple independent studies, a single large study, and smaller or preliminary studies) to causal and mechanistic research. Unlike ACC/AHA/ESC and GRADE, ME Atlas does not issue clinical recommendations.
 
 | Level | Meaning | When |
 | --- | --- | --- |
@@ -87,10 +89,8 @@ AI proposes the 2–4 key findings (with Core/Supporting labels) and fills in po
 
 ## Questions for the medical reader
 
-1. **Grouping hypotheses vs. grading findings only:** Should ME Atlas keep the four overview groups (Steps 4) to give patients a quick summary, or grade only the individual key findings?
-2. **ESC reference:** Are you comfortable with describing the A/B/C levels as *"loosely modelled on ESC Levels of Evidence"* (with the explicit note on how it differs from ESC therapy guidelines)?
-3. **Sample size & capacity:** Does the default threshold (`n >= 50`, `n >= 200` for Level B) combined with `needs medical review` feel workable without putting too much manual judgement on you?
-4. **Example card:** Does the draft example card for autoimmunity / B cells (with RituxME) reflect how you think the rules should behave in practice?
+1. **Readability & example card:** Does the redesigned, three-layer example card for autoimmunity / B cells (with RituxME) read clearly for both clinicians and patients, and do the key findings and Group 4 outcome look reasonable?
+2. **Sample size & capacity:** Does the default threshold (`n >= 50`, `n >= 200` for Level B) combined with `needs medical review` (and `paywall – full text needed` on decisive studies) feel workable without putting too much manual judgement on you?
 
 ## Pilot
 
